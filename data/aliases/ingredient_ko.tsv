@@ -1,0 +1,2985 @@
+# mode: public
+# source: 식품의약품안전처_의약품안전사용서비스(DUR)성분정보 https://apis.data.go.kr/1471000/DURIrdntInfoService03 (getUsjntTabooInfoList02, getSpcifyAgrdeTabooInfoList02, getPwnmTabooInfoList02)
+# snapshot: data/raw/20261105
+# fetched: 2026-11-29
+# raw: data/raw/20261129/manifest.tsv
+# raw_sha256: ba11e9d8473225eed80080ab41b981453a5285bb53ff00c65daa4e6b57b0b2f4
+uid	ko_name	source_en
+ing:(micronized)progesterone	(micronized)progesterone	(micronized)progesterone
+ing:(micronized)progesterone	progesterone	progesterone
+ing:(micronized)progesterone	프로게스테론	Progesterone
+ing:2-deoxy-2-fluoro-d-glucose(18f)	2-deoxy-2-fluoro-d-glucose(18f)	2-deoxy-2-fluoro-d-glucose(18f)
+ing:2-deoxy-2-fluoro-d-glucose(18f)	2-데옥시-2-플루오로-디-글루코스 (18F)	2-Deoxy-2-fluoro-D-glucose (18F)
+ing:3'-deoxy-3'-fluorothymidine(18f)	3'-deoxy-3'-fluorothymidine(18f)	3'-deoxy-3'-fluorothymidine(18f)
+ing:3'-deoxy-3'-fluorothymidine(18f)	3'-데옥시-3'-플루오로티미딘(18F)	3'-Deoxy-3'-Fluorothymidine(18F)
+ing:3-iodobenzylguanidine(123i)	3-iodobenzylguanidine(123i)	3-iodobenzylguanidine(123i)
+ing:3-iodobenzylguanidine(131i)	3-iodobenzylguanidine(131i)	3-iodobenzylguanidine(131i)
+ing:3-iodobenzylguanidine(131i)	3-요오도벤질구아니딘(131I)	3-Iodobenzylguanidine (131I)
+ing:5-hydroxytryptophan	5-hydroxytryptophan	5-hydroxytryptophan
+ing:5-hydroxytryptophan	5-히드록시트리프토판	5-Hydroxytryptophan
+ing:6-fluoro-(18f)-l-dopa	6-fluoro-(18f)-l-dopa	6-fluoro-(18f)-l-dopa
+ing:6-fluoro-(18f)-l-dopa	에프도파(18F)	6-Fluoro-(18F)-L-dopa
+ing:6β-iodomethyl-19-norcholest-5(10)-en-3β-ol(131i)	6β-iodomethyl-19-norcholest-5(10)-en-3β-ol(131i)	6β-iodomethyl-19-norcholest-5(10)-en-3β-ol(131i)
+ing:abacavir	abacavir	abacavir
+ing:abacavir	아바카비르	Abacavir
+ing:abacavir + lamivudine + dolutegravir	abacavir + lamivudine + dolutegravir	abacavir + lamivudine + dolutegravir
+ing:abatacept	abatacept	abatacept
+ing:abatacept	아바타셉트	Abatacept
+ing:abemaciclib	abemaciclib	abemaciclib
+ing:abemaciclib	아베마시클립	Abemaciclib
+ing:abiraterone	abiraterone	abiraterone
+ing:abiraterone	아비라테론	Abiraterone
+ing:abrocitinib	abrocitinib	abrocitinib
+ing:abrocitinib	아브로시티닙	Abrocitinib
+ing:acalabrutinib	acalabrutinib	acalabrutinib
+ing:acalabrutinib	아칼라브루티닙	Acalabrutinib
+ing:acamprosate	acamprosate	acamprosate
+ing:acamprosate	아캄프로세이트	Acamprosate
+ing:acarbose	acarbose	acarbose
+ing:acarbose	아카보즈	Acarbose
+ing:aceclofenac	aceclofenac	aceclofenac
+ing:aceclofenac	아세클로페낙	Aceclofenac
+ing:acemetacin	acemetacin	acemetacin
+ing:acemetacin	아세메타신	Acemetacin
+ing:acetaminophen	acetaminophen	acetaminophen
+ing:acetaminophen	아세트아미노펜	Acetaminophen
+ing:acetazolamide	acetazolamide	acetazolamide
+ing:acetazolamide	아세타졸아미드	Acetazolamide
+ing:acetylsulfisoxazole	acetylsulfisoxazole	acetylsulfisoxazole
+ing:acipimox	acipimox	acipimox
+ing:acipimox	아시피목스	Acipimox
+ing:acitretin	acitretin	acitretin
+ing:acitretin	아시트레틴	Acitretin
+ing:acrinol	acrinol	acrinol
+ing:acrinol	아크리놀	Acrinol
+ing:acrinol + berberine + enterococcus faecalis + loperamide	acrinol + berberine + enterococcus faecalis + loperamide	acrinol + berberine + enterococcus faecalis + loperamide
+ing:adapalene	adapalene	adapalene
+ing:adapalene	아다팔렌	Adapalene
+ing:adefovir	adefovir	adefovir
+ing:adefovir dipivoxil	adefovir dipivoxil	adefovir dipivoxil
+ing:adefovir dipivoxil	아데포비어디피복실	Adefovir dipivoxil
+ing:aescin	aescin	aescin
+ing:afatinib	afatinib	afatinib
+ing:afatinib	아파티닙	Afatinib
+ing:aflibercept	aflibercept	aflibercept
+ing:aflibercept	애플리버셉트	Aflibercept
+ing:agalsidase α	agalsidase α	agalsidase α
+ing:agalsidase α	아갈시다제알파	Agalsidase α
+ing:agiolax	agiolax	agiolax
+ing:agiolax	아기오락스	Agiolax
+ing:agomelatine	agomelatine	agomelatine
+ing:agomelatine	아고멜라틴	Agomelatine
+ing:alacepril	alacepril	alacepril
+ing:alacepril	알라세프릴	Alacepril
+ing:albendazole	albendazole	albendazole
+ing:albendazole	알벤다졸	Albendazole
+ing:albiglutide	albiglutide	albiglutide
+ing:albiglutide	알비글루타이드	Albiglutide
+ing:alclometasone	alclometasone	alclometasone
+ing:alectinib	alectinib	alectinib
+ing:alectinib	알렉티닙	Alectinib
+ing:alemtuzumab	alemtuzumab	alemtuzumab
+ing:alemtuzumab	알렘투주맙	Alemtuzumab
+ing:alendronate	alendronate	alendronate
+ing:alendronate	알렌드론산	Alendronate
+ing:alendronate/calcitriol	alendronate/calcitriol	alendronate/calcitriol
+ing:alfacalcidol	alfacalcidol	alfacalcidol
+ing:alfacalcidol	알파칼시돌	Alfacalcidol
+ing:alfatradiol	alfatradiol	alfatradiol
+ing:alfatradiol	알파트라디올	Alfatradiol
+ing:alfentanil	alfentanil	alfentanil
+ing:alfentanil	알펜타닐	Alfentanil
+ing:alfuzosin	alfuzosin	alfuzosin
+ing:alfuzosin	알푸조신	Alfuzosin
+ing:alglucosidase α	alglucosidase α	alglucosidase α
+ing:alglucosidase α	알글루코시다제 알파	Alglucosidase α
+ing:alirocumab	alirocumab	alirocumab
+ing:alirocumab	알리로쿠맙	Alirocumab
+ing:aliskiren	aliskiren	aliskiren
+ing:aliskiren	알리스키렌	Aliskiren
+ing:alitretinoin	alitretinoin	alitretinoin
+ing:alitretinoin	알리트레티노인	Alitretinoin
+ing:allergen extract	allergen extract	allergen extract
+ing:allergen extract	진드기추출물	Allergen extract
+ing:allopurinol	allopurinol	allopurinol
+ing:allopurinol	알로푸리놀	Allopurinol
+ing:allylestrenol	allylestrenol	allylestrenol
+ing:allylestrenol	알릴에스트레놀	Allylestrenol
+ing:almotriptan	almotriptan	almotriptan
+ing:almotriptan	알모트립탄	Almotriptan
+ing:alogliptin	alogliptin	alogliptin
+ing:alogliptin	알로글립틴	Alogliptin
+ing:aloxiprin	aloxiprin	aloxiprin
+ing:aloxiprin	알록시프린	Aloxiprin
+ing:alpelisib	alpelisib	alpelisib
+ing:alpelisib	알펠리십	Alpelisib
+ing:alprazolam	alprazolam	alprazolam
+ing:alprazolam	알프라졸람	Alprazolam
+ing:alprostadil	alprostadil	alprostadil
+ing:alprostadil	알프로스타딜	Alprostadil
+ing:alteplase	alteplase	alteplase
+ing:alteplase	알테플라제	Alteplase
+ing:altretamine	altretamine	altretamine
+ing:altretamine	알트레타민	Altretamine
+ing:aluminium hydroxide	aluminium hydroxide	aluminium hydroxide
+ing:aluminium hydroxide	수산화알루미늄	Aluminium hydroxide
+ing:aluminium hydroxide + benfotiamine + pulvis syzygii flos + licorice extract powder + pulvis curcumae radicis + fennel + pulvis ginseng radicis + hydrotalcite + magnesium hydroxide + methylmethionine sulfonium chloride + zingiberis rhizoma recens	aluminium hydroxide + benfotiamine + pulvis syzygii flos + licorice extract powder + pulvis curcumae radicis + fennel + pulvis ginseng radicis + hydrotalcite + magnesium hydroxide + methylmethionine sulfonium chloride + zingiberis rhizoma recens	aluminium hydroxide + benfotiamine + pulvis syzygii flos + licorice extract powder + pulvis curcumae radicis + fennel + pulvis ginseng radicis + hydrotalcite + magnesium hydroxide + methylmethionine sulfonium chloride + zingiberis rhizoma recens
+ing:amantadine	amantadine	amantadine
+ing:amantadine	아만타딘	Amantadine
+ing:ambrisentan	ambrisentan	ambrisentan
+ing:ambrisentan	암브리센탄	Ambrisentan
+ing:amfenac	amfenac	amfenac
+ing:amfenac	암페낙	Amfenac
+ing:amidotrizoate	amidotrizoate	amidotrizoate
+ing:amidotrizoate	아미도트리조산	Amidotrizoate
+ing:amidotrizoate + meglumine + sodium hydroxide	amidotrizoate + meglumine + sodium hydroxide	amidotrizoate + meglumine + sodium hydroxide
+ing:amikacin	amikacin	amikacin
+ing:amikacin	아미카신	Amikacin
+ing:amiloride	amiloride	amiloride
+ing:amiloride	아미로라이드	Amiloride
+ing:aminobenzoate potassium	aminobenzoate potassium	aminobenzoate potassium
+ing:aminobenzoate potassium	아미노벤조산칼륨	Aminobenzoate Potassium
+ing:aminocaproic acid	aminocaproic acid	aminocaproic acid
+ing:aminocaproic acid	아미노카프론산	Aminocaproic Acid
+ing:aminolevulinic acid	aminolevulinic acid	aminolevulinic acid
+ing:aminophylline	aminophylline	aminophylline
+ing:aminophylline	아미노필린	Aminophylline
+ing:amiodarone	amiodarone	amiodarone
+ing:amiodarone	아미오다론	Amiodarone
+ing:amisulpride	amisulpride	amisulpride
+ing:amisulpride	아미설프리드	Amisulpride
+ing:amitriptyline	amitriptyline	amitriptyline
+ing:amitriptyline	아미트리프틸린	Amitriptyline
+ing:amlodipine	amlodipine	amlodipine
+ing:amlodipine	암로디핀	Amlodipine
+ing:ammonia(13n)	ammonia(13n)	ammonia(13n)
+ing:ammonium chloride	ammonium chloride	ammonium chloride
+ing:ammonium chloride	염화암모늄	Ammonium chloride
+ing:ammonium chloride + chlorpheniramine + dihydrocodeine + methylephedrine + pelargonium sidoides extract	ammonium chloride + chlorpheniramine + dihydrocodeine + methylephedrine + pelargonium sidoides extract	ammonium chloride + chlorpheniramine + dihydrocodeine + methylephedrine + pelargonium sidoides extract
+ing:amosulalol	amosulalol	amosulalol
+ing:amosulalol	아모설랄롤	Amosulalol
+ing:amoxapine	amoxapine	amoxapine
+ing:amoxapine	아목사핀	Amoxapine
+ing:amrinone	amrinone	amrinone
+ing:amrinone	inamrinone	inamrinone
+ing:amrinone	암리논	Amrinone
+ing:amsacrine	amsacrine	amsacrine
+ing:amsacrine	암사크린	Amsacrine
+ing:anagliptin	anagliptin	anagliptin
+ing:anagliptin	아나글립틴	Anagliptin
+ing:anagrelide	anagrelide	anagrelide
+ing:anagrelide	아나그렐리드	Anagrelide
+ing:anastrozole	anastrozole	anastrozole
+ing:anastrozole	아나스트로졸	Anastrozole
+ing:anethole	anethole	anethole
+ing:anethole	아네톨	Anethole
+ing:anhydrous caffeine	anhydrous caffeine	anhydrous caffeine
+ing:anhydrous caffeine + ergotamine	anhydrous caffeine + ergotamine	anhydrous caffeine + ergotamine
+ing:anidulafungin	anidulafungin	anidulafungin
+ing:anidulafungin	아니둘라펀진	Anidulafungin
+ing:apalutamide	apalutamide	apalutamide
+ing:apalutamide	아팔루타마이드	Apalutamide
+ing:apixaban	apixaban	apixaban
+ing:apixaban	아픽사반	Apixaban
+ing:apraclonidine	apraclonidine	apraclonidine
+ing:apraclonidine	아프라클로니딘	Apraclonidine
+ing:apremilast	apremilast	apremilast
+ing:apremilast	아프레밀라스트	Apremilast
+ing:aprepitant	aprepitant	aprepitant
+ing:aprepitant	아프레피탄트	Aprepitant
+ing:arbekacin	arbekacin	arbekacin
+ing:arbekacin	아르베카신	Arbekacin
+ing:argatroban	argatroban	argatroban
+ing:argatroban	아가트로반	Argatroban
+ing:aripiprazole	aripiprazole	aripiprazole
+ing:aripiprazole	아리피프라졸	Aripiprazole
+ing:armodafinil	armodafinil	armodafinil
+ing:armodafinil	아모다피닐	Armodafinil
+ing:arotinolol	arotinolol	arotinolol
+ing:arotinolol	아로티놀롤	Arotinolol
+ing:arsenic trioxide	arsenic trioxide	arsenic trioxide
+ing:arsenic trioxide	삼산화비소	Arsenic trioxide
+ing:artesunate	artesunate	artesunate
+ing:artesunate	알테수네이트	Artesunate
+ing:articaine	articaine	articaine
+ing:articaine	아티카인	Articaine
+ing:articaine + epinephrine	articaine + epinephrine	articaine + epinephrine
+ing:asfotase alfa	asfotase alfa	asfotase alfa
+ing:asfotase alfa	아스포타제알파	Asfotase alfa
+ing:aspirin	aspirin	aspirin
+ing:aspirin	아스피린	Aspirin
+ing:aspirin + dipyridamole	aspirin + dipyridamole	aspirin + dipyridamole
+ing:astromicin	astromicin	astromicin
+ing:astromicin	아스트로마이신	Astromicin
+ing:asunaprevir	asunaprevir	asunaprevir
+ing:asunaprevir	아수나프레비르	Asunaprevir
+ing:ataluren	ataluren	ataluren
+ing:ataluren	아탈루렌	Ataluren
+ing:atazanavir	atazanavir	atazanavir
+ing:atazanavir	아타자나비르	Atazanavir
+ing:atazanavir + cobicistat	atazanavir + cobicistat	atazanavir + cobicistat
+ing:atazanavir/cobicistat	atazanavir/cobicistat	atazanavir/cobicistat
+ing:atenolol	atenolol	atenolol
+ing:atenolol	아테놀롤	Atenolol
+ing:atezolizumab	atezolizumab	atezolizumab
+ing:atezolizumab	아테졸리주맙	Atezolizumab
+ing:atogepant	atogepant	atogepant
+ing:atogepant	아토제판트	Atogepant
+ing:atomoxetine	atomoxetine	atomoxetine
+ing:atomoxetine	아토목세틴	Atomoxetine
+ing:atorvastatin	atorvastatin	atorvastatin
+ing:atorvastatin	아토르바스타틴	Atorvastatin
+ing:atorvastatin + amlodipine	atorvastatin + amlodipine	atorvastatin + amlodipine
+ing:atorvastatin + amlodipine + candesartan	atorvastatin + amlodipine + candesartan	atorvastatin + amlodipine + candesartan
+ing:atorvastatin + amlodipine + valsartan	atorvastatin + amlodipine + valsartan	atorvastatin + amlodipine + valsartan
+ing:atorvastatin + ezetimibe	atorvastatin + ezetimibe	atorvastatin + ezetimibe
+ing:atorvastatin + fimasartan	atorvastatin + fimasartan	atorvastatin + fimasartan
+ing:atorvastatin + irbesartan	atorvastatin + irbesartan	atorvastatin + irbesartan
+ing:atorvastatin + metformin	atorvastatin + metformin	atorvastatin + metformin
+ing:atorvastatin + omega-3-acid ethyl esters 90	atorvastatin + omega-3-acid ethyl esters 90	atorvastatin + omega-3-acid ethyl esters 90
+ing:atovaquone	atovaquone	atovaquone
+ing:atovaquone	아토바쿠온	Atovaquone
+ing:atovaquone + proguanil	atovaquone + proguanil	atovaquone + proguanil
+ing:atracurium	atracurium	atracurium
+ing:atracurium	아트라쿠륨	Atracurium
+ing:atropine	atropine	atropine
+ing:atropine	아트로핀	Atropine
+ing:attenuated yellow fever live virus	attenuated yellow fever live virus	attenuated yellow fever live virus
+ing:auranofin	auranofin	auranofin
+ing:auranofin	오라노핀	Auranofin
+ing:avanafil	avanafil	avanafil
+ing:avanafil	아바나필	Avanafil
+ing:avatrombopag	avatrombopag	avatrombopag
+ing:avatrombopag	아바트롬보팍	Avatrombopag
+ing:avelumab	avelumab	avelumab
+ing:avelumab	아벨루맙	Avelumab
+ing:avocado and soyabean oil, unsaponifiables	avocado and soyabean oil, unsaponifiables	avocado and soyabean oil, unsaponifiables
+ing:avocado and soyabean oil, unsaponifiables	아보카도·대두불검화물	Avocado and Soyabean oil, unsaponifiables
+ing:axitinib	axitinib	axitinib
+ing:axitinib	엑시티닙	Axitinib
+ing:azacitidine	azacitidine	azacitidine
+ing:azacitidine	아자시티딘	Azacitidine
+ing:azathioprin	azathioprin	azathioprin
+ing:azathioprine	azathioprine	azathioprine
+ing:azathioprine	아자티오프린	Azathioprine
+ing:azelastine	azelastine	azelastine
+ing:azelastine	아젤라스틴	Azelastine
+ing:azilsartan medoxomil potassium	azilsartan medoxomil potassium	azilsartan medoxomil potassium
+ing:azilsartan medoxomil potassium	아질사르탄 메독소밀칼륨	Azilsartan medoxomil potassium
+ing:azithromycin	azithromycin	azithromycin
+ing:azithromycin	아지트로마이신	Azithromycin
+ing:azosemide	azosemide	azosemide
+ing:azosemide	아조세미드	Azosemide
+ing:aztreonam	aztreonam	aztreonam
+ing:aztreonam	아즈트레오남	Aztreonam
+ing:azulene	azulene	azulene
+ing:baclofen	baclofen	baclofen
+ing:baclofen	바클로펜	Baclofen
+ing:balofloxacin	balofloxacin	balofloxacin
+ing:balofloxacin	발로플록사신	Balofloxacin
+ing:baloxavir marboxil	baloxavir marboxil	baloxavir marboxil
+ing:baloxavir marboxil	발록사비르 마르복실	Baloxavir marboxil
+ing:balsalazide	balsalazide	balsalazide
+ing:balsalazide	발살라지드	Balsalazide
+ing:bambuterol	bambuterol	bambuterol
+ing:bambuterol	밤부테롤	Bambuterol
+ing:baricitinib	baricitinib	baricitinib
+ing:baricitinib	바리시티닙	Baricitinib
+ing:barium sulfate	barium sulfate	barium sulfate
+ing:barium sulfate	황산바륨	Barium sulfate
+ing:barnidipine	barnidipine	barnidipine
+ing:barnidipine	바니디핀	Barnidipine
+ing:basiliximab	basiliximab	basiliximab
+ing:basiliximab	바실릭시맙	Basiliximab
+ing:bazedoxifene	bazedoxifene	bazedoxifene
+ing:bazedoxifene	바제독시펜	Bazedoxifene
+ing:bcg strain tice	bcg strain tice	bcg strain tice
+ing:beclomethasone	beclomethasone	beclomethasone
+ing:beclomethasone	베클로메타손	Beclomethasone
+ing:bedaquiline	bedaquiline	bedaquiline
+ing:bedaquiline	베다퀼린	Bedaquiline
+ing:belimumab	belimumab	belimumab
+ing:belimumab	벨리무맙	Belimumab
+ing:belotecan	belotecan	belotecan
+ing:belotecan	벨로테칸	Belotecan
+ing:benazepril	benazepril	benazepril
+ing:benazepril	베나제프릴	Benazepril
+ing:bendamustine	bendamustine	bendamustine
+ing:bendamustine	벤다무스틴	Bendamustine
+ing:benexate	benexate	benexate
+ing:benexate	베넥세이트	Benexate
+ing:benfotiamine	benfotiamine	benfotiamine
+ing:benidipine	benidipine	benidipine
+ing:benidipine	베니디핀	Benidipine
+ing:benralizumab	benralizumab	benralizumab
+ing:benralizumab	벤라리주맙	Benralizumab
+ing:benserazide	benserazide	benserazide
+ing:benserazide	벤세라지드	Benserazide
+ing:benserazide + levodopa	benserazide + levodopa	benserazide + levodopa
+ing:benzbromarone	benzbromarone	benzbromarone
+ing:benzbromarone	벤즈브로마론	Benzbromarone
+ing:benzonatate	benzonatate	benzonatate
+ing:benzonatate	벤조나테이트	Benzonatate
+ing:benzoyl peroxide	benzoyl peroxide	benzoyl peroxide
+ing:benztropine	benztropine	benztropine
+ing:benztropine	벤즈트로핀	Benztropine
+ing:benzydamine	benzydamine	benzydamine
+ing:benzydamine	벤지다민	Benzydamine
+ing:bepotastine	bepotastine	bepotastine
+ing:bepotastine	베포타스틴	Bepotastine
+ing:bepridil	bepridil	bepridil
+ing:bepridil	베프리딜	Bepridil
+ing:beraprost	beraprost	beraprost
+ing:beraprost	베라프로스트	Beraprost
+ing:berberine	berberine	berberine
+ing:berberine	베르베린	Berberine
+ing:berberine tannate	berberine tannate	berberine tannate
+ing:besifovir dipivoxil maleate	besifovir dipivoxil maleate	besifovir dipivoxil maleate
+ing:besifovir dipivoxil maleate	베시포비르디피복실말레산염	Besifovir dipivoxil maleate
+ing:betamethasone	betamethasone	betamethasone
+ing:betamethasone	베타메타손	Betamethasone
+ing:betamipron	betamipron	betamipron
+ing:betaxolol	betaxolol	betaxolol
+ing:betaxolol	베탁솔롤	Betaxolol
+ing:bethanechol	bethanechol	bethanechol
+ing:bethanechol	베타네콜	Bethanechol
+ing:betiatide	betiatide	betiatide
+ing:betiatide	베티아티드	Betiatide
+ing:bevacizumab	bevacizumab	bevacizumab
+ing:bevacizumab	베바시주맙	Bevacizumab
+ing:bevantolol	bevantolol	bevantolol
+ing:bevantolol	베반토롤	Bevantolol
+ing:bezafibrate	bezafibrate	bezafibrate
+ing:bezafibrate	베자피브레이트	Bezafibrate
+ing:bicalutamide	bicalutamide	bicalutamide
+ing:bicalutamide	비칼루타미드	Bicalutamide
+ing:bicisate hydrochloride	bicisate hydrochloride	bicisate hydrochloride
+ing:bicisate hydrochloride	비시세이트염산염	Bicisate hydrochloride
+ing:bictegravir	bictegravir	bictegravir
+ing:bictegravir	빅테그라비르	Bictegravir
+ing:bictegravir + emtricitabine + tenofovir alafenamide	bictegravir + emtricitabine + tenofovir alafenamide	bictegravir + emtricitabine + tenofovir alafenamide
+ing:bictegravir/ emtricitabine/ tenofovir alafenamide	bictegravir/ emtricitabine/ tenofovir alafenamide	bictegravir/ emtricitabine/ tenofovir alafenamide
+ing:bimatoprost	bimatoprost	bimatoprost
+ing:bimatoprost	비마토프로스트	Bimatoprost
+ing:bimekizumab	bimekizumab	bimekizumab
+ing:bimekizumab	비메키주맙	Bimekizumab
+ing:bisacodyl	bisacodyl	bisacodyl
+ing:bisacodyl	비사코딜	Bisacodyl
+ing:bismuth subsalicylate	bismuth subsalicylate	bismuth subsalicylate
+ing:bismuth subsalicylate	비스무트차살리실산염	Bismuth Subsalicylate
+ing:bismuth subsalicylate + calcium carbonate p.p.t.	bismuth subsalicylate + calcium carbonate p.p.t.	bismuth subsalicylate + calcium carbonate p.p.t.
+ing:bisoprolol	bisoprolol	bisoprolol
+ing:bisoprolol	비소프롤롤	Bisoprolol
+ing:bleomycin	bleomycin	bleomycin
+ing:bleomycin	블레오마이신	Bleomycin
+ing:blinatumomab	blinatumomab	blinatumomab
+ing:blinatumomab	블리나투모맙	Blinatumomab
+ing:blonanserin	blonanserin	blonanserin
+ing:blonanserin	블로난세린	Blonanserin
+ing:boceprevir	boceprevir	boceprevir
+ing:boceprevir	보세프레비르	Boceprevir
+ing:bortezomib	bortezomib	bortezomib
+ing:bortezomib	보르테조밉	Bortezomib
+ing:bosentan	bosentan	bosentan
+ing:bosentan	보센탄	Bosentan
+ing:bosutinib	bosutinib	bosutinib
+ing:bosutinib	보수티닙	Bosutinib
+ing:brentuximab vedotin	brentuximab vedotin	brentuximab vedotin
+ing:brentuximab vedotin	브렌툭시맙 베도틴	Brentuximab vedotin
+ing:brigatinib	brigatinib	brigatinib
+ing:brigatinib	브리가티닙	Brigatinib
+ing:brimonidine	brimonidine	brimonidine
+ing:brimonidine	브리모니딘	Brimonidine
+ing:brimonidine + timolol	brimonidine + timolol	brimonidine + timolol
+ing:brinzolamide	brinzolamide	brinzolamide
+ing:brinzolamide	브린졸라미드	Brinzolamide
+ing:brivaracetam	brivaracetam	brivaracetam
+ing:brivaracetam	브리바라세탐	Brivaracetam
+ing:brolucizumab	brolucizumab	brolucizumab
+ing:brolucizumab	브롤루시주맙	Brolucizumab
+ing:bromazepam	bromazepam	bromazepam
+ing:bromazepam	브로마제팜	Bromazepam
+ing:bromfenac	bromfenac	bromfenac
+ing:bromfenac	브롬페낙	Bromfenac
+ing:bromocriptine	bromocriptine	bromocriptine
+ing:bromocriptine	브로모크립틴	Bromocriptine
+ing:bromperidol	bromperidol	bromperidol
+ing:bromperidol	브롬페리돌	Bromperidol
+ing:brompheniramine	brompheniramine	brompheniramine
+ing:brompheniramine	브롬페니라민	Brompheniramine
+ing:bucillamine	bucillamine	bucillamine
+ing:bucillamine	부시라민	Bucillamine
+ing:budesonide	budesonide	budesonide
+ing:bumetanide	bumetanide	bumetanide
+ing:bumetanide	부메타니드	Bumetanide
+ing:bupivacaine	bupivacaine	bupivacaine
+ing:bupivacaine	부피바카인	Bupivacaine
+ing:buprenorphine	buprenorphine	buprenorphine
+ing:buprenorphine	부프레노르핀	Buprenorphine
+ing:bupropion	bupropion	bupropion
+ing:bupropion	부프로피온염산염	Bupropion Hydrochloride
+ing:bupropion + naltrexone	bupropion + naltrexone	bupropion + naltrexone
+ing:burosumab	burosumab	burosumab
+ing:burosumab	부로수맙	Burosumab
+ing:buserelin	buserelin	buserelin
+ing:buserelin	부세렐린	Buserelin
+ing:buspirone	buspirone	buspirone
+ing:buspirone	부스피론	Buspirone
+ing:busulfan	busulfan	busulfan
+ing:busulfan	부설판	Busulfan
+ing:butorphanol	butorphanol	butorphanol
+ing:butorphanol	부토르파놀	Butorphanol
+ing:cabazitaxel	cabazitaxel	cabazitaxel
+ing:cabazitaxel	카바지탁셀	Cabazitaxel
+ing:cabergoline	cabergoline	cabergoline
+ing:cabergoline	카베르골린	Cabergoline
+ing:cabotegravir	cabotegravir	cabotegravir
+ing:cabotegravir	카보테그라비르	Cabotegravir
+ing:cabozantinib	cabozantinib	cabozantinib
+ing:cabozantinib	카보잔티닙	Cabozantinib
+ing:cadexomer iodine	cadexomer iodine	cadexomer iodine
+ing:cadralazine	cadralazine	cadralazine
+ing:cadralazine	카드랄라진	Cadralazine
+ing:caffeine	caffeine	caffeine
+ing:calcifediol	calcifediol	calcifediol
+ing:calcifediol	칼시페디올	Calcifediol
+ing:calcitriol	calcitriol	calcitriol
+ing:calcitriol	칼시트리올	Calcitriol
+ing:calcitriol + alendronate	calcitriol + alendronate	calcitriol + alendronate
+ing:calcium carbonate	calcium carbonate	calcium carbonate
+ing:calcium carbonate	탄산칼슘	Calcium Carbonate
+ing:calcium carbonate + cinnamon oil + diastase-protease-cellulase + fennel oil + hydrotalcite + lipase ii + prozyme + sodium bicarbonate + ursodeoxycholic acid	calcium carbonate + cinnamon oil + diastase-protease-cellulase + fennel oil + hydrotalcite + lipase ii + prozyme + sodium bicarbonate + ursodeoxycholic acid	calcium carbonate + cinnamon oil + diastase-protease-cellulase + fennel oil + hydrotalcite + lipase ii + prozyme + sodium bicarbonate + ursodeoxycholic acid
+ing:calcium carbonate + pulvis cinnamomi corticis + pulvis syzygii flos + pulvis glycyrrhizae radicis et rhizomatis + fennel + pulvis zingiberis rhizomatis + pulvis ginseng radicis + hydrotalcite + l-menthol + magnesium aluminosilicate + pulvis phellodendri corticis + scopolia extract	calcium carbonate + pulvis cinnamomi corticis + pulvis syzygii flos + pulvis glycyrrhizae radicis et rhizomatis + fennel + pulvis zingiberis rhizomatis + pulvis ginseng radicis + hydrotalcite + l-menthol + magnesium aluminosilicate + pulvis phellodendri corticis + scopolia extract	calcium carbonate + pulvis cinnamomi corticis + pulvis syzygii flos + pulvis glycyrrhizae radicis et rhizomatis + fennel + pulvis zingiberis rhizomatis + pulvis ginseng radicis + hydrotalcite + l-menthol + magnesium aluminosilicate + pulvis phellodendri corticis + scopolia extract
+ing:calcium carbonate p.p.t.	calcium carbonate p.p.t.	calcium carbonate p.p.t.
+ing:calcium chloride	calcium chloride	calcium chloride
+ing:calcium chloride	염화칼슘	Calcium chloride
+ing:calcium dobesilate	calcium dobesilate	calcium dobesilate
+ing:calcium dobesilate	도베실산칼슘	Calcium dobesilate
+ing:calcium gluconate	calcium gluconate	calcium gluconate
+ing:calcium gluconate	글루콘산칼슘	Calcium Gluconate
+ing:calcium pantothenate	calcium pantothenate	calcium pantothenate
+ing:calcium pantothenate	판토텐산칼슘	Calcium pantothenate
+ing:calcium pantothenate + cyanocobalamin + milk-thistle fruit dry extract + nicotinamide + pyridoxine hydrochloride + thiamine nitrate	calcium pantothenate + cyanocobalamin + milk-thistle fruit dry extract + nicotinamide + pyridoxine hydrochloride + thiamine nitrate	calcium pantothenate + cyanocobalamin + milk-thistle fruit dry extract + nicotinamide + pyridoxine hydrochloride + thiamine nitrate
+ing:camostat	camostat	camostat
+ing:camostat	카모스타트	Camostat
+ing:canagliflozin	canagliflozin	canagliflozin
+ing:canagliflozin	카나글리플로진	Canagliflozin
+ing:canakinumab	canakinumab	canakinumab
+ing:canakinumab	카나키누맙	Canakinumab
+ing:candesartan	candesartan	candesartan
+ing:candesartan	칸데사르탄	Candesartan
+ing:capecitabine	capecitabine	capecitabine
+ing:capecitabine	카페시타빈	Capecitabine
+ing:capivasertib	capivasertib	capivasertib
+ing:capivasertib	카피바설팁	Capivasertib
+ing:captopril	captopril	captopril
+ing:captopril	캅토프릴	Captopril
+ing:carbamazepine	carbamazepine	carbamazepine
+ing:carbamazepine	카르바마제핀	Carbamazepine
+ing:carbetocin	carbetocin	carbetocin
+ing:carbetocin	카르베토신	Carbetocin
+ing:carbidopa	carbidopa	carbidopa
+ing:carbidopa	카르비도파	Carbidopa
+ing:carbimazole	carbimazole	carbimazole
+ing:carbimazole	카르비마졸	Carbimazole
+ing:carboplatin	carboplatin	carboplatin
+ing:carboplatin	카르보플라틴	Carboplatin
+ing:carfilzomib	carfilzomib	carfilzomib
+ing:carfilzomib	카르필조밉	Carfilzomib
+ing:carmofur	carmofur	carmofur
+ing:carmofur	카르모푸르	Carmofur
+ing:carmustine	carmustine	carmustine
+ing:carmustine	카무스틴	Carmustine
+ing:carteolol	carteolol	carteolol
+ing:carteolol	카르테올롤	Carteolol
+ing:carvedilol	carvedilol	carvedilol
+ing:carvedilol	카르베딜롤	Carvedilol
+ing:caspofungin	caspofungin	caspofungin
+ing:caspofungin	카스포펀진	Caspofungin
+ing:cefetamet	cefetamet	cefetamet
+ing:cefetamet	세페타메트	Cefetamet
+ing:celecoxib	celecoxib	celecoxib
+ing:celecoxib	세레콕시브	Celecoxib
+ing:celiprolol	celiprolol	celiprolol
+ing:celiprolol	셀리프롤롤	Celiprolol
+ing:cemiplimab	cemiplimab	cemiplimab
+ing:cemiplimab	세미플리맙	Cemiplimab
+ing:centella titrated extract	centella titrated extract	centella titrated extract
+ing:ceritinib	ceritinib	ceritinib
+ing:ceritinib	세리티닙	Ceritinib
+ing:cetirizine	cetirizine	cetirizine
+ing:cetirizine	세티리진	Cetirizine
+ing:cetrorelix	cetrorelix	cetrorelix
+ing:cetrorelix	세트로렐릭스	Cetrorelix
+ing:cetuximab	cetuximab	cetuximab
+ing:cetuximab	세툭시맙	Cetuximab
+ing:chenodeoxycholic acid	chenodeoxycholic acid	chenodeoxycholic acid
+ing:chenodeoxycholic acid	케노데옥시콜산	Chenodeoxycholic Acid
+ing:chenodeoxycholic acid + ursodeoxycholic acid	chenodeoxycholic acid + ursodeoxycholic acid	chenodeoxycholic acid + ursodeoxycholic acid
+ing:chloral hydrate	chloral hydrate	chloral hydrate
+ing:chloral hydrate	포수클로랄	Chloral Hydrate
+ing:chlorambucil	chlorambucil	chlorambucil
+ing:chlorambucil	클로람부실	Chlorambucil
+ing:chloramphenicol	chloramphenicol	chloramphenicol
+ing:chloramphenicol	클로람페니콜	Chloramphenicol
+ing:chloramphenicol + dexamethasone + tetrahydrozoline	chloramphenicol + dexamethasone + tetrahydrozoline	chloramphenicol + dexamethasone + tetrahydrozoline
+ing:chlordiazepoxide	chlordiazepoxide	chlordiazepoxide
+ing:chlordiazepoxide	클로르디아제폭시드	Chlordiazepoxide
+ing:chlorhexidine	chlorhexidine	chlorhexidine
+ing:chlorhexidine	클로르헥시딘	Chlorhexidine
+ing:chlorhexidine + lidocaine	chlorhexidine + lidocaine	chlorhexidine + lidocaine
+ing:chlormadinone	chlormadinone	chlormadinone
+ing:chlormadinone	클로르마디논	Chlormadinone
+ing:chloroquine	chloroquine	chloroquine
+ing:chloroquine	클로로퀸	Chloroquine
+ing:chlorpheniramine	chlorpheniramine	chlorpheniramine
+ing:chlorpheniramine	클로르페니라민	Chlorpheniramine
+ing:chlorpheniramine + dipotassium glycyrrhizinate + naphazoline	chlorpheniramine + dipotassium glycyrrhizinate + naphazoline	chlorpheniramine + dipotassium glycyrrhizinate + naphazoline
+ing:chlorpromazine	chlorpromazine	chlorpromazine
+ing:chlorpromazine	클로르프로마진	Chlorpromazine
+ing:chlorprothixene	chlorprothixene	chlorprothixene
+ing:chlorprothixene	클로르프로틱센	Chlorprothixene
+ing:chlorthalidone	chlorthalidone	chlorthalidone
+ing:chlorthalidone	클로르탈리돈	Chlorthalidone
+ing:cholecalciferol	cholecalciferol	cholecalciferol
+ing:cholecalciferol	콜레칼시페롤	Cholecalciferol
+ing:choriogonadotropin α	choriogonadotropin α	choriogonadotropin α
+ing:choriogonadotropin α	코리오고나도트로핀알파	Choriogonadotropin α
+ing:chromium(51cr) edetate	chromium(51cr) edetate	chromium(51cr) edetate
+ing:ciclesonide	ciclesonide	ciclesonide
+ing:ciclesonide	시클레소니드	Ciclesonide
+ing:cilastatin	cilastatin	cilastatin
+ing:cilazapril	cilazapril	cilazapril
+ing:cilazapril	실라자프릴	Cilazapril
+ing:cilnidipine	cilnidipine	cilnidipine
+ing:cilnidipine	실니디핀	Cilnidipine
+ing:cilostazol	cilostazol	cilostazol
+ing:cilostazol	실로스타졸	Cilostazol
+ing:cinacalcet	cinacalcet	cinacalcet
+ing:cinacalcet	시나칼세트	Cinacalcet
+ing:cinnamon oil	cinnamon oil	cinnamon oil
+ing:cinnoxicam	cinnoxicam	cinnoxicam
+ing:cinnoxicam	시녹시캄	Cinnoxicam
+ing:ciprofibrate	ciprofibrate	ciprofibrate
+ing:ciprofibrate	시프로피브레이트	Ciprofibrate
+ing:ciprofloxacin	ciprofloxacin	ciprofloxacin
+ing:ciprofloxacin	시프로플록사신	Ciprofloxacin
+ing:cisatracurium	cisatracurium	cisatracurium
+ing:cisatracurium	시스아트라쿠륨	Cisatracurium
+ing:cisplatin	cisplatin	cisplatin
+ing:cisplatin	시스플라틴	Cisplatin
+ing:citalopram	citalopram	citalopram
+ing:citalopram	시탈로프람	Citalopram
+ing:citric acid	citric acid	citric acid
+ing:cladribine	cladribine	cladribine
+ing:cladribine	클라드리빈	Cladribine
+ing:clarithromycin	clarithromycin	clarithromycin
+ing:clarithromycin	클래리트로마이신	Clarithromycin
+ing:clazosentan	clazosentan	clazosentan
+ing:clazosentan	클라조센탄	Clazosentan
+ing:clemastine	clemastine	clemastine
+ing:clemastine	클레마스틴	Clemastine
+ing:clenbuterol	clenbuterol	clenbuterol
+ing:clenbuterol	클렌부테롤	Clenbuterol
+ing:clevudine	clevudine	clevudine
+ing:clevudine	클레부딘	Clevudine
+ing:clindamycin	clindamycin	clindamycin
+ing:clindamycin	클린다마이신	Clindamycin
+ing:clindamycin + benzoyl peroxide	clindamycin + benzoyl peroxide	clindamycin + benzoyl peroxide
+ing:clinofibrate	clinofibrate	clinofibrate
+ing:clinofibrate	클리노피브레이트	Clinofibrate
+ing:clobazam	clobazam	clobazam
+ing:clobazam	클로바잠	Clobazam
+ing:clobetasol	clobetasol	clobetasol
+ing:clobetasol propionate	clobetasol propionate	clobetasol propionate
+ing:clobetasol propionate	클로베타솔 프로피오네이트	Clobetasol Propionate
+ing:clobetasone butyrate	clobetasone butyrate	clobetasone butyrate
+ing:clobetasone butyrate	클로베타손 부티레이트	Clobetasone butyrate
+ing:clofarabine	clofarabine	clofarabine
+ing:clofarabine	클로파라빈	Clofarabine
+ing:clofazimine	clofazimine	clofazimine
+ing:clofazimine	클로파지민	Clofazimine
+ing:clofibrate	clofibrate	clofibrate
+ing:clofibrate	클로피브레이트	Clofibrate
+ing:clomiphene	clomiphene	clomiphene
+ing:clomipramine	clomipramine	clomipramine
+ing:clomipramine	클로미프라민	Clomipramine
+ing:clonazepam	clonazepam	clonazepam
+ing:clonazepam	클로나제팜	Clonazepam
+ing:clonidine	clonidine	clonidine
+ing:clonidine	클로니딘	Clonidine
+ing:clonixin	clonixin	clonixin
+ing:clonixin	클로닉신	Clonixin
+ing:clopidogrel	clopidogrel	clopidogrel
+ing:clopidogrel	클로피도그렐	Clopidogrel
+ing:clorazepate	clorazepate	clorazepate
+ing:clorazepate	클로라제핀산	Clorazepate
+ing:clostridium botulinum toxin type a	clostridium botulinum toxin type a	clostridium botulinum toxin type a
+ing:clostridium botulinum toxin type a	클로스트리디움보톨리눔독소A형	Clostridium Botulinum Toxin Type A
+ing:clostridium botulinum toxin type b	clostridium botulinum toxin type b	clostridium botulinum toxin type b
+ing:clotiazepam	clotiazepam	clotiazepam
+ing:clotiazepam	클로티아제팜	Clotiazepam
+ing:clozapine	clozapine	clozapine
+ing:clozapine	클로자핀	Clozapine
+ing:cobicistat	cobicistat	cobicistat
+ing:cobicistat	코비시스타트	Cobicistat
+ing:cobicistat + atazanavir	cobicistat + atazanavir	cobicistat + atazanavir
+ing:cobicistat + darunavir	cobicistat + darunavir	cobicistat + darunavir
+ing:cobicistat + elvitegravir + emtricitabine + tenofovir	cobicistat + elvitegravir + emtricitabine + tenofovir	cobicistat + elvitegravir + emtricitabine + tenofovir
+ing:cobicistat + elvitegravir + emtricitabine + tenofovir alafenamide	cobicistat + elvitegravir + emtricitabine + tenofovir alafenamide	cobicistat + elvitegravir + emtricitabine + tenofovir alafenamide
+ing:cobicistat + elvitegravir + emtricitabine + tenofovir disoproxil	cobicistat + elvitegravir + emtricitabine + tenofovir disoproxil	cobicistat + elvitegravir + emtricitabine + tenofovir disoproxil
+ing:cobimetinib	cobimetinib	cobimetinib
+ing:cobimetinib	코비메티닙	Cobimetinib
+ing:codeine	codeine	codeine
+ing:codeine	코데인	Codeine
+ing:codeine + acetaminophen	codeine + acetaminophen	codeine + acetaminophen
+ing:codeine + acetaminophen + ibuprofen	codeine + acetaminophen + ibuprofen	codeine + acetaminophen + ibuprofen
+ing:colchicine	colchicine	colchicine
+ing:colchicine	콜키신	Colchicine
+ing:colistin	colistin	colistin
+ing:colistin	콜리스틴	Colistin
+ing:conestat alfa	conestat alfa	conestat alfa
+ing:conjugated estrogen	conjugated estrogen	conjugated estrogen
+ing:conjugated estrogen + medroxyprogesterone	conjugated estrogen + medroxyprogesterone	conjugated estrogen + medroxyprogesterone
+ing:crizotinib	crizotinib	crizotinib
+ing:crizotinib	크리조티닙	Crizotinib
+ing:crotamiton	crotamiton	crotamiton
+ing:crotamiton	크로타미톤	Crotamiton
+ing:cyanocobalamin	cyanocobalamin	cyanocobalamin
+ing:cyclobenzaprine	cyclobenzaprine	cyclobenzaprine
+ing:cyclobenzaprine	시클로벤자프린	Cyclobenzaprine
+ing:cyclofenil	cyclofenil	cyclofenil
+ing:cyclofenil	시클로페닐	Cyclofenil
+ing:cyclopentolate	cyclopentolate	cyclopentolate
+ing:cyclopentolate	시클로펜톨레이트	Cyclopentolate
+ing:cyclophosphamide	cyclophosphamide	cyclophosphamide
+ing:cyclophosphamide	시클로포스파미드	Cyclophosphamide
+ing:cycloserine	cycloserine	cycloserine
+ing:cycloserine	시클로세린	Cycloserine
+ing:cyclosporine	cyclosporine	cyclosporine
+ing:cyclosporine	사이클로스포린	Cyclosporine
+ing:cyproheptadine	cyproheptadine	cyproheptadine
+ing:cyproheptadine	시프로헵타딘	Cyproheptadine
+ing:cyproterone	cyproterone	cyproterone
+ing:cyproterone	시프로테론	Cyproterone
+ing:cyproterone + ethinyl estradiol	cyproterone + ethinyl estradiol	cyproterone + ethinyl estradiol
+ing:cytarabine	cytarabine	cytarabine
+ing:cytarabine	시타라빈	Cytarabine
+ing:d-camphor	D-캄파	D-Camphor
+ing:d-camphor	d-camphor	d-camphor
+ing:d-mannitol	D-만니톨	D-Mannitol
+ing:d-mannitol	d-mannitol	d-mannitol
+ing:d-penicillamine	d-penicillamine	d-penicillamine
+ing:d-sorbitol	D-소르비톨	D-Sorbitol
+ing:d-sorbitol	d-sorbitol	d-sorbitol
+ing:d-sorbitol + glycerin + sodium citrate	d-sorbitol + glycerin + sodium citrate	d-sorbitol + glycerin + sodium citrate
+ing:dabigatran	dabigatran	dabigatran
+ing:dabrafenib	dabrafenib	dabrafenib
+ing:dabrafenib	다브라페닙	Dabrafenib
+ing:dacarbazine	dacarbazine	dacarbazine
+ing:dacarbazine	다카르바진	Dacarbazine
+ing:daclatasvir	daclatasvir	daclatasvir
+ing:daclatasvir	다클라타스비르	Daclatasvir
+ing:dacomitinib	dacomitinib	dacomitinib
+ing:dacomitinib	다코미티닙	Dacomitinib
+ing:dactinomycin	dactinomycin	dactinomycin
+ing:dactinomycin	닥티노마이신	Dactinomycin
+ing:danazol	danazol	danazol
+ing:danazol	다나졸	Danazol
+ing:dantrolene	dantrolene	dantrolene
+ing:dantrolene	단트롤렌	Dantrolene
+ing:dapagliflozin	dapagliflozin	dapagliflozin
+ing:dapagliflozin	다파글리플로진	Dapagliflozin
+ing:dapoxetine	dapoxetine	dapoxetine
+ing:dapoxetine	다폭세틴	Dapoxetine
+ing:dapsone	dapsone	dapsone
+ing:dapsone	답손	Dapsone
+ing:daratumumab	daratumumab	daratumumab
+ing:daratumumab	다라투무맙	Daratumumab
+ing:darbepoetin α	darbepoetin α	darbepoetin α
+ing:darunavir	darunavir	darunavir
+ing:darunavir	다루나비르	Darunavir
+ing:dasabuvir	dasabuvir	dasabuvir
+ing:dasabuvir	다사부비르	Dasabuvir
+ing:dasatinib	dasatinib	dasatinib
+ing:dasatinib	다사티닙	Dasatinib
+ing:daunorubicin	daunorubicin	daunorubicin
+ing:daunorubicin	다우노루비신	Daunorubicin
+ing:decitabine	decitabine	decitabine
+ing:decitabine	데시타빈	Decitabine
+ing:deferasirox	deferasirox	deferasirox
+ing:deferasirox	데페라시록스	Deferasirox
+ing:deferiprone	deferiprone	deferiprone
+ing:deferiprone	데페리프론	Deferiprone
+ing:deferoxamine	deferoxamine	deferoxamine
+ing:deferoxamine	데페록사민	Deferoxamine
+ing:defibrotide	defibrotide	defibrotide
+ing:defibrotide	데피브로타이드	Defibrotide
+ing:deflazacort	deflazacort	deflazacort
+ing:deflazacort	데프라자코르트	Deflazacort
+ing:degarelix	degarelix	degarelix
+ing:degarelix	데가렐릭스	Degarelix
+ing:delamanid	delamanid	delamanid
+ing:delamanid	델라마니드	Delamanid
+ing:delapril	delapril	delapril
+ing:delapril	델라프릴	Delapril
+ing:denopamine	denopamine	denopamine
+ing:denopamine	데노파민	Denopamine
+ing:denosumab	denosumab	denosumab
+ing:denosumab	데노수맙	Denosumab
+ing:deoxycholic acid	deoxycholic acid	deoxycholic acid
+ing:deoxycholic acid	데옥시콜산	Deoxycholic acid
+ing:desflurane	desflurane	desflurane
+ing:desflurane	데스플루란	Desflurane
+ing:desogestrel	desogestrel	desogestrel
+ing:desogestrel	데소게스트렐	Desogestrel
+ing:desogestrel + ethinyl estradiol	desogestrel + ethinyl estradiol	desogestrel + ethinyl estradiol
+ing:desonide	desonide	desonide
+ing:desonide	데소니드	Desonide
+ing:desoximetasone	desoximetasone	desoximetasone
+ing:desoximetasone	데속시메타손	Desoximetasone
+ing:desvenlafaxine	desvenlafaxine	desvenlafaxine
+ing:desvenlafaxine	데스벤라팍신	Desvenlafaxine
+ing:deucravacitinib	deucravacitinib	deucravacitinib
+ing:deucravacitinib	듀크라바시티닙	Deucravacitinib
+ing:deutetrabenazine	deutetrabenazine	deutetrabenazine
+ing:deutetrabenazine	듀테트라베나진	Deutetrabenazine
+ing:dexamethasone	dexamethasone	dexamethasone
+ing:dexamethasone	덱사메타손	Dexamethasone
+ing:dexbrompheniramine	dexbrompheniramine	dexbrompheniramine
+ing:dexbrompheniramine	덱스브롬페니라민	Dexbrompheniramine
+ing:dexbrompheniramine + pseudoephedrine	dexbrompheniramine + pseudoephedrine	dexbrompheniramine + pseudoephedrine
+ing:dexibuprofen	dexibuprofen	dexibuprofen
+ing:dexibuprofen	덱시부프로펜	Dexibuprofen
+ing:dexketoprofen	dexketoprofen	dexketoprofen
+ing:dexketoprofen	덱스케토프로펜	Dexketoprofen
+ing:dexlansoprazole	dexlansoprazole	dexlansoprazole
+ing:dexlansoprazole	덱스란소프라졸	Dexlansoprazole
+ing:dexmedetomidine	dexmedetomidine	dexmedetomidine
+ing:dexmedetomidine	덱스메데토미딘	Dexmedetomidine
+ing:dexrazoxane	dexrazoxane	dexrazoxane
+ing:dexrazoxane	덱스라족산	Dexrazoxane
+ing:dextromethorphan	dextromethorphan	dextromethorphan
+ing:dextromethorphan	덱스트로메토르판	Dextromethorphan
+ing:diacerein	diacerein	diacerein
+ing:diacerein	디아세레인	Diacerein
+ing:diastase-protease-cellulase	diastase-protease-cellulase	diastase-protease-cellulase
+ing:diazepam	diazepam	diazepam
+ing:diazepam	디아제팜	Diazepam
+ing:diazoxide	diazoxide	diazoxide
+ing:dibasic sodium phosphate	dibasic sodium phosphate	dibasic sodium phosphate
+ing:dibasic sodium phosphate	인산일수소나트륨	Dibasic sodium phosphate
+ing:dibasic sodium phosphate + monobasic sodium phosphate	dibasic sodium phosphate + monobasic sodium phosphate	dibasic sodium phosphate + monobasic sodium phosphate
+ing:dibasic sodium phosphate/ monobasic sodium phosphate	dibasic sodium phosphate/ monobasic sodium phosphate	dibasic sodium phosphate/ monobasic sodium phosphate
+ing:diclofenac	diclofenac	diclofenac
+ing:diclofenac	디클로페낙	Diclofenac
+ing:diclofenac + misoprostol	diclofenac + misoprostol	diclofenac + misoprostol
+ing:dicyclomine	dicyclomine	dicyclomine
+ing:dicyclomine	디시클로민	Dicyclomine
+ing:dienoestrol	dienestrol	dienestrol
+ing:dienoestrol	dienoestrol	dienoestrol
+ing:dienoestrol	디에네스트롤	Dienestrol
+ing:dienogest	dienogest	dienogest
+ing:dienogest	디에노게스트	Dienogest
+ing:diethylpropion	diethylpropion	diethylpropion
+ing:diethylpropion	디에틸프로피온	Diethylpropion
+ing:diflorasone diacetate	diflorasone diacetate	diflorasone diacetate
+ing:diflorasone diacetate	디플로라손디아세테이트	Diflorasone diacetate
+ing:diflucortolone valerate	diflucortolone valerate	diflucortolone valerate
+ing:diflucortolone valerate	디플루코르톨론발레레이트	Diflucortolone valerate
+ing:diflunisal	diflunisal	diflunisal
+ing:diflunisal	디플루니살	Diflunisal
+ing:difluprednate	difluprednate	difluprednate
+ing:difluprednate	디플루프레드네이트	Difluprednate
+ing:digoxin	digoxin	digoxin
+ing:digoxin	디곡신	Digoxin
+ing:dihydrocodeine	dihydrocodeine	dihydrocodeine
+ing:dihydrocodeine	디히드로코데인	Dihydrocodeine
+ing:dihydrocodeine + chlorpheniramine + methylephedrine + ammonium chloride	dihydrocodeine + chlorpheniramine + methylephedrine + ammonium chloride	dihydrocodeine + chlorpheniramine + methylephedrine + ammonium chloride
+ing:dihydrocodeine + chlorpheniramine + methylephedrine + caffeine	dihydrocodeine + chlorpheniramine + methylephedrine + caffeine	dihydrocodeine + chlorpheniramine + methylephedrine + caffeine
+ing:dihydrocodeine + chlorpheniramine + methylephedrine + guaifenesin	dihydrocodeine + chlorpheniramine + methylephedrine + guaifenesin	dihydrocodeine + chlorpheniramine + methylephedrine + guaifenesin
+ing:dihydroergotamine	dihydroergotamine	dihydroergotamine
+ing:dihydroergotamine	디히드로에르고타민	Dihydroergotamine
+ing:diltiazem	diltiazem	diltiazem
+ing:diltiazem	딜티아젬	Diltiazem
+ing:dimenhydrinate	dimenhydrinate	dimenhydrinate
+ing:dimenhydrinate	디멘히드리네이트	Dimenhydrinate
+ing:dimercapto succinic acid	dimercapto succinic acid	dimercapto succinic acid
+ing:dimethyl fumarate	dimethyl fumarate	dimethyl fumarate
+ing:dimethyl fumarate	디메틸푸마르산염	Dimethyl Fumarate
+ing:dimethyl sulfoxide	dimethyl sulfoxide	dimethyl sulfoxide
+ing:dimethyl sulfoxide	디메틸설폭시드	Dimethyl Sulfoxide
+ing:dinoprostone	dinoprostone	dinoprostone
+ing:dinoprostone	디노프로스톤	Dinoprostone
+ing:dioctahedral smectite	dioctahedral smectite	dioctahedral smectite
+ing:dioctahedral smectite	디옥타헤드랄스멕타이트	Dioctahedral smectite
+ing:diphenylpyraline	diphenylpyraline	diphenylpyraline
+ing:diphenylpyraline	디페닐피랄린	Diphenylpyraline
+ing:dipotassium glycyrrhizinate	dipotassium glycyrrhizinate	dipotassium glycyrrhizinate
+ing:diprophylline	diprophylline	diprophylline
+ing:diprophylline	디프로필린	Diprophylline
+ing:dipyridamole	dipyridamole	dipyridamole
+ing:dipyridamole	디피리다몰	Dipyridamole
+ing:dirithromycin	dirithromycin	dirithromycin
+ing:dirithromycin	디리트로마이신	Dirithromycin
+ing:disodium oxidronate	disodium oxidronate	disodium oxidronate
+ing:disodium oxidronate	옥시드론산이나트륨	Disodium Oxidronate
+ing:divalproex	divalproex	divalproex
+ing:divalproex	디발프로엑스	Divalproex
+ing:dizet100	dizet100	dizet100
+ing:dl-camphor	DL-캄파	DL-Camphor
+ing:dl-camphor	dl-camphor	dl-camphor
+ing:dobutamine	dobutamine	dobutamine
+ing:dobutamine	도부타민	Dobutamine
+ing:docetaxel	docetaxel	docetaxel
+ing:docetaxel	도세탁셀	Docetaxel
+ing:docusate	docusate	docusate
+ing:docusate	도큐세이트	Docusate
+ing:dolasetron	dolasetron	dolasetron
+ing:dolasetron	돌라세트론	Dolasetron
+ing:dolutegravir	dolutegravir	dolutegravir
+ing:dolutegravir	돌루테그라비르	Dolutegravir
+ing:domperidone	domperidone	domperidone
+ing:domperidone	돔페리돈	Domperidone
+ing:donepezil	donepezil	donepezil
+ing:donepezil	도네페질	Donepezil
+ing:dopamine	dopamine	dopamine
+ing:dopamine	도파민	Dopamine
+ing:doravirine	doravirine	doravirine
+ing:doravirine	도라비린	Doravirine
+ing:doravirine + lamivudine + tenofovir disoproxil	doravirine + lamivudine + tenofovir disoproxil	doravirine + lamivudine + tenofovir disoproxil
+ing:doravirine/lamivudine/tenofovir disoproxil	doravirine/lamivudine/tenofovir disoproxil	doravirine/lamivudine/tenofovir disoproxil
+ing:doripenem	doripenem	doripenem
+ing:doripenem	도리페넴	Doripenem
+ing:dorzolamide	dorzolamide	dorzolamide
+ing:dorzolamide	도르졸라미드	Dorzolamide
+ing:dostarlimab	dostarlimab	dostarlimab
+ing:dostarlimab	도스탈리맙	Dostarlimab
+ing:dothiepin	dosulepin	dosulepin
+ing:dothiepin	dothiepin	dothiepin
+ing:dothiepin	도티에핀	Dothiepin
+ing:doxazosin	doxazosin	doxazosin
+ing:doxazosin	독사조신	Doxazosin
+ing:doxepin	doxepin	doxepin
+ing:doxepin	독세핀	Doxepin
+ing:doxifluridine	doxifluridine	doxifluridine
+ing:doxifluridine	독시플루리딘	Doxifluridine
+ing:doxorubicin	doxorubicin	doxorubicin
+ing:doxorubicin	독소루비신	Doxorubicin
+ing:doxycycline	doxycycline	doxycycline
+ing:doxycycline	독시사이클린	Doxycycline
+ing:doxylamine	doxylamine	doxylamine
+ing:doxylamine	독시라민	Doxylamine
+ing:dronedarone	dronedarone	dronedarone
+ing:dronedarone	드로네다론	Dronedarone
+ing:drospirenone	drospirenone	drospirenone
+ing:drospirenone	드로스피레논	Drospirenone
+ing:drospirenone + ethinyl estradiol	drospirenone + ethinyl estradiol	drospirenone + ethinyl estradiol
+ing:dulaglutide	dulaglutide	dulaglutide
+ing:dulaglutide	둘라글루타이드	Dulaglutide
+ing:duloxetine	duloxetine	duloxetine
+ing:duloxetine	둘록세틴	Duloxetine
+ing:durvalumab	durvalumab	durvalumab
+ing:durvalumab	더발루맙	Durvalumab
+ing:dutasteride	dutasteride	dutasteride
+ing:dutasteride	두타스테리드	Dutasteride
+ing:dydrogesterone	dydrogesterone	dydrogesterone
+ing:dydrogesterone	디드로게스테론	Dydrogesterone
+ing:ebastine	ebastine	ebastine
+ing:ebastine	에바스틴	Ebastine
+ing:ebastine + pseudoephedrine	ebastine + pseudoephedrine	ebastine + pseudoephedrine
+ing:eculizumab	eculizumab	eculizumab
+ing:eculizumab	에쿨리주맙	Eculizumab
+ing:edaravone	edaravone	edaravone
+ing:edaravone	에다라본	Edaravone
+ing:edetate calcium disodium	calcium edta	calcium edta
+ing:edetate calcium disodium	edetate calcium disodium	edetate calcium disodium
+ing:edetate calcium disodium	에데트산칼슘나트륨	Edetate Calcium Disodium(Calcium EDTA)
+ing:edoxaban	edoxaban	edoxaban
+ing:edoxaban	에독사반	Edoxaban
+ing:efavirenz	efavirenz	efavirenz
+ing:efavirenz	에파비렌즈	Efavirenz
+ing:eflapegrastim	eflapegrastim	eflapegrastim
+ing:eflapegrastim	에플라페그라스팀	Eflapegrastim
+ing:efmoroctocog alfa	efmoroctocog alfa	efmoroctocog alfa
+ing:efmoroctocog alfa	에프모록토코그알파	Efmoroctocog alfa
+ing:efonidipine	efonidipine	efonidipine
+ing:efonidipine	에포니디핀	Efonidipine
+ing:elbasvir	elbasvir	elbasvir
+ing:elbasvir	엘바스비르	Elbasvir
+ing:elbasvir + grazoprevir	elbasvir + grazoprevir	elbasvir + grazoprevir
+ing:elcatonin	elcatonin	elcatonin
+ing:elcatonin	엘카토닌	Elcatonin
+ing:eliglustat	eliglustat	eliglustat
+ing:eliglustat	엘리글루스타트	Eliglustat
+ing:elosulfase alfa	elosulfase alfa	elosulfase alfa
+ing:elosulfase alfa	엘로설파제알파	Elosulfase alfa
+ing:elotuzumab	elotuzumab	elotuzumab
+ing:elotuzumab	엘로투주맙	Elotuzumab
+ing:elranatamab	elranatamab	elranatamab
+ing:elranatamab	엘라나타맙	Elranatamab
+ing:eltrombopag	eltrombopag	eltrombopag
+ing:eltrombopag	엘트롬보팍	Eltrombopag
+ing:elvitegravir	elvitegravir	elvitegravir
+ing:emorfazone	emorfazone	emorfazone
+ing:emorfazone	에모르파존	Emorfazone
+ing:empagliflozin	empagliflozin	empagliflozin
+ing:empagliflozin	엠파글리플로진	Empagliflozin
+ing:emtricitabine	emtricitabine	emtricitabine
+ing:emtricitabine	엠트리시타빈	Emtricitabine
+ing:emtricitabine + tenofovir	emtricitabine + tenofovir	emtricitabine + tenofovir
+ing:emtricitabine + tenofovir + cobicistat + elvitegravir	emtricitabine + tenofovir + cobicistat + elvitegravir	emtricitabine + tenofovir + cobicistat + elvitegravir
+ing:emtricitabine + tenofovir + rilpivirine	emtricitabine + tenofovir + rilpivirine	emtricitabine + tenofovir + rilpivirine
+ing:enalapril	enalapril	enalapril
+ing:enalapril	에날라프릴	Enalapril
+ing:enarodustat	enarodustat	enarodustat
+ing:enarodustat	에나로두스타트	Enarodustat
+ing:enavogliflozin	enavogliflozin	enavogliflozin
+ing:enavogliflozin	이나보글리플로진	Enavogliflozin
+ing:enfuvirtide	enfuvirtide	enfuvirtide
+ing:enfuvirtide	엔푸버티드	Enfuvirtide
+ing:enocitabine	enocitabine	enocitabine
+ing:enocitabine	에노시타빈	Enocitabine
+ing:enoxacin	enoxacin	enoxacin
+ing:enoxacin	에녹사신	Enoxacin
+ing:entacapone	entacapone	entacapone
+ing:entecavir	entecavir	entecavir
+ing:entecavir	엔테카비르	Entecavir
+ing:enterococcus faecalis	enterococcus faecalis	enterococcus faecalis
+ing:entrectinib	entrectinib	entrectinib
+ing:entrectinib	엔트렉티닙	Entrectinib
+ing:enviomycin	enviomycin	enviomycin
+ing:enviomycin	엔비오마이신	Enviomycin
+ing:enzalutamide	enzalutamide	enzalutamide
+ing:enzalutamide	엔잘루타마이드	Enzalutamide
+ing:eob-dtpa	eob-dtpa	eob-dtpa
+ing:ephedrine	ephedrine	ephedrine
+ing:ephedrine	에페드린	Ephedrine
+ing:epinastine	epinastine	epinastine
+ing:epinastine	에피나스틴	Epinastine
+ing:epinephrine	epinephrine	epinephrine
+ing:epinephrine	에피네프린	Epinephrine
+ing:epirubicin	epirubicin	epirubicin
+ing:epirubicin	에피루비신	Epirubicin
+ing:eprosartan	eprosartan	eprosartan
+ing:eprosartan	에프로사르탄	Eprosartan
+ing:ergometrine	ergometrine	ergometrine
+ing:ergotamine	ergotamine	ergotamine
+ing:ergotamine	에르고타민	Ergotamine
+ing:ergotamine + anhydrous caffeine	ergotamine + anhydrous caffeine	ergotamine + anhydrous caffeine
+ing:ergotamine + caffeine	ergotamine + caffeine	ergotamine + caffeine
+ing:eribulin	eribulin	eribulin
+ing:eribulin	에리불린	Eribulin
+ing:erlotinib	erlotinib	erlotinib
+ing:erlotinib	엘로티닙	Erlotinib
+ing:ertapenem	ertapenem	ertapenem
+ing:ertapenem	에르타페넴	Ertapenem
+ing:ertugliflozin	ertugliflozin	ertugliflozin
+ing:ertugliflozin	에르투글리플로진	Ertugliflozin
+ing:erythromycin	erythromycin	erythromycin
+ing:erythromycin	에리트로마이신	Erythromycin
+ing:erythromycin + acetylsulfisoxazole	erythromycin + acetylsulfisoxazole	erythromycin + acetylsulfisoxazole
+ing:erythromycin + colistin	erythromycin + colistin	erythromycin + colistin
+ing:erythropoietin	erythropoietin	erythropoietin
+ing:erythropoietin	에리스로포이에틴	Erythropoietin
+ing:escitalopram	escitalopram	escitalopram
+ing:escitalopram	에스시탈로프람	Escitalopram
+ing:esketamine	esketamine	esketamine
+ing:esketamine	에스케타민	Esketamine
+ing:eslicarbazepine acetate	eslicarbazepine acetate	eslicarbazepine acetate
+ing:eslicarbazepine acetate	에슬리카르바제핀아세테이트	Eslicarbazepine acetate
+ing:esmolol	esmolol	esmolol
+ing:esmolol	에스몰롤	Esmolol
+ing:esomeprazole	esomeprazole	esomeprazole
+ing:esomeprazole	에스오메프라졸	Esomeprazole
+ing:esomeprazole + calcium carbonate	esomeprazole + calcium carbonate	esomeprazole + calcium carbonate
+ing:esomeprazole + magnesium hydroxide	esomeprazole + magnesium hydroxide	esomeprazole + magnesium hydroxide
+ing:esomeprazole + naproxen	esomeprazole + naproxen	esomeprazole + naproxen
+ing:esomeprazole + sodium bicarbonate	esomeprazole + sodium bicarbonate	esomeprazole + sodium bicarbonate
+ing:estradiol	estradiol	estradiol
+ing:estradiol	에스트라디올	Estradiol
+ing:estramustine	estramustine	estramustine
+ing:estramustine	에스트라머스틴	Estramustine
+ing:estriol	estriol	estriol
+ing:estriol	에스트리올	Estriol
+ing:estrogen	estrogen	estrogen
+ing:estropipate	estropipate	estropipate
+ing:estropipate	에스트로피페이트	Estropipate
+ing:eszopiclone	eszopiclone	eszopiclone
+ing:eszopiclone	에스조피클론	Eszopiclone
+ing:ethambutol	ethambutol	ethambutol
+ing:ethambutol	에탐부톨	Ethambutol
+ing:ethanol	ethanol	ethanol
+ing:ethanol	에탄올	Ethanol
+ing:ethinyl estradiol	ethinyl estradiol	ethinyl estradiol
+ing:ethinyl estradiol	에티닐 에스트라디올	Ethinyl Estradiol
+ing:ethinylestradiol	ethinylestradiol	ethinylestradiol
+ing:ethinylestradiol + cyproterone	ethinylestradiol + cyproterone	ethinylestradiol + cyproterone
+ing:ethinylestradiol + desogestrel	ethinylestradiol + desogestrel	ethinylestradiol + desogestrel
+ing:ethinylestradiol + drospirenone	ethinylestradiol + drospirenone	ethinylestradiol + drospirenone
+ing:ethinylestradiol + gestodene	ethinylestradiol + gestodene	ethinylestradiol + gestodene
+ing:ethinylestradiol + levonorgestrel	ethinylestradiol + levonorgestrel	ethinylestradiol + levonorgestrel
+ing:ethosuximide	ethosuximide	ethosuximide
+ing:ethosuximide	에토숙시미드	Ethosuximide
+ing:ethyl loflazepate	ethyl loflazepate	ethyl loflazepate
+ing:ethyl loflazepate	에틸로플라제페이트	Ethyl Loflazepate
+ing:etidronate	etidronate	etidronate
+ing:etidronate	에티드로네이트	Etidronate
+ing:etizolam	etizolam	etizolam
+ing:etizolam	에티졸람	Etizolam
+ing:etodolac	etodolac	etodolac
+ing:etodolac	에토돌락	Etodolac
+ing:etofenamate	etofenamate	etofenamate
+ing:etofenamate	에토페나메이트	Etofenamate
+ing:etofibrate	etofibrate	etofibrate
+ing:etofibrate	에토피브레이트	Etofibrate
+ing:etomidate	etomidate	etomidate
+ing:etomidate	에토미데이트	Etomidate
+ing:etonogestrel	etonogestrel	etonogestrel
+ing:etonogestrel	에토노게스트렐	Etonogestrel
+ing:etonogestrel + ethinyl estradiol	etonogestrel + ethinyl estradiol	etonogestrel + ethinyl estradiol
+ing:etoposide	etoposide	etoposide
+ing:etoposide	에토포시드	Etoposide
+ing:etoricoxib	etoricoxib	etoricoxib
+ing:etoricoxib	에토리콕시브	Etoricoxib
+ing:etravirine	etravirine	etravirine
+ing:etravirine	에트라비린	Etravirine
+ing:evening primrose oil	evening primrose oil	evening primrose oil
+ing:evening primrose oil	월견초종자유(달맞이꽃종자유)	Evening Primrose Oil
+ing:everolimus	everolimus	everolimus
+ing:everolimus	에베로리무스	Everolimus
+ing:evocalcet	evocalcet	evocalcet
+ing:evocalcet	에보칼세트	Evocalcet
+ing:evogliptin	evogliptin	evogliptin
+ing:evogliptin	에보글립틴	Evogliptin
+ing:evolocumab	evolocumab	evolocumab
+ing:evolocumab	에볼로쿠맙	Evolocumab
+ing:exametazime	exametazime	exametazime
+ing:exametazime	엑사메타짐	Exametazime
+ing:exemestane	exemestane	exemestane
+ing:exemestane	엑스메스탄	Exemestane
+ing:exenatide	exenatide	exenatide
+ing:exenatide	엑세나타이드	Exenatide
+ing:ezetimibe	ezetimibe	ezetimibe
+ing:ezetimibe	에제티미브	Ezetimibe
+ing:ezetimibe + simvastatin	ezetimibe + simvastatin	ezetimibe + simvastatin
+ing:factor ix fc fusion protein recombinant	factor ix fc fusion protein recombinant	factor ix fc fusion protein recombinant
+ing:factor ix fc fusion protein recombinant	에프트레노나코그-알파(혈액응고인자IX-Fc융합단백, 유전자재조합)	Factor IX Fc fusion protein recombinant
+ing:fampridine	fampridine	fampridine
+ing:fampridine	팜프리딘	Fampridine
+ing:faricimab	faricimab	faricimab
+ing:faricimab	파리시맙	Faricimab
+ing:febuxostat	febuxostat	febuxostat
+ing:febuxostat	페북소스타트	Febuxostat
+ing:fedratinib	fedratinib	fedratinib
+ing:fedratinib	페드라티닙	Fedratinib
+ing:felodipine	felodipine	felodipine
+ing:felodipine	펠로디핀	Felodipine
+ing:fennel	fennel	fennel
+ing:fennel oil	fennel oil	fennel oil
+ing:fenofibrate	fenofibrate	fenofibrate
+ing:fenofibrate	페노피브레이트	Fenofibrate
+ing:fenoprofen	fenoprofen	fenoprofen
+ing:fenoprofen	페노프로펜	Fenoprofen
+ing:fenoterol	fenoterol	fenoterol
+ing:fenoterol	페노테롤	Fenoterol
+ing:fentanyl	fentanyl	fentanyl
+ing:fentanyl	펜타닐	Fentanyl
+ing:fenticonazole	fenticonazole	fenticonazole
+ing:fenticonazole	펜티코나졸	Fenticonazole
+ing:ferucarbotran	ferucarbotran	ferucarbotran
+ing:ferucarbotran	페루카르보트란	Ferucarbotran
+ing:ferumoxide	ferumoxide	ferumoxide
+ing:ferumoxide	페럼옥시드	Ferumoxide
+ing:fesoterodine	fesoterodine	fesoterodine
+ing:fesoterodine	페소테로딘	Fesoterodine
+ing:fexofenadine	fexofenadine	fexofenadine
+ing:fexofenadine	펙소페나딘	Fexofenadine
+ing:fexuprazan	fexuprazan	fexuprazan
+ing:fexuprazan	펙수프라잔	Fexuprazan
+ing:filgotinib	filgotinib	filgotinib
+ing:filgotinib	필고티닙	Filgotinib
+ing:fimasartan	fimasartan	fimasartan
+ing:fimasartan	피마사르탄	Fimasartan
+ing:finasteride	finasteride	finasteride
+ing:finasteride	피나스테리드	Finasteride
+ing:finerenone	finerenone	finerenone
+ing:finerenone	피네레논	Finerenone
+ing:fingolimod	fingolimod	fingolimod
+ing:fingolimod	핀골리모드	Fingolimod
+ing:flecainide	flecainide	flecainide
+ing:flecainide	플레카이니드	Flecainide
+ing:fleroxacin	fleroxacin	fleroxacin
+ing:fleroxacin	플레록사신	Fleroxacin
+ing:florapronol(18f)	florapronol(18f)	florapronol(18f)
+ing:florapronol(18f)	플로라프로놀(18F)	Florapronol(18F)
+ing:florbetaben(18f)	florbetaben(18f)	florbetaben(18f)
+ing:florbetaben(18f)	플로르베타벤(18F)	Florbetaben(18F)
+ing:flubendazole	flubendazole	flubendazole
+ing:flubendazole	플루벤다졸	Flubendazole
+ing:fluciclovine(18f)	fluciclovine(18f)	fluciclovine(18f)
+ing:fluciclovine(18f)	플루시클로빈(18F)액	Fluciclovine(18F)
+ing:fluconazole	fluconazole	fluconazole
+ing:fluconazole	플루코나졸	Fluconazole
+ing:fludarabine	fludarabine	fludarabine
+ing:fludarabine	플루다라빈	Fludarabine
+ing:fludrocortisone	fludrocortisone	fludrocortisone
+ing:fludrocortisone	플루드로코르티손	Fludrocortisone
+ing:flufenamic acid	flufenamic acid	flufenamic acid
+ing:flufenamic acid	플루페남산	Flufenamic acid
+ing:flunarizine	flunarizine	flunarizine
+ing:flunarizine	플루나리진	Flunarizine
+ing:flunitrazepam	flunitrazepam	flunitrazepam
+ing:flunitrazepam	플루니트라제팜	Flunitrazepam
+ing:fluocinolone acetonide	fluocinolone acetonide	fluocinolone acetonide
+ing:fluocinolone acetonide	플루오시놀론아세토니드	Fluocinolone Acetonide
+ing:fluocinonide	fluocinonide	fluocinonide
+ing:fluocinonide	플루오시노니드	Fluocinonide
+ing:fluoroestradiol(18f)	fluoroestradiol(18f)	fluoroestradiol(18f)
+ing:fluoroestradiol(18f)	플루오로에스트라디올(18F)	Fluoroestradiol(18F)
+ing:fluorometholone	fluorometholone	fluorometholone
+ing:fluorometholone	플루오로메톨론	Fluorometholone
+ing:fluoropropyl-cit	fluoropropyl-cit	fluoropropyl-cit
+ing:fluorouracil	5-fluorouracil	5-fluorouracil
+ing:fluorouracil	5-fu	5-fu
+ing:fluorouracil	fluorouracil	fluorouracil
+ing:fluorouracil	플루오로우라실	Fluorouracil
+ing:fluoxetine	fluoxetine	fluoxetine
+ing:fluoxetine	플루옥세틴	Fluoxetine
+ing:fluoxymesterone	fluoxymesterone	fluoxymesterone
+ing:fluoxymesterone	플루옥시메스테론	Fluoxymesterone
+ing:flurazepam	flurazepam	flurazepam
+ing:flurazepam	플루라제팜	Flurazepam
+ing:flurbiprofen	flurbiprofen	flurbiprofen
+ing:flurbiprofen	플루르비프로펜	Flurbiprofen
+ing:flutamide	flutamide	flutamide
+ing:flutamide	플루타미드	Flutamide
+ing:flutemetamol(18f)	flutemetamol(18f)	flutemetamol(18f)
+ing:flutemetamol(18f)	플루트메타몰(18F)	Flutemetamol (18F)
+ing:fluticasone	fluticasone	fluticasone
+ing:fluticasone	플루티카손	Fluticasone
+ing:fluticasone/salmeterol	fluticasone/salmeterol	fluticasone/salmeterol
+ing:fluvastatin	fluvastatin	fluvastatin
+ing:fluvastatin	플루바스타틴	Fluvastatin
+ing:fluvoxamine	fluvoxamine	fluvoxamine
+ing:fluvoxamine	플루복사민	Fluvoxamine
+ing:follicle-stimulating hormone	corifollitropin alfa	corifollitropin alfa
+ing:follicle-stimulating hormone	follicle-stimulating hormone	follicle-stimulating hormone
+ing:follicle-stimulating hormone	follitropin	follitropin
+ing:follicle-stimulating hormone	follitropin alfa	follitropin alfa
+ing:follicle-stimulating hormone	follitropin beta	follitropin beta
+ing:follicle-stimulating hormone	urofollitropin	urofollitropin
+ing:follitropin delta	follitropin delta	follitropin delta
+ing:follitropin delta	폴리트로핀델타	Follitropin delta
+ing:formoterol	formoterol	formoterol
+ing:formoterol	포르모테롤	Formoterol
+ing:fosaprepitant	fosaprepitant	fosaprepitant
+ing:fosaprepitant	포스아프레피탄트	Fosaprepitant
+ing:foscarnet	foscarnet	foscarnet
+ing:foscarnet	포스카네트	Foscarnet
+ing:fosinopril	fosinopril	fosinopril
+ing:fosinopril	포시노프릴	Fosinopril
+ing:fosnetupitant	fosnetupitant	fosnetupitant
+ing:fosnetupitant	포스네투피탄트	Fosnetupitant
+ing:fosnetupitant + palonosetron	fosnetupitant + palonosetron	fosnetupitant + palonosetron
+ing:fosphenytoin	fosphenytoin	fosphenytoin
+ing:fosphenytoin	포스페니토인	Fosphenytoin
+ing:freeze-dried bcg vaccine	freeze-dried bcg vaccine	freeze-dried bcg vaccine
+ing:fremanezumab	fremanezumab	fremanezumab
+ing:fremanezumab	프레마네주맙	Fremanezumab
+ing:frovatriptan	frovatriptan	frovatriptan
+ing:frovatriptan	프로바트립탄	Frovatriptan
+ing:fulvestrant	fulvestrant	fulvestrant
+ing:fulvestrant	풀베스트란트	Fulvestrant
+ing:furosemide	furosemide	furosemide
+ing:furosemide	푸로세미드	Furosemide
+ing:fusidic acid	fusidic acid	fusidic acid
+ing:fusidic acid	푸시딘산	Fusidic Acid
+ing:gabapentin	gabapentin	gabapentin
+ing:gabapentin	가바펜틴	Gabapentin
+ing:gabexate	gabexate	gabexate
+ing:gabexate	가벡세이트	Gabexate
+ing:gadobenate dimeglumine	gadobenate dimeglumine	gadobenate dimeglumine
+ing:gadobenate dimeglumine	가도베네이트디메글루민	Gadobenate dimeglumine
+ing:gadobutrol	gadobutrol	gadobutrol
+ing:gadobutrol	가도부트롤	Gadobutrol
+ing:gadolinium	gadolinium	gadolinium
+ing:gadolinium + eob-dtpa	gadolinium + eob-dtpa	gadolinium + eob-dtpa
+ing:gadoterate meglumine	gadoterate meglumine	gadoterate meglumine
+ing:gadoterate meglumine	가도테레이트메글루민	Gadoterate meglumine
+ing:gadoteridol	gadoteridol	gadoteridol
+ing:gadoteridol	가도테리돌	Gadoteridol
+ing:galantamine	galantamine	galantamine
+ing:galantamine	갈란타민	Galantamine
+ing:galcanezumab	galcanezumab	galcanezumab
+ing:galcanezumab	갈카네주맙	Galcanezumab
+ing:gallium citrate(67ga)	gallium citrate(67ga)	gallium citrate(67ga)
+ing:gallium citrate(67ga)	시트르산갈륨(67Ga)	Gallium Citrate(67Ga)
+ing:ganciclovir	ganciclovir	ganciclovir
+ing:ganciclovir	간시클로버	Ganciclovir
+ing:ganirelix	ganirelix	ganirelix
+ing:ganirelix	가니렐릭스	Ganirelix
+ing:gatifloxacin	gatifloxacin	gatifloxacin
+ing:gatifloxacin	가티플록사신	Gatifloxacin
+ing:gefitinib	gefitinib	gefitinib
+ing:gefitinib	게피티니브	Gefitinib
+ing:gemcitabine	gemcitabine	gemcitabine
+ing:gemcitabine	젬시타빈	Gemcitabine
+ing:gemfibrozil	gemfibrozil	gemfibrozil
+ing:gemfibrozil	겜피브로질	Gemfibrozil
+ing:gemifloxacin	gemifloxacin	gemifloxacin
+ing:gemifloxacin	제미플록사신	Gemifloxacin
+ing:gemigliptin	gemigliptin	gemigliptin
+ing:gemigliptin	제미글립틴	Gemigliptin
+ing:gentamicin	gentamicin	gentamicin
+ing:gentamicin	겐타마이신	Gentamicin
+ing:gestodene	gestodene	gestodene
+ing:gestodene	게스토덴	Gestodene
+ing:gestodene + ethinyl estradiol	gestodene + ethinyl estradiol	gestodene + ethinyl estradiol
+ing:gestrinone	gestrinone	gestrinone
+ing:gestrinone	게스트리논	Gestrinone
+ing:gilteritinib	gilteritinib	gilteritinib
+ing:gilteritinib	길테리티닙	Gilteritinib
+ing:gimeracil	gimeracil	gimeracil
+ing:gimeracil	기메라실	Gimeracil
+ing:gimeracil + oteracil + tegafur	gimeracil + oteracil + tegafur	gimeracil + oteracil + tegafur
+ing:ginkgo biloba leaf extract	ginkgo biloba leaf extract	ginkgo biloba leaf extract
+ing:ginkgo biloba leaf extract	은행엽엑스	Ginkgo biloba leaf Extract
+ing:glatiramer	glatiramer	glatiramer
+ing:glatiramer	글라티라머	Glatiramer
+ing:glecaprevir	glecaprevir	glecaprevir
+ing:glecaprevir	글레카프레비르	Glecaprevir
+ing:glecaprevir + pibrentasvir	glecaprevir + pibrentasvir	glecaprevir + pibrentasvir
+ing:glecaprevir/pibrentasvir	glecaprevir/pibrentasvir	glecaprevir/pibrentasvir
+ing:glibenclamide	glibenclamide	glibenclamide
+ing:glibenclamide	글리벤클라미드	Glibenclamide
+ing:gliclazide	gliclazide	gliclazide
+ing:gliclazide	글리클라지드	Gliclazide
+ing:glimepiride	glimepiride	glimepiride
+ing:glimepiride	글리메피리드	Glimepiride
+ing:glipizide	glipizide	glipizide
+ing:glipizide	글리피지드	Glipizide
+ing:glucametacin	glucametacin	glucametacin
+ing:glucametacin	글루카메타신	Glucametacin
+ing:glutamine	glutamine	glutamine
+ing:glycerin	glycerin	glycerin
+ing:glycerin	글리세린	Glycerin
+ing:golimumab	golimumab	golimumab
+ing:golimumab	골리무맙	Golimumab
+ing:goserelin	goserelin	goserelin
+ing:goserelin	고세렐린	Goserelin
+ing:granisetron	granisetron	granisetron
+ing:granisetron	그라니세트론	Granisetron
+ing:grazoprevir	grazoprevir	grazoprevir
+ing:grazoprevir	그라조프레비르	Grazoprevir
+ing:griseofulvin	griseofulvin	griseofulvin
+ing:griseofulvin	그리세오풀빈	Griseofulvin
+ing:guaifenesin	guaifenesin	guaifenesin
+ing:guaifenesin	구아이페네신	Guaifenesin
+ing:guselkumab	guselkumab	guselkumab
+ing:guselkumab	구셀쿠맙	Guselkumab
+ing:halcinonide	halcinonide	halcinonide
+ing:halcinonide	할시노니드	Halcinonide
+ing:haloperidol	haloperidol	haloperidol
+ing:haloperidol	할로페리돌	Haloperidol
+ing:halothane	halothane	halothane
+ing:halothane	할로탄	Halothane
+ing:hemocoagulase	hemocoagulase	hemocoagulase
+ing:hemocoagulase	헤모코아귤라제	Hemocoagulase
+ing:heparin	heparin	heparin
+ing:heparin	헤파린	Heparin
+ing:heptaplatin	eptaplatin	eptaplatin
+ing:heptaplatin	heptaplatin	heptaplatin
+ing:heptaplatin	헵타플라틴	Heptaplatin
+ing:hexoprenaline	hexoprenaline	hexoprenaline
+ing:hexoprenaline	헥소프레날린	Hexoprenaline
+ing:homatropine	homatropine	homatropine
+ing:homatropine	호마트로핀	Homatropine
+ing:human chorionic gonadotropin	human chorionic gonadotropin	human chorionic gonadotropin
+ing:human papillomavirus(types 6, 11, 16, 18, 31, 33, 45, 52, 58) l1 protein	human papillomavirus(types 6, 11, 16, 18, 31, 33, 45, 52, 58) l1 protein	human papillomavirus(types 6, 11, 16, 18, 31, 33, 45, 52, 58) l1 protein
+ing:human protein c	human protein c	human protein c
+ing:human protein c	사람단백질씨	Human Protein C
+ing:human serum albumin	human serum albumin	human serum albumin
+ing:human serum albumin	사람혈청알부민	Human serum albumin
+ing:hydralazine	hydralazine	hydralazine
+ing:hydralazine	히드랄라진	Hydralazine
+ing:hydrochlorothiazide	hydrochlorothiazide	hydrochlorothiazide
+ing:hydrochlorothiazide	히드로클로로티아지드	Hydrochlorothiazide
+ing:hydrocodone	hydrocodone	hydrocodone
+ing:hydrocodone	히드로코돈	Hydrocodone
+ing:hydrocortisone	hydrocortisone	hydrocortisone
+ing:hydrocortisone	히드로코르티손	Hydrocortisone
+ing:hydromorphone	hydromorphone	hydromorphone
+ing:hydromorphone	히드로모르폰	Hydromorphone
+ing:hydrotalcite	hydrotalcite	hydrotalcite
+ing:hydrotalcite	히드로탈시트	Hydrotalcite
+ing:hydrotalcite + azulene + glutamine	hydrotalcite + azulene + glutamine	hydrotalcite + azulene + glutamine
+ing:hydroxocobalamin	hydroxocobalamin	hydroxocobalamin
+ing:hydroxocobalamin	히드록소코발라민	Hydroxocobalamin
+ing:hydroxychloroquine	hydroxychloroquine	hydroxychloroquine
+ing:hydroxychloroquine	히드록시클로로퀸	Hydroxychloroquine
+ing:hydroxyethyl starch	hydroxyethyl starch	hydroxyethyl starch
+ing:hydroxyethyl starch	히드록시에틸전분	Hydroxyethyl starch
+ing:hydroxyprogesterone	hydroxyprogesterone	hydroxyprogesterone
+ing:hydroxyprogesterone	하이드록시프로게스테론	Hydroxyprogesterone
+ing:hydroxyurea	hydroxyurea	hydroxyurea
+ing:hydroxyurea	히드록시우레아	Hydroxyurea
+ing:hydroxyzine	hydroxyzine	hydroxyzine
+ing:hydroxyzine	히드록시진	Hydroxyzine
+ing:ibandronic acid	ibandronic acid	ibandronic acid
+ing:ibandronic acid	이반드론산	Ibandronic acid
+ing:ibritumomab	ibritumomab	ibritumomab
+ing:ibrutinib	ibrutinib	ibrutinib
+ing:ibrutinib	이브루티닙	Ibrutinib
+ing:ibudilast	ibudilast	ibudilast
+ing:ibudilast	이부딜라스트	Ibudilast
+ing:ibuprofen	ibuprofen	ibuprofen
+ing:ibuprofen	이부프로펜	Ibuprofen
+ing:ibuprofen piconol	ibuprofen piconol	ibuprofen piconol
+ing:ibuprofen piconol	이부프로펜피코놀	Ibuprofen Piconol
+ing:icatibant	icatibant	icatibant
+ing:icatibant	이카티반트	Icatibant
+ing:idarubicin	idarubicin	idarubicin
+ing:idarubicin	이다루비신	Idarubicin
+ing:ifosfamide	ifosfamide	ifosfamide
+ing:ifosfamide	이포스파마이드	Ifosfamide
+ing:iguratimod	iguratimod	iguratimod
+ing:iguratimod	이그라티모드	Iguratimod
+ing:ilaprazole	ilaprazole	ilaprazole
+ing:ilaprazole	일라프라졸	Ilaprazole
+ing:iloprost	iloprost	iloprost
+ing:iloprost	일로프로스트	Iloprost
+ing:imatinib	imatinib	imatinib
+ing:imatinib	이매티닙	Imatinib
+ing:imidafenacin	imidafenacin	imidafenacin
+ing:imidafenacin	이미다페나신	Imidafenacin
+ing:imidapril	imidapril	imidapril
+ing:imidapril	이미다프릴	Imidapril
+ing:imidazole salicylate	imidazole salicylate	imidazole salicylate
+ing:imipenem	imipenem	imipenem
+ing:imipenem	이미페넴	Imipenem
+ing:imipenem + cilastatin	imipenem + cilastatin	imipenem + cilastatin
+ing:imipramine	imipramine	imipramine
+ing:imipramine	이미프라민	Imipramine
+ing:inactivated hantaan virus	inactivated hantaan virus	inactivated hantaan virus
+ing:inamrinone	inamrinone	inamrinone
+ing:inclisiran	inclisiran	inclisiran
+ing:inclisiran	인클리시란	Inclisiran
+ing:indacaterol	indacaterol	indacaterol
+ing:indacaterol	인다카테롤	Indacaterol
+ing:indinavir	indinavir	indinavir
+ing:indinavir	인디나빌	Indinavir
+ing:indium chloride(111in)	indium chloride(111in)	indium chloride(111in)
+ing:indium chloride(111in)	염화인듐(111In)	Indium chloride(111In)
+ing:indium chloride(111in)	염화인듐(111ln)	Indium Chloride (111In) + Pentetreotide
+ing:indium chloride(111in) + pentetreotide	indium chloride(111in) + pentetreotide	indium chloride(111in) + pentetreotide
+ing:indium chloride(111in) + pentetreotide	염화인듐(111ln) + 펜테트레오티드	Indium Chloride (111In) + Pentetreotide
+ing:indometacin	indometacin	indometacin
+ing:indometacin	인도메타신	Indometacin
+ing:indomethacin	indomethacin	indomethacin
+ing:inosiplex	inosiplex	inosiplex
+ing:inosiplex	이노시플렉스	Inosiplex
+ing:inotuzumab ozogamicin	inotuzumab ozogamicin	inotuzumab ozogamicin
+ing:inotuzumab ozogamicin	이노투주맙오조가마이신	Inotuzumab ozogamicin
+ing:insulin aspart	insulin aspart	insulin aspart
+ing:insulin degludec	insulin degludec	insulin degludec
+ing:insulin degludec	인슐린데글루덱	Insulin degludec
+ing:insulin degludec + insulin aspart	insulin degludec + insulin aspart	insulin degludec + insulin aspart
+ing:insulin glargine	insulin glargine	insulin glargine
+ing:insulin glargine	인슐린글라진	Insulin glargine
+ing:insulin glulisine	insulin glulisine	insulin glulisine
+ing:interferon beta-1a	interferon beta-1a	interferon beta-1a
+ing:interferon beta-1a	인터페론베타-1a	Interferon Beta-1a
+ing:interferon beta-1b	interferon beta-1b	interferon beta-1b
+ing:interferon beta-1b	인터페론베타-1b	Interferon beta-1b
+ing:interleukin-2	aldesleukin	aldesleukin
+ing:interleukin-2	interleukin-2	interleukin-2
+ing:iobitridol	iobitridol	iobitridol
+ing:iobitridol	이오비트리돌	Iobitridol
+ing:iodine	iodine	iodine
+ing:iodine	요오드	Iodine
+ing:iodine + isopropanol	iodine + isopropanol	iodine + isopropanol
+ing:iodine + potassium iodide	iodine + potassium iodide	iodine + potassium iodide
+ing:iodised oil	iodised oil	iodised oil
+ing:iodised oil	아이오다이즈드오일	Iodised Oil
+ing:iodixanol	iodixanol	iodixanol
+ing:iodixanol	이오딕사놀	Iodixanol
+ing:iohexol	iohexol	iohexol
+ing:iohexol	이오헥솔	Iohexol
+ing:iomeprol	iomeprol	iomeprol
+ing:iomeprol	이오메프롤	Iomeprol
+ing:iopamidol	iopamidol	iopamidol
+ing:iopamidol	이오파미돌	Iopamidol
+ing:iopromide	iopromide	iopromide
+ing:iopromide	이오프로마이드	Iopromide
+ing:iotrolan	iotrolan	iotrolan
+ing:iotrolan	이오트로란	Iotrolan
+ing:ioversol	ioversol	ioversol
+ing:ioversol	이오베르솔	Ioversol
+ing:ioxaglate	ioxaglate	ioxaglate
+ing:ioxaglic acid	ioxaglic acid	ioxaglic acid
+ing:ioxaglic acid	이옥사글린산	Ioxaglic Acid
+ing:ioxitalamic acid	ioxitalamic acid	ioxitalamic acid
+ing:ioxitalamic acid	이옥시탈라민산	Ioxitalamic acid
+ing:ipilimumab	ipilimumab	ipilimumab
+ing:ipilimumab	이필리무맙	Ipilimumab
+ing:ipragliflozin	ipragliflozin	ipragliflozin
+ing:ipragliflozin	이프라글리플로진	Ipragliflozin
+ing:irbesartan	irbesartan	irbesartan
+ing:irbesartan	이르베사르탄	Irbesartan
+ing:irinotecan	irinotecan	irinotecan
+ing:irinotecan	이리노테칸	Irinotecan
+ing:irsogladine	irsogladine	irsogladine
+ing:irsogladine	이르소글라딘	Irsogladine
+ing:isavuconazonium	isavuconazonium	isavuconazonium
+ing:isavuconazonium	이사부코나조늄	Isavuconazonium
+ing:isepamicin	isepamicin	isepamicin
+ing:isepamicin	이세파마이신	Isepamicin
+ing:isoflurane	isoflurane	isoflurane
+ing:isoflurane	이소플루란	Isoflurane
+ing:isoniazid	isoniazid	isoniazid
+ing:isoniazid	이소니아지드	Isoniazid
+ing:isopropanol	isopropanol	isopropanol
+ing:isopropyl antipyrine	isopropyl antipyrine	isopropyl antipyrine
+ing:isopropylantipyrine	isopropylantipyrine	isopropylantipyrine
+ing:isopropylantipyrine	이소프로필안티피린	Isopropylantipyrine
+ing:isoproterenol	isoproterenol	isoproterenol
+ing:isoproterenol	이소프로테레놀	Isoproterenol
+ing:isosorbide dinitrate	isosorbide dinitrate	isosorbide dinitrate
+ing:isosorbide dinitrate	이소소르비드이질산염	Isosorbide Dinitrate
+ing:isosorbide mononitrate	isosorbide mononitrate	isosorbide mononitrate
+ing:isosorbide mononitrate	이소소르비드일질산염	Isosorbide Mononitrate
+ing:isosorbidemononitrate	isosorbidemononitrate	isosorbidemononitrate
+ing:isotretinoin	isotretinoin	isotretinoin
+ing:isotretinoin	이소트레티노인	Isotretinoin
+ing:isradipine	isradipine	isradipine
+ing:isradipine	이스라디핀	Isradipine
+ing:itraconazole	itraconazole	itraconazole
+ing:itraconazole	이트라코나졸	Itraconazole
+ing:ivabradine	ivabradine	ivabradine
+ing:ivabradine	이바브라딘	Ivabradine
+ing:ixabepilone	ixabepilone	ixabepilone
+ing:ixabepilone	익사베필론	Ixabepilone
+ing:ixazomib	ixazomib	ixazomib
+ing:ixazomib	익사조밉	Ixazomib
+ing:ixazomib citrate	ixazomib citrate	ixazomib citrate
+ing:ixazomib citrate	익사조밉시트레이트	Ixazomib citrate
+ing:ixekizumab	ixekizumab	ixekizumab
+ing:ixekizumab	익세키주맙	Ixekizumab
+ing:josamycin	josamycin	josamycin
+ing:josamycin	조사마이신	Josamycin
+ing:kanamycin	kanamycin	kanamycin
+ing:kanamycin	카나마이신	Kanamycin
+ing:kaolin	kaolin	kaolin
+ing:kaolin	카올린	Kaolin
+ing:kaolin + berberine tannate + pectin	kaolin + berberine tannate + pectin	kaolin + berberine tannate + pectin
+ing:ketamine	ketamine	ketamine
+ing:ketamine	케타민	Ketamine
+ing:ketoconazole	ketoconazole	ketoconazole
+ing:ketoconazole	케토코나졸	Ketoconazole
+ing:ketoprofen	ketoprofen	ketoprofen
+ing:ketoprofen	케토프로펜	Ketoprofen
+ing:ketorolac	ketorolac	ketorolac
+ing:ketorolac	케토롤락	Ketorolac
+ing:ketotifen	ketotifen	ketotifen
+ing:ketotifen	케토티펜	Ketotifen
+ing:kitasamycin	kitasamycin	kitasamycin
+ing:kitasamycin	키타사마이신	Kitasamycin
+ing:l-arginine-l-aspartate	l-arginine-l-aspartate	l-arginine-l-aspartate
+ing:l-arginine-l-aspartate	엘-아스파르트산-엘-아르기닌	L-arginine-L-aspartate
+ing:l-asparaginase	l-asparaginase	l-asparaginase
+ing:l-carbocysteine	l-carbocysteine	l-carbocysteine
+ing:l-menthol	l-menthol	l-menthol
+ing:lacidipine	lacidipine	lacidipine
+ing:lacidipine	라시디핀	Lacidipine
+ing:lacosamide	lacosamide	lacosamide
+ing:lacosamide	라코사미드	Lacosamide
+ing:lafutidine	lafutidine	lafutidine
+ing:lafutidine	라푸티딘	Lafutidine
+ing:lamivudine	lamivudine	lamivudine
+ing:lamivudine	라미부딘	Lamivudine
+ing:lamivudine + abacavir	lamivudine + abacavir	lamivudine + abacavir
+ing:lamivudine + abacavir + dolutegravir	lamivudine + abacavir + dolutegravir	lamivudine + abacavir + dolutegravir
+ing:lamivudine + dolutegravir	lamivudine + dolutegravir	lamivudine + dolutegravir
+ing:lamivudine + zidovudine	lamivudine + zidovudine	lamivudine + zidovudine
+ing:lamotrigine	lamotrigine	lamotrigine
+ing:lamotrigine	라모트리진	Lamotrigine
+ing:lanadelumab	lanadelumab	lanadelumab
+ing:lanadelumab	라나델루맙	Lanadelumab
+ing:lanreotide	lanreotide	lanreotide
+ing:lanreotide	란레오티드	Lanreotide
+ing:lansoprazole	lansoprazole	lansoprazole
+ing:lansoprazole	란소프라졸	Lansoprazole
+ing:lansoprazole + calcium carbonate	lansoprazole + calcium carbonate	lansoprazole + calcium carbonate
+ing:lansoprazole/calcium carbonate	lansoprazole/calcium carbonate	lansoprazole/calcium carbonate
+ing:lanthanum carbonate	lanthanum carbonate	lanthanum carbonate
+ing:lanthanum carbonate	탄산란탄	Lanthanum carbonate
+ing:lapatinib	lapatinib	lapatinib
+ing:lapatinib	라파티닙	Lapatinib
+ing:larotrectinib	larotrectinib	larotrectinib
+ing:larotrectinib	라로트렉티닙	Larotrectinib
+ing:lasmiditan	lasmiditan	lasmiditan
+ing:lasmiditan	라스미디탄	Lasmiditan
+ing:latanoprost	latanoprost	latanoprost
+ing:latanoprost	라타노프로스트	Latanoprost
+ing:latanoprostene bunod	latanoprostene bunod	latanoprostene bunod
+ing:latanoprostene bunod	라타노프로스틴부노드	Latanoprostene bunod
+ing:lazertinib	lazertinib	lazertinib
+ing:lazertinib	레이저티닙	Lazertinib
+ing:lebrikizumab	lebrikizumab	lebrikizumab
+ing:lebrikizumab	래브리키주맙	Lebrikizumab
+ing:lecanemab	lecanemab	lecanemab
+ing:lecanemab	레케네맙	Lecanemab
+ing:ledipasvir	ledipasvir	ledipasvir
+ing:ledipasvir	레디파스비르	Ledipasvir
+ing:ledipasvir + sofosbuvir	ledipasvir + sofosbuvir	ledipasvir + sofosbuvir
+ing:leflunomide	leflunomide	leflunomide
+ing:leflunomide	레플루노미드	Leflunomide
+ing:lenalidomide	lenalidomide	lenalidomide
+ing:lenalidomide	레날리도마이드	Lenalidomide
+ing:lenograstim	lenograstim	lenograstim
+ing:lenograstim	레노그라스팀	Lenograstim
+ing:lenvatinib	lenvatinib	lenvatinib
+ing:lenvatinib	렌바티닙	Lenvatinib
+ing:lercanidipine	lercanidipine	lercanidipine
+ing:lercanidipine	레르카니디핀	Lercanidipine
+ing:letermovir	letermovir	letermovir
+ing:letermovir	레테르모비르	Letermovir
+ing:letrozole	letrozole	letrozole
+ing:letrozole	레트로졸	Letrozole
+ing:leuprorelin	leuprolide	leuprolide
+ing:leuprorelin	leuprorelin	leuprorelin
+ing:leuprorelin	류프로렐린	Leuprorelin
+ing:levetiracetam	levetiracetam	levetiracetam
+ing:levetiracetam	레비티라세탐	Levetiracetam
+ing:levobunolol	levobunolol	levobunolol
+ing:levobunolol	레보부놀롤	Levobunolol
+ing:levobupivacaine	levobupivacaine	levobupivacaine
+ing:levobupivacaine	레보부피바카인	Levobupivacaine
+ing:levocetirizine	levocetirizine	levocetirizine
+ing:levocetirizine	레보세티리진	Levocetirizine
+ing:levodopa	levodopa	levodopa
+ing:levodopa	레보도파	Levodopa
+ing:levodopa + benserazide	levodopa + benserazide	levodopa + benserazide
+ing:levodopa + carbidopa	levodopa + carbidopa	levodopa + carbidopa
+ing:levodopa + carbidopa + entacapone	levodopa + carbidopa + entacapone	levodopa + carbidopa + entacapone
+ing:levodropropizine	levodropropizine	levodropropizine
+ing:levodropropizine	레보드로프로피진	Levodropropizine
+ing:levofloxacin	levofloxacin	levofloxacin
+ing:levofloxacin	레보플록사신	Levofloxacin
+ing:levomepromazine	levomepromazine	levomepromazine
+ing:levomepromazine	레보메프로마진	Levomepromazine
+ing:levonorgestrel	levonorgestrel	levonorgestrel
+ing:levonorgestrel	레보노르게스트렐	Levonorgestrel
+ing:levonorgestrel + ethinyl estradiol	levonorgestrel + ethinyl estradiol	levonorgestrel + ethinyl estradiol
+ing:levosulpiride	levosulpiride	levosulpiride
+ing:levosulpiride	레보설피리드	Levosulpiride
+ing:licorice extract powder	licorice extract powder	licorice extract powder
+ing:lidocaine	lidocaine	lidocaine
+ing:lidocaine	리도카인	Lidocaine
+ing:lidocaine + prilocaine	lidocaine + prilocaine	lidocaine + prilocaine
+ing:limaprost	limaprost	limaprost
+ing:limaprost	리마프로스트	Limaprost
+ing:linagliptin	linagliptin	linagliptin
+ing:linagliptin	리나글립틴	Linagliptin
+ing:lincomycin	lincomycin	lincomycin
+ing:lincomycin	린코마이신	Lincomycin
+ing:lindane	lindane	lindane
+ing:lindane	린단	Lindane
+ing:linezolid	linezolid	linezolid
+ing:linezolid	리네졸리드	Linezolid
+ing:liothyronine	liothyronine	liothyronine
+ing:liothyronine	리오티로닌나트륨	Liothyronine Sodium
+ing:lipase ii	lipase ii	lipase ii
+ing:lipegfilgrastim	lipegfilgrastim	lipegfilgrastim
+ing:lipegfilgrastim	리페그필그라스팀	Lipegfilgrastim
+ing:liquid paraffin	liquid paraffin	liquid paraffin
+ing:liquid paraffin	유동파라핀	Liquid Paraffin
+ing:liraglutide	liraglutide	liraglutide
+ing:liraglutide	리라글루티드	Liraglutide
+ing:lisinopril	lisinopril	lisinopril
+ing:lisinopril	리시노프릴	Lisinopril
+ing:lithium	lithium	lithium
+ing:lithium carbonate	lithium carbonate	lithium carbonate
+ing:lithium carbonate	탄산리튬	Lithium Carbonate
+ing:live attenuated influenza virus type a	h1n1	h1n1
+ing:live attenuated influenza virus type a	h3n2	h3n2
+ing:live attenuated influenza virus type a	live attenuated influenza virus type a	live attenuated influenza virus type a
+ing:live attenuated influenza virus type a	약독인플루엔자생바이러스A형(H1N1)	Live attenuated influenza virus type A (H1N1)
+ing:live attenuated influenza virus type a + live attenuated influenza virus type a + live attenuated influenza virus type b	live attenuated influenza virus type a + live attenuated influenza virus type a + live attenuated influenza virus type b	live attenuated influenza virus type a + live attenuated influenza virus type a + live attenuated influenza virus type b
+ing:live attenuated influenza virus type b	live attenuated influenza virus type b	live attenuated influenza virus type b
+ing:live attenuated japanese encephalitis vaccine	live attenuated japanese encephalitis vaccine	live attenuated japanese encephalitis vaccine
+ing:live attenuated japanese encephalitis vaccine	약독일본뇌염생바이러스	Live Attenuated Japanese Encephalitis Vaccine
+ing:live attenuated measles vaccine	live attenuated measles vaccine	live attenuated measles vaccine
+ing:live attenuated measles vaccine + live mumps vaccine + live attenuated rubella vaccine	live attenuated measles vaccine + live mumps vaccine + live attenuated rubella vaccine	live attenuated measles vaccine + live mumps vaccine + live attenuated rubella vaccine
+ing:live attenuated rubella vaccine	live attenuated rubella vaccine	live attenuated rubella vaccine
+ing:live attenuated varicella-zoster vaccines	live attenuated varicella-zoster vaccines	live attenuated varicella-zoster vaccines
+ing:live attenuated varicella-zoster vaccines	약독바리셀라조스터생바이러스(약독수두생바이러스)	Live Attenuated Varicella-Zoster Vaccines
+ing:live mumps vaccine	live mumps vaccine	live mumps vaccine
+ing:live salmonella typhoid ty21a strain	live salmonella typhoid ty21a strain	live salmonella typhoid ty21a strain
+ing:live salmonella typhoid ty21a strain	장티푸스 Ty21a주생균	Live Salmonella Typhoid Ty21a Strain
+ing:lixisenatide	lixisenatide	lixisenatide
+ing:lixisenatide	릭시세나티드	Lixisenatide
+ing:lobeglitazone	lobeglitazone	lobeglitazone
+ing:lobeglitazone	로베글리타존	Lobeglitazone
+ing:lomefloxacin	lomefloxacin	lomefloxacin
+ing:lomefloxacin	로메플록사신	Lomefloxacin
+ing:lonazolac	lonazolac	lonazolac
+ing:lonazolac	로나졸락	Lonazolac
+ing:loperamide	loperamide	loperamide
+ing:loperamide	로페라미드	Loperamide
+ing:lopinavir	lopinavir	lopinavir
+ing:lopinavir	로피나비르	Lopinavir
+ing:lopinavir + ritonavir	lopinavir + ritonavir	lopinavir + ritonavir
+ing:loratadine	loratadine	loratadine
+ing:loratadine	로라타딘	Loratadine
+ing:lorazepam	lorazepam	lorazepam
+ing:lorazepam	로라제팜	Lorazepam
+ing:lorcaserin	lorcaserin	lorcaserin
+ing:lorcaserin	로카세린	Lorcaserin
+ing:lorlatinib	lorlatinib	lorlatinib
+ing:lorlatinib	롤라티닙	Lorlatinib
+ing:lornoxicam	lornoxicam	lornoxicam
+ing:lornoxicam	로녹시캄	Lornoxicam
+ing:losartan	losartan	losartan
+ing:losartan	로사르탄	Losartan
+ing:loteprednol	loteprednol	loteprednol
+ing:loteprednol	로테프레드놀	Loteprednol
+ing:lovastatin	lovastatin	lovastatin
+ing:lovastatin	로바스타틴	Lovastatin
+ing:loxapine	loxapine	loxapine
+ing:loxapine	록사핀	Loxapine
+ing:loxoprofen	loxoprofen	loxoprofen
+ing:loxoprofen	록소프로펜	Loxoprofen
+ing:lubiprostone	lubiprostone	lubiprostone
+ing:lubiprostone	루비프로스톤	Lubiprostone
+ing:lurasidone	lurasidone	lurasidone
+ing:lurasidone	루라시돈	Lurasidone
+ing:luspatercept	luspatercept	luspatercept
+ing:luspatercept	루스파터셉트	Luspatercept
+ing:lutetium(177lu) oxodotreotide	lutetium(177lu) oxodotreotide	lutetium(177lu) oxodotreotide
+ing:lutetium(177lu) oxodotreotide	루테튬(177Lu)옥소도트레오타이드	Lutetium(177Lu) oxodotreotide
+ing:lutropin α	lutropin α	lutropin α
+ing:mafenide acetate	mafenide acetate	mafenide acetate
+ing:mafenide acetate	마페니드아세테이트	Mafenide acetate
+ing:magnesium aluminosilicate	magnesium aluminosilicate	magnesium aluminosilicate
+ing:magnesium carbonate	magnesium carbonate	magnesium carbonate
+ing:magnesium carbonate	탄산마그네슘	Magnesium Carbonate
+ing:magnesium carbonate + citric acid	magnesium carbonate + citric acid	magnesium carbonate + citric acid
+ing:magnesium hydroxide	magnesium hydroxide	magnesium hydroxide
+ing:magnesium salicylate	magnesium salicylate	magnesium salicylate
+ing:magnesium salicylate	마그네슘살리실레이트	Magnesium salicylate
+ing:magnesium sulfate	magnesium sulfate	magnesium sulfate
+ing:magnesium sulfate	황산마그네슘	Magnesium Sulfate
+ing:manganese chloride	manganese chloride	manganese chloride
+ing:manganese chloride	염화망간	Manganese Chloride
+ing:manganese sulfate	manganese sulfate	manganese sulfate
+ing:manganese sulfate	황산망간	Manganese Sulfate
+ing:manidipine	manidipine	manidipine
+ing:manidipine	마니디핀	Manidipine
+ing:maraviroc	maraviroc	maraviroc
+ing:maraviroc	마라비록	Maraviroc
+ing:maribavir	maribavir	maribavir
+ing:maribavir	마리바비르	Maribavir
+ing:mazindol	mazindol	mazindol
+ing:mazindol	마진돌	Mazindol
+ing:mebendazole	mebendazole	mebendazole
+ing:mebendazole	메벤다졸	Mebendazole
+ing:mebeverine	mebeverine	mebeverine
+ing:mebeverine	메베베린	Mebeverine
+ing:mebrofenin	mebrofenin	mebrofenin
+ing:mebrofenin	메브로페닌	Mebrofenin
+ing:meclofenamate	meclofenamate	meclofenamate
+ing:meclofenamate	메크로페남산	Meclofenamate
+ing:meclofenamic acid	meclofenamic acid	meclofenamic acid
+ing:medroxyprogesterone	medroxyprogesterone	medroxyprogesterone
+ing:medroxyprogesterone	메드록시프로게스테론	Medroxyprogesterone
+ing:mefenamic acid	mefenamic acid	mefenamic acid
+ing:mefenamic acid	메페남산	Mefenamic acid
+ing:mefloquine	mefloquine	mefloquine
+ing:mefloquine	메플로퀸	Mefloquine
+ing:megestrol	megestrol	megestrol
+ing:megestrol	메게스트롤	Megestrol
+ing:meglumine	meglumine	meglumine
+ing:meloxicam	meloxicam	meloxicam
+ing:meloxicam	멜록시캄	Meloxicam
+ing:melphalan	melphalan	melphalan
+ing:melphalan	멜팔란	Melphalan
+ing:memantine	memantine	memantine
+ing:memantine	메만틴	Memantine
+ing:menatetrenon	menatetrenon	menatetrenon
+ing:menotrophin	menotrophin	menotrophin
+ing:menotrophin	메노트로핀	Menotrophin
+ing:mepivacaine	mepivacaine	mepivacaine
+ing:mepivacaine	메피바카인	Mepivacaine
+ing:mepolizumab	mepolizumab	mepolizumab
+ing:mepolizumab	메폴리주맙	Mepolizumab
+ing:mequitazine	mequitazine	mequitazine
+ing:mequitazine	메퀴타진	Mequitazine
+ing:mercaptopurine	mercaptopurine	mercaptopurine
+ing:mercaptopurine	메르캅토푸린	Mercaptopurine
+ing:meropenem	meropenem	meropenem
+ing:meropenem	메로페넴	Meropenem
+ing:mertiatide	mertiatide	mertiatide
+ing:mertiatide	메르티아티드	Mertiatide
+ing:mesalazine	mesalazine	mesalazine
+ing:mesalazine	메살라진	Mesalazine
+ing:metacycline	metacycline	metacycline
+ing:metformin	metformin	metformin
+ing:metformin	메트포르민	Metformin
+ing:metformin + glibenclamide	metformin + glibenclamide	metformin + glibenclamide
+ing:metformin + gliclazide	metformin + gliclazide	metformin + gliclazide
+ing:metformin + glimepiride	metformin + glimepiride	metformin + glimepiride
+ing:metformin + pioglitazone	metformin + pioglitazone	metformin + pioglitazone
+ing:metformin + rosiglitazone	metformin + rosiglitazone	metformin + rosiglitazone
+ing:metformin + sitagliptin	metformin + sitagliptin	metformin + sitagliptin
+ing:metformin + vildagliptin	metformin + vildagliptin	metformin + vildagliptin
+ing:methacholine	methacholine	methacholine
+ing:methacholine	메타콜린	Methacholine
+ing:methacycline	methacycline	methacycline
+ing:methacycline	메타사이클린	Methacycline
+ing:methazolamide	methazolamide	methazolamide
+ing:methazolamide	메타졸아마이드	Methazolamide
+ing:methimazole	methimazole	methimazole
+ing:methimazole	메티마졸	Methimazole
+ing:methocarbamol	methocarbamol	methocarbamol
+ing:methocarbamol	메토카르바몰	Methocarbamol
+ing:methotrexate	methotrexate	methotrexate
+ing:methotrexate	메토트렉세이트	Methotrexate
+ing:methoxy polyethylene glycol-epoetin β	methoxy polyethylene glycol-epoetin β	methoxy polyethylene glycol-epoetin β
+ing:methoxyphenamine	methoxyphenamine	methoxyphenamine
+ing:methoxyphenamine	메톡시페나민	Methoxyphenamine
+ing:methylene blue	methylene blue	methylene blue
+ing:methylene blue	메칠렌블루	Methylene blue
+ing:methylenediphosphonic acid	methylenediphosphonic acid	methylenediphosphonic acid
+ing:methylenediphosphonic acid	메틸렌디포스폰산	Methylenediphosphonic Acid
+ing:methylephedrine	methylephedrine	methylephedrine
+ing:methylergometrine	methylergometrine	methylergometrine
+ing:methylergometrine	methylergonovine	methylergonovine
+ing:methylergometrine	메틸에르고메트린	Methylergometrine
+ing:methylmethionine sulfonium chloride	methylmethionine sulfonium chloride	methylmethionine sulfonium chloride
+ing:methylphenidate	methylphenidate	methylphenidate
+ing:methylphenidate	메틸페니데이트	Methylphenidate
+ing:methylprednisolone	methylprednisolone	methylprednisolone
+ing:methylprednisolone	메틸프레드니솔론	Methylprednisolone
+ing:metoclopramide	metoclopramide	metoclopramide
+ing:metoclopramide	메토클로프라미드	Metoclopramide
+ing:metoclopramide + dizet100 + simethicone	metoclopramide + dizet100 + simethicone	metoclopramide + dizet100 + simethicone
+ing:metoclopramide + pancreatin	metoclopramide + pancreatin	metoclopramide + pancreatin
+ing:metolazone	metolazone	metolazone
+ing:metolazone	메톨라존	Metolazone
+ing:metoprolol	metoprolol	metoprolol
+ing:metoprolol	메토프로롤	Metoprolol
+ing:metronidazole	metronidazole	metronidazole
+ing:metronidazole	메트로니다졸	Metronidazole
+ing:metronidazole + spiramycin	metronidazole + spiramycin	metronidazole + spiramycin
+ing:mexazolam	mexazolam	mexazolam
+ing:mexazolam	멕사졸람	Mexazolam
+ing:micafungin	micafungin	micafungin
+ing:micafungin	미카펑긴	Micafungin
+ing:miconazole	miconazole	miconazole
+ing:miconazole	미코나졸	Miconazole
+ing:micronized macitentan	micronized macitentan	micronized macitentan
+ing:micronomicin	micronomicin	micronomicin
+ing:micronomicin	미크로노마이신	Micronomicin
+ing:midazolam	midazolam	midazolam
+ing:midazolam	미다졸람	Midazolam
+ing:midecamycin	midecamycin	midecamycin
+ing:midecamycin	미데카마이신	Midecamycin
+ing:midodrine	midodrine	midodrine
+ing:midodrine	미도드린	Midodrine
+ing:midostaurin	midostaurin	midostaurin
+ing:midostaurin	미도스타우린	Midostaurin
+ing:mifamurtide	mifamurtide	mifamurtide
+ing:mifamurtide	마이파머티드	Mifamurtide
+ing:migalastat	migalastat	migalastat
+ing:migalastat	미갈라스타트	Migalastat
+ing:miglitol	miglitol	miglitol
+ing:miglitol	미그리톨	Miglitol
+ing:miglustat	miglustat	miglustat
+ing:miglustat	미글루스타트	Miglustat
+ing:milk-thistle fruit dry extract	milk thistle dry extract	milk thistle dry extract
+ing:milk-thistle fruit dry extract	milk-thistle fruit dry extract	milk-thistle fruit dry extract
+ing:milk-thistle fruit dry extract	밀크시슬건조엑스	Milk-thistle Fruit Dry Extract(Milk Thistke Dry Extract)
+ing:milnacipran	milnacipran	milnacipran
+ing:milnacipran	밀나시프란	Milnacipran
+ing:milrinone	milrinone	milrinone
+ing:milrinone	밀리논	Milrinone
+ing:minocycline	minocycline	minocycline
+ing:minocycline	미노사이클린	Minocycline
+ing:minoxidil	minoxidil	minoxidil
+ing:minoxidil	미녹시딜	Minoxidil
+ing:mirabegron	mirabegron	mirabegron
+ing:mirabegron	미라베그론	Mirabegron
+ing:mirikizumab	mirikizumab	mirikizumab
+ing:mirikizumab	미리키주맙	Mirikizumab
+ing:mirodenafil	mirodenafil	mirodenafil
+ing:mirodenafil	미로데나필	Mirodenafil
+ing:mirogabalin	mirogabalin	mirogabalin
+ing:mirogabalin	미로가발린	Mirogabalin
+ing:mirtazapine	mirtazapine	mirtazapine
+ing:mirtazapine	미르타자핀	Mirtazapine
+ing:misoprostol	misoprostol	misoprostol
+ing:misoprostol	미소프로스톨	Misoprostol
+ing:mitiglinide	mitiglinide	mitiglinide
+ing:mitiglinide	미티글리니드	Mitiglinide
+ing:mitomycin c	mitomycin c	mitomycin c
+ing:mitomycin c	미토마이신씨	Mitomycin C
+ing:mitotane	mitotane	mitotane
+ing:mitotane	미토테인	Mitotane
+ing:mitoxantrone	mitoxantrone	mitoxantrone
+ing:mitoxantrone	미톡산트론	Mitoxantrone
+ing:mizolastine	mizolastine	mizolastine
+ing:mizolastine	미졸라스틴	Mizolastine
+ing:mizoribine	mizoribine	mizoribine
+ing:mizoribine	미조리빈	Mizoribine
+ing:moclobemide	moclobemide	moclobemide
+ing:moclobemide	모클로베미드	Moclobemide
+ing:modafinil	modafinil	modafinil
+ing:modafinil	모다피닐	Modafinil
+ing:moexipril	moexipril	moexipril
+ing:moexipril	모엑시프릴	Moexipril
+ing:mogamulizumab	mogamulizumab	mogamulizumab
+ing:mogamulizumab	모가물리주맙	Mogamulizumab
+ing:molindone	molindone	molindone
+ing:molindone	몰린돈	Molindone
+ing:molnupiravir	molnupiravir	molnupiravir
+ing:molsidomine	molsidomine	molsidomine
+ing:molsidomine	몰시도민	Molsidomine
+ing:mometasone	mometasone	mometasone
+ing:mometasone	모메타손	Mometasone
+ing:monobasic sodium phosphate	monobasic sodium phosphate	monobasic sodium phosphate
+ing:monobasic sodium phosphate	인산이수소나트륨	Monobasic sodium phosphate
+ing:morniflumate	morniflumate	morniflumate
+ing:morniflumate	모니플루메이트	Morniflumate
+ing:morphine	morphine	morphine
+ing:morphine	모르핀	Morphine
+ing:morphine sulfate	morphine sulfate	morphine sulfate
+ing:morphine sulfate	모르핀황산염	Morphine Sulfate
+ing:moxifloxacin	moxifloxacin	moxifloxacin
+ing:moxifloxacin	목시플록사신	Moxifloxacin
+ing:moxonidine	moxonidine	moxonidine
+ing:moxonidine	목소니딘	Moxonidine
+ing:mycophenolate	mycophenolate	mycophenolate
+ing:mycophenolate	미코페놀레이트	Mycophenolate
+ing:n-(3-fluorpropyl)-2β-carboxy-methoxy-3β-(4-[123i]iodophenyl)-tropane	n-(3-fluorpropyl)-2β-carboxy-methoxy-3β-(4-[123i]iodophenyl)-tropane	n-(3-fluorpropyl)-2β-carboxy-methoxy-3β-(4-[123i]iodophenyl)-tropane
+ing:n-isopropyl-4-iodoamphetamine(123i)	N-이소프로필-4-요오도암페타민(123I)	N-Isopropyl-4-iodoamphetamine(123I)
+ing:n-isopropyl-4-iodoamphetamine(123i)	n-isopropyl-4-iodoamphetamine(123i)	n-isopropyl-4-iodoamphetamine(123i)
+ing:nabumetone	nabumetone	nabumetone
+ing:nabumetone	나부메톤	Nabumetone
+ing:nadolol	nadolol	nadolol
+ing:nadolol	나도롤	Nadolol
+ing:nafamostat	nafamostat	nafamostat
+ing:nafamostat	나파모스타트	Nafamostat
+ing:nafcillin	nafcillin	nafcillin
+ing:nafcillin	나프실린	Nafcillin
+ing:naftopidil	naftopidil	naftopidil
+ing:naftopidil	나프토피딜	Naftopidil
+ing:nalbuphine	nalbuphine	nalbuphine
+ing:nalbuphine	날부핀	Nalbuphine
+ing:nalfurafine	nalfurafine	nalfurafine
+ing:nalfurafine	날푸라핀염산염	Nalfurafine hydrochloride
+ing:nalidixic acid	nalidixic acid	nalidixic acid
+ing:nalidixic acid	날리딕스산	Nalidixic Acid
+ing:naloxone	naloxone	naloxone
+ing:naloxone	날록손	Naloxone
+ing:naloxone/oxycodon	naloxone/oxycodon	naloxone/oxycodon
+ing:naltrexone	naltrexone	naltrexone
+ing:naltrexone	날트렉손	Naltrexone
+ing:naltrexone + bupropion	naltrexone + bupropion	naltrexone + bupropion
+ing:nandrolone	nandrolone	nandrolone
+ing:naphazoline	naphazoline	naphazoline
+ing:naproxen	naproxen	naproxen
+ing:naproxen	나프록센	Naproxen
+ing:naratriptan	naratriptan	naratriptan
+ing:naratriptan	나라트립탄	Naratriptan
+ing:natalizumab	natalizumab	natalizumab
+ing:natalizumab	나탈리주맙	Natalizumab
+ing:nateglinide	nateglinide	nateglinide
+ing:nateglinide	나테글리니드	Nateglinide
+ing:nebivolol	nebivolol	nebivolol
+ing:nebivolol	네비보롤	Nebivolol
+ing:nefopam	nefopam	nefopam
+ing:nefopam	네포팜	Nefopam
+ing:nelfinavir	nelfinavir	nelfinavir
+ing:nelfinavir	넬피나비어	Nelfinavir
+ing:nemonapride	nemonapride	nemonapride
+ing:nemonapride	네모나프리드	Nemonapride
+ing:neomycin	neomycin	neomycin
+ing:neomycin	네오마이신	Neomycin
+ing:neratinib	neratinib	neratinib
+ing:neratinib	네라티닙	Neratinib
+ing:netarsudil	netarsudil	netarsudil
+ing:netarsudil	네타르수딜	Netarsudil
+ing:netilmicin	netilmicin	netilmicin
+ing:netilmicin	네틸마이신	Netilmicin
+ing:netupitant	netupitant	netupitant
+ing:netupitant	네투피탄트	Netupitant
+ing:netupitant + palonosetron	netupitant + palonosetron	netupitant + palonosetron
+ing:nevirapine	nevirapine	nevirapine
+ing:nevirapine	네비라핀	Nevirapine
+ing:nicardipine	nicardipine	nicardipine
+ing:nicardipine	니카르디핀	Nicardipine
+ing:niclosamide	niclosamide	niclosamide
+ing:niclosamide	니클로사미드	Niclosamide
+ing:nicorandil	nicorandil	nicorandil
+ing:nicorandil	니코란딜	Nicorandil
+ing:nicotinamide	nicotinamide	nicotinamide
+ing:nicotine	nicotine	nicotine
+ing:nicotine	니코틴	Nicotine
+ing:nicotinic acid	niacin	niacin
+ing:nicotinic acid	nicotinic acid	nicotinic acid
+ing:nicotinic acid	니코틴산	Nicotinic acid
+ing:nifedipine	nifedipine	nifedipine
+ing:nifedipine	니페디핀	Nifedipine
+ing:nifuroxazide	nifuroxazide	nifuroxazide
+ing:nifuroxazide	니푸록사지드	Nifuroxazide
+ing:nilotinib	nilotinib	nilotinib
+ing:nilotinib	닐로티닙	Nilotinib
+ing:nilvadipine	nilvadipine	nilvadipine
+ing:nilvadipine	닐바디핀	Nilvadipine
+ing:nimesulide	nimesulide	nimesulide
+ing:nimesulide	니메술리드	Nimesulide
+ing:nimodipine	nimodipine	nimodipine
+ing:nimodipine	니모디핀	Nimodipine
+ing:nimustine	nimustine	nimustine
+ing:nimustine	니무스틴	Nimustine
+ing:nintedanib	nintedanib	nintedanib
+ing:nintedanib	닌테다닙	Nintedanib
+ing:nipradilol	nipradilol	nipradilol
+ing:nipradilol	니프라딜롤	Nipradilol
+ing:niraparib	niraparib	niraparib
+ing:niraparib	니라파립	Niraparib
+ing:nirmatrelvir	nirmatrelvir	nirmatrelvir
+ing:nirmatrelvir	니르마트렐비르	Nirmatrelvir
+ing:nirmatrelvir + ritonavir	nirmatrelvir + ritonavir	nirmatrelvir + ritonavir
+ing:nisoldipine	nisoldipine	nisoldipine
+ing:nisoldipine	니솔디핀	Nisoldipine
+ing:nitrendipine	nitrendipine	nitrendipine
+ing:nitrendipine	니트렌디핀	Nitrendipine
+ing:nitrofurantoin	nitrofurantoin	nitrofurantoin
+ing:nitrofurantoin	니트로푸란토인	Nitrofurantoin
+ing:nitroglycerin	nitroglycerin	nitroglycerin
+ing:nitroglycerin	니트로글리세린	Nitroglycerin
+ing:nitroprusside	nitroprusside	nitroprusside
+ing:nitroprusside	니트로푸루시드	Nitroprusside
+ing:nitrous oxide	n2o	n2o
+ing:nitrous oxide	nitrous oxide	nitrous oxide
+ing:nitrous oxide	아산화질소	Nitrous Oxide
+ing:nivolumab	nivolumab	nivolumab
+ing:nivolumab	니볼루맙(유전자재조합)	Nivolumab
+ing:nizatidine	nizatidine	nizatidine
+ing:nizatidine	니자티딘	Nizatidine
+ing:norepinephrine	norepinephrine	norepinephrine
+ing:norepinephrine	노르에피네프린	Norepinephrine
+ing:norethisterone	norethindrone	norethindrone
+ing:norethisterone	norethisterone	norethisterone
+ing:norethisterone	노르에티스테론	Norethisterone
+ing:norethisterone + estradiol	norethisterone + estradiol	norethisterone + estradiol
+ing:norfloxacin	norfloxacin	norfloxacin
+ing:norfloxacin	노르플록사신	Norfloxacin
+ing:nortriptyline	nortriptyline	nortriptyline
+ing:nortriptyline	노르트립틸린	Nortriptyline
+ing:noscapine	noscapine	noscapine
+ing:noscapine	노스카핀	Noscapine
+ing:nusinersen	nusinersen	nusinersen
+ing:nusinersen	뉴시너센	Nusinersen
+ing:obinutuzumab	obinutuzumab	obinutuzumab
+ing:obinutuzumab	오비누투주맙	Obinutuzumab
+ing:octreotide	octreotide	octreotide
+ing:octreotide	옥트레오티드	Octreotide
+ing:ofloxacin	ofloxacin	ofloxacin
+ing:ofloxacin	오플록사신	Ofloxacin
+ing:olanzapine	olanzapine	olanzapine
+ing:olanzapine	올란자핀	Olanzapine
+ing:olaparib	olaparib	olaparib
+ing:olaparib	올라파립	Olaparib
+ing:olmesartan	olmesartan	olmesartan
+ing:olmesartan	올메사르탄	Olmesartan
+ing:olmutinib	olmutinib	olmutinib
+ing:olmutinib	올무티닙	Olmutinib
+ing:olodaterol	olodaterol	olodaterol
+ing:olodaterol	올로다테롤	Olodaterol
+ing:olodaterol + tiotropium	olodaterol + tiotropium	olodaterol + tiotropium
+ing:olopatadine	olopatadine	olopatadine
+ing:olopatadine	올로파타딘	Olopatadine
+ing:olpadronate	olpadronate	olpadronate
+ing:olpadronate	올파드로네이트	Olpadronate
+ing:omalizumab	omalizumab	omalizumab
+ing:omalizumab	오말리주맙	Omalizumab
+ing:ombitasvir	ombitasvir	ombitasvir
+ing:ombitasvir	옴비타스비르	Ombitasvir
+ing:ombitasvir + paritaprevir + ritonavir	ombitasvir + paritaprevir + ritonavir	ombitasvir + paritaprevir + ritonavir
+ing:omega-3-acid ethyl esters 90	omega-3-acid ethyl esters 90	omega-3-acid ethyl esters 90
+ing:omeprazole	omeprazole	omeprazole
+ing:omeprazole	오메프라졸	Omeprazole
+ing:omeprazole + sodium bicarbonate	omeprazole + sodium bicarbonate	omeprazole + sodium bicarbonate
+ing:omidenepag isopropyl	omidenepag isopropyl	omidenepag isopropyl
+ing:omidenepag isopropyl	오미데네팍이소프로필	Omidenepag isopropyl
+ing:ondansetron	ondansetron	ondansetron
+ing:ondansetron	온단세트론	Ondansetron
+ing:opicapone	opicapone	opicapone
+ing:opicapone	오피카폰	Opicapone
+ing:opiranserin	opiranserin	opiranserin
+ing:opiranserin	오피란제린	Opiranserin
+ing:orlistat	orlistat	orlistat
+ing:orlistat	오르리스타트	Orlistat
+ing:orphenadrine	orphenadrine	orphenadrine
+ing:orphenadrine	오르페나드린	Orphenadrine
+ing:osimertinib	osimertinib	osimertinib
+ing:osimertinib	오시머티닙	Osimertinib
+ing:oteracil	oteracil	oteracil
+ing:oxaliplatin	oxaliplatin	oxaliplatin
+ing:oxaliplatin	옥살리플라틴	Oxaliplatin
+ing:oxandrolone	oxandrolone	oxandrolone
+ing:oxandrolone	옥산드로론	Oxandrolone
+ing:oxapium iodide	oxapium iodide	oxapium iodide
+ing:oxapium iodide	요오드화옥사피움	Oxapium Iodide
+ing:oxaprozin	oxaprozin	oxaprozin
+ing:oxaprozin	옥사프로진	Oxaprozin
+ing:oxatomide	oxatomide	oxatomide
+ing:oxatomide	옥사토마이드	Oxatomide
+ing:oxcarbazepine	oxcarbazepine	oxcarbazepine
+ing:oxcarbazepine	옥스카르바제핀	Oxcarbazepine
+ing:oxiracetam	oxiracetam	oxiracetam
+ing:oxiracetam	옥시라세탐	Oxiracetam
+ing:oxybutynin	oxybutynin	oxybutynin
+ing:oxybutynin	옥시부티닌	Oxybutynin
+ing:oxycodone	oxycodone	oxycodone
+ing:oxycodone	옥시코돈	Oxycodone
+ing:oxymetazoline	oxymetazoline	oxymetazoline
+ing:oxymetazoline	옥시메타졸린	Oxymetazoline
+ing:oxymetholone	oxymetholone	oxymetholone
+ing:oxymetholone	옥시메톨론	Oxymetholone
+ing:oxytetracycline	oxytetracycline	oxytetracycline
+ing:oxytetracycline	옥시테트라사이클린	Oxytetracycline
+ing:oxytocin	oxytocin	oxytocin
+ing:oxytocin	옥시토신	Oxytocin
+ing:ozanimod	ozanimod	ozanimod
+ing:ozanimod	오자니모드	Ozanimod
+ing:paclitaxel	paclitaxel	paclitaxel
+ing:paclitaxel	파클리탁셀	Paclitaxel
+ing:palbociclib	palbociclib	palbociclib
+ing:palbociclib	팔보시클립	Palbociclib
+ing:paliperidone	paliperidone	paliperidone
+ing:paliperidone	팔리페리돈	Paliperidone
+ing:palonosetron	palonosetron	palonosetron
+ing:palonosetron	팔로노세트론	Palonosetron
+ing:palonosetron + netupitant	palonosetron + netupitant	palonosetron + netupitant
+ing:pamidronate	pamidronate	pamidronate
+ing:pamidronate	파미드론산	Pamidronate
+ing:pancreatin	pancreatin	pancreatin
+ing:panipenem	panipenem	panipenem
+ing:panipenem	파니페넴	Panipenem
+ing:panipenem + betamipron	panipenem + betamipron	panipenem + betamipron
+ing:panitumumab	panitumumab	panitumumab
+ing:panitumumab	파니투무맙	Panitumumab
+ing:panobinostat lactate	panobinostat lactate	panobinostat lactate
+ing:panobinostat lactate	파노비노스타트	Panobinostat
+ing:pantoprazole	pantoprazole	pantoprazole
+ing:pantoprazole	판토프라졸	Pantoprazole
+ing:paricalcitol	paricalcitol	paricalcitol
+ing:paricalcitol	파리칼시톨	Paricalcitol
+ing:paritaprevir	paritaprevir	paritaprevir
+ing:paroxetine	paroxetine	paroxetine
+ing:paroxetine	파록세틴	Paroxetine
+ing:pasireotide	pasireotide	pasireotide
+ing:pasireotide	파시레오타이드	Pasireotide
+ing:pazopanib	pazopanib	pazopanib
+ing:pazopanib	파조파닙	Pazopanib
+ing:pazufloxacin	pazufloxacin	pazufloxacin
+ing:pazufloxacin	파주플록사신	Pazufloxacin
+ing:pectin	pectin	pectin
+ing:pefloxacin	pefloxacin	pefloxacin
+ing:pefloxacin	페플록사신	Pefloxacin
+ing:pegcetacoplan	pegcetacoplan	pegcetacoplan
+ing:pegcetacoplan	페그세타코플란	Pegcetacoplan
+ing:pegfilgrastim	pegfilgrastim	pegfilgrastim
+ing:pegfilgrastim	페그필그라스팀	Pegfilgrastim
+ing:peginterferon beta-1a	peginterferon beta-1a	peginterferon beta-1a
+ing:peginterferon beta-1a	페그인터페론베타-1a	Peginterferon beta-1a
+ing:pegteograstim	pegteograstim	pegteograstim
+ing:pegteograstim	페그테오그라스팀	Pegteograstim
+ing:pelargonium sidoides extract	pelargonium sidoides extract	pelargonium sidoides extract
+ing:pelubiprofen	pelubiprofen	pelubiprofen
+ing:pelubiprofen	펠루비프로펜	Pelubiprofen
+ing:pembrolizumab	pembrolizumab	pembrolizumab
+ing:pembrolizumab	펨브롤리주맙	Pembrolizumab
+ing:pemetrexed	pemetrexed	pemetrexed
+ing:pemetrexed	페메트렉시드	Pemetrexed
+ing:pemirolast	pemirolast	pemirolast
+ing:pemirolast	페미로라스트	Pemirolast
+ing:penbutolol	penbutolol	penbutolol
+ing:penbutolol	펜부톨롤	Penbutolol
+ing:pentamidine	pentamidine	pentamidine
+ing:pentamidine	펜타미딘	Pentamidine
+ing:pentazocine	pentazocine	pentazocine
+ing:pentazocine	펜타조신	Pentazocine
+ing:pentetic acid	pentetic acid	pentetic acid
+ing:pentetic acid	펜테트산	Pentetic Acid
+ing:pentetreotide	pentetreotide	pentetreotide
+ing:pentetreotide	펜테트레오티드	Indium Chloride (111In) + Pentetreotide
+ing:pentobarbital	pentobarbital	pentobarbital
+ing:pentobarbital	펜토바르비탈	Pentobarbital
+ing:pentostatin	pentostatin	pentostatin
+ing:pentostatin	펜토스타틴	Pentostatin
+ing:pentoxifylline	pentoxifylline	pentoxifylline
+ing:pentoxifylline	펜톡시필린	Pentoxifylline
+ing:peramivir	peramivir	peramivir
+ing:peramivir	페라미비르	Peramivir
+ing:perampanel	perampanel	perampanel
+ing:perampanel	페람파넬	Perampanel
+ing:perfluoro-n-butane	perfluoro-n-butane	perfluoro-n-butane
+ing:perfluoro-n-butane	과플루오르부탄	Perfluoro-n-butane
+ing:perflutren	perflutren	perflutren
+ing:perflutren	퍼플루트렌	Perflutren
+ing:perindopril	perindopril	perindopril
+ing:perindopril	페린도프릴	Perindopril
+ing:permethrin	permethrin	permethrin
+ing:permethrin	퍼메트린	Permethrin
+ing:perphenazine	perphenazine	perphenazine
+ing:perphenazine	페르페나진	Perphenazine
+ing:pertuzumab	pertuzumab	pertuzumab
+ing:pertuzumab	퍼투주맙	Pertuzumab
+ing:pethidine	meperidine	meperidine
+ing:pethidine	pethidine	pethidine
+ing:pethidine	페티딘	Pethidine
+ing:phendimetrazine	phendimetrazine	phendimetrazine
+ing:phendimetrazine	펜디메트라진	Phendimetrazine
+ing:pheniramine	pheniramine	pheniramine
+ing:pheniramine	페니라민	Pheniramine
+ing:phenobarbital	phenobarbital	phenobarbital
+ing:phenobarbital	페노바르비탈	Phenobarbital
+ing:phentermine	phentermine	phentermine
+ing:phentermine	펜터민	Phentermine
+ing:phentermine + topiramate	phentermine + topiramate	phentermine + topiramate
+ing:phentolamine	phentolamine	phentolamine
+ing:phentolamine	펜토라민	Phentolamine
+ing:phenylephrine	phenylephrine	phenylephrine
+ing:phenylephrine	페닐레프린	Phenylephrine
+ing:phenytoin	phenytoin	phenytoin
+ing:phenytoin	페니토인	Phenytoin
+ing:pibrentasvir	pibrentasvir	pibrentasvir
+ing:pibrentasvir	피브렌타스비르	Pibrentasvir
+ing:pilocarpine	pilocarpine	pilocarpine
+ing:pilocarpine	필로카르핀	Pilocarpine
+ing:pilsicainide	pilsicainide	pilsicainide
+ing:pilsicainide	필시카이니드	Pilsicainide
+ing:pimecrolimus	pimecrolimus	pimecrolimus
+ing:pimecrolimus	피메크로리무스	Pimecrolimus
+ing:pimozide	pimozide	pimozide
+ing:pimozide	피모짓	Pimozide
+ing:pinaverium	pinaverium	pinaverium
+ing:pinaverium	피나베륨	Pinaverium
+ing:pinazepam	pinazepam	pinazepam
+ing:pinazepam	피나제팜	Pinazepam
+ing:pioglitazone	pioglitazone	pioglitazone
+ing:pioglitazone	피오글리타존	Pioglitazone
+ing:pipemidic acid	pipemidic acid	pipemidic acid
+ing:pipemidic acid	피페미드산	Pipemidic Acid
+ing:piprinhydrinate	piprinhydrinate	piprinhydrinate
+ing:piprinhydrinate	피프린히드리네이트	Piprinhydrinate
+ing:piracetam	piracetam	piracetam
+ing:piracetam	피라세탐	Piracetam
+ing:pirfenidone	pirfenidone	pirfenidone
+ing:pirfenidone	피르페니돈	Pirfenidone
+ing:piroxicam	piroxicam	piroxicam
+ing:piroxicam	피록시캄	Piroxicam
+ing:pitavastatin	pitavastatin	pitavastatin
+ing:pitavastatin	피타바스타틴	Pitavastatin
+ing:pitavastatin + ezetimibe	pitavastatin + ezetimibe	pitavastatin + ezetimibe
+ing:pitavastatin + fenofibrate	pitavastatin + fenofibrate	pitavastatin + fenofibrate
+ing:pitavastatin + valsartan	pitavastatin + valsartan	pitavastatin + valsartan
+ing:plerixafor	plerixafor	plerixafor
+ing:plerixafor	플레릭사포르	Plerixafor
+ing:polaprezinc	polaprezinc	polaprezinc
+ing:polaprezinc	폴라프레징크	Polaprezinc
+ing:polmacoxib	polmacoxib	polmacoxib
+ing:polmacoxib	폴마콕시브	Polmacoxib
+ing:polymyxin b	polymyxin b	polymyxin b
+ing:polymyxin b	폴리믹신 비	Polymyxin B
+ing:polymyxin b + dexamethasone + neomycin	polymyxin b + dexamethasone + neomycin	polymyxin b + dexamethasone + neomycin
+ing:polystyrene sulfonate calcium	polystyrene sulfonate calcium	polystyrene sulfonate calcium
+ing:polystyrene sulfonate calcium	폴리스티렌설폰산칼슘	Polystyrene Sulfonate Calcium
+ing:pomalidomide	pomalidomide	pomalidomide
+ing:pomalidomide	포말리도마이드	Pomalidomide
+ing:ponatinib	ponatinib	ponatinib
+ing:ponatinib	포나티닙	Ponatinib
+ing:porfimer sodium	porfimer sodium	porfimer sodium
+ing:porfimer sodium	포르피머나트륨	Porfimer Sodium
+ing:posaconazole	posaconazole	posaconazole
+ing:posaconazole	포사코나졸	Posaconazole
+ing:potassium chloride	potassium chloride	potassium chloride
+ing:potassium chloride	염화칼륨	Potassium Chloride
+ing:potassium citrate	potassium citrate	potassium citrate
+ing:potassium citrate	시트르산칼륨	Potassium citrate
+ing:potassium iodide	potassium iodide	potassium iodide
+ing:potassium iodide	요오드화칼륨	Potassium Iodide
+ing:potassium iodide + sodium iodide	potassium iodide + sodium iodide	potassium iodide + sodium iodide
+ing:povidone-iodine	povidone-iodine	povidone-iodine
+ing:povidone-iodine	포비돈요오드	Povidone-iodine
+ing:pralatrexate	pralatrexate	pralatrexate
+ing:pralatrexate	프랄라트렉세이트	Pralatrexate
+ing:pramipexole	pramipexole	pramipexole
+ing:pramipexole	프라미펙솔	Pramipexole
+ing:pranlukast	pranlukast	pranlukast
+ing:pranlukast	프란루카스트	Pranlukast
+ing:pranoprofen	pranoprofen	pranoprofen
+ing:pranoprofen	프라노프로펜	Pranoprofen
+ing:pravastatin	pravastatin	pravastatin
+ing:pravastatin	프라바스타틴	Pravastatin
+ing:pravastatin + fenofibrate	pravastatin + fenofibrate	pravastatin + fenofibrate
+ing:praziquantel	praziquantel	praziquantel
+ing:praziquantel	프라지콴텔	Praziquantel
+ing:prednicarbate	prednicarbate	prednicarbate
+ing:prednicarbate	프레드니카르베이트	Prednicarbate
+ing:prednisolone	prednisolone	prednisolone
+ing:prednisolone	프레드니솔론	Prednisolone
+ing:prednisolone valeroacetate	prednisolone valeroacetate	prednisolone valeroacetate
+ing:prednisolone valeroacetate	프레드니솔론발레로아세테이트	Prednisolone valeroacetate
+ing:prednisone	prednisone	prednisone
+ing:prednisone	프레드니손	Prednisone
+ing:pregabalin	pregabalin	pregabalin
+ing:pregabalin	프레가발린	Pregabalin
+ing:prilocaine	prilocaine	prilocaine
+ing:primaquine	primaquine	primaquine
+ing:primaquine	프리마퀸	Primaquine
+ing:primidone	primidone	primidone
+ing:primidone	프리미돈	Primidone
+ing:probucol	probucol	probucol
+ing:probucol	프로부콜	Probucol
+ing:procaine	procaine	procaine
+ing:procaine	프로카인	Procaine
+ing:procaterol	procaterol	procaterol
+ing:procaterol	프로카테롤	Procaterol
+ing:proglumetacin	proglumetacin	proglumetacin
+ing:proglumetacin	프로글루메타신	Proglumetacin
+ing:proguanil	proguanil	proguanil
+ing:promestriene	promestriene	promestriene
+ing:propacetamol	propacetamol	propacetamol
+ing:propacetamol	프로파세타몰	Propacetamol
+ing:propafenone	propafenone	propafenone
+ing:propafenone	프로파페논	Propafenone
+ing:propiverine	propiverine	propiverine
+ing:propiverine	프로피베린	Propiverine
+ing:propofol	propofol	propofol
+ing:propofol	프로포폴	Propofol
+ing:propranolol	propranolol	propranolol
+ing:propranolol	프로프라놀롤	Propranolol
+ing:propylthiouracil	propylthiouracil	propylthiouracil
+ing:propylthiouracil	프로필티오우라실	Propylthiouracil
+ing:prothionamide	prothionamide	prothionamide
+ing:prothionamide	프로티온아미드	Prothionamide
+ing:protirelin	protirelin	protirelin
+ing:protirelin	프로티렐린	Protirelin
+ing:prozyme	prozyme	prozyme
+ing:prucalopride	prucalopride	prucalopride
+ing:prucalopride	프루칼로프라이드	Prucalopride
+ing:prulifloxacin	prulifloxacin	prulifloxacin
+ing:prulifloxacin	프롤리플록사신	Prulifloxacin
+ing:pseudoephedrine	pseudoephedrine	pseudoephedrine
+ing:pseudoephedrine	슈도에페드린	Pseudoephedrine
+ing:pseudoephedrine + triprolidine	pseudoephedrine + triprolidine	pseudoephedrine + triprolidine
+ing:pulvis cinnamomi corticis	cinnamon bark powder	cinnamon bark powder
+ing:pulvis cinnamomi corticis	pulvis cinnamomi corticis	pulvis cinnamomi corticis
+ing:pulvis cinnamomi corticis	육계 가루	Pulvis Cinnamomi Corticis(Cinnamon Bark Powder)
+ing:pulvis cinnamomi corticis + pulvis gentianae luteae radicis et rhizomatis + hydrotalcite + sodium bicarbonate	pulvis cinnamomi corticis + pulvis gentianae luteae radicis et rhizomatis + hydrotalcite + sodium bicarbonate	pulvis cinnamomi corticis + pulvis gentianae luteae radicis et rhizomatis + hydrotalcite + sodium bicarbonate
+ing:pulvis curcumae radicis	curcuma root powder	curcuma root powder
+ing:pulvis curcumae radicis	pulvis curcumae radicis	pulvis curcumae radicis
+ing:pulvis gentianae luteae radicis et rhizomatis	gentian powder	gentian powder
+ing:pulvis gentianae luteae radicis et rhizomatis	pulvis gentianae luteae radicis et rhizomatis	pulvis gentianae luteae radicis et rhizomatis
+ing:pulvis ginseng radicis	ginseng powder	ginseng powder
+ing:pulvis ginseng radicis	pulvis ginseng radicis	pulvis ginseng radicis
+ing:pulvis glycyrrhizae radicis et rhizomatis	licorice powder	licorice powder
+ing:pulvis glycyrrhizae radicis et rhizomatis	pulvis glycyrrhizae radicis et rhizomatis	pulvis glycyrrhizae radicis et rhizomatis
+ing:pulvis phellodendri corticis	phellodendron bark powder	phellodendron bark powder
+ing:pulvis phellodendri corticis	pulvis phellodendri corticis	pulvis phellodendri corticis
+ing:pulvis syzygii flos	clove powder	clove powder
+ing:pulvis syzygii flos	pulvis syzygii flos	pulvis syzygii flos
+ing:pulvis zingiberis rhizomatis	ginger powder	ginger powder
+ing:pulvis zingiberis rhizomatis	pulvis zingiberis rhizomatis	pulvis zingiberis rhizomatis
+ing:purified house dust mite allergen extract	purified house dust mite allergen extract	purified house dust mite allergen extract
+ing:purified house dust mite allergen extract	집먼지진드기정제추출물	Purified house dust mite allergen extract
+ing:purified inactivated influenza antigen	h5n1	h5n1
+ing:purified inactivated influenza antigen	purified inactivated influenza antigen	purified inactivated influenza antigen
+ing:purified inactivated influenza antigen	정제불활화인플루엔자바이러스항원 (H5N1)	Purified Inactivated Influenza Antigen (H5N1)
+ing:pyrantel	pyrantel	pyrantel
+ing:pyrantel	피란텔	Pyrantel
+ing:pyrazinamide	pyrazinamide	pyrazinamide
+ing:pyrazinamide	피라진아미드	Pyrazinamide
+ing:pyrazinobutazone	pyrazinobutazone	pyrazinobutazone
+ing:pyrazinobutazone	피라지노부타존	Pyrazinobutazone
+ing:pyridoxine	pyridoxine	pyridoxine
+ing:pyridoxine	피리독신	Pyridoxine
+ing:pyridoxine hydrochloride	pyridoxine hydrochloride	pyridoxine hydrochloride
+ing:pyrilamine	pyrilamine	pyrilamine
+ing:pyrilamine	피릴라민	Pyrilamine
+ing:pyrimethamine	pyrimethamine	pyrimethamine
+ing:pyronaridine	pyronaridine	pyronaridine
+ing:pyronaridine	피로나리딘	Pyronaridine
+ing:quazepam	quazepam	quazepam
+ing:quazepam	쿠아제팜	Quazepam
+ing:quetiapine	quetiapine	quetiapine
+ing:quetiapine	쿠에티아핀	Quetiapine
+ing:quinapril	quinapril	quinapril
+ing:quinapril	퀴나프릴	Quinapril
+ing:quinidine	quinidine	quinidine
+ing:quinidine	퀴니딘	Quinidine
+ing:quinupramine	quinupramine	quinupramine
+ing:quinupramine	퀴누프라민	Quinupramine
+ing:rabeprazole	rabeprazole	rabeprazole
+ing:rabeprazole	라베프라졸	Rabeprazole
+ing:rabeprazole + sodium bicarbonate	rabeprazole + sodium bicarbonate	rabeprazole + sodium bicarbonate
+ing:racecadotril	racecadotril	racecadotril
+ing:racecadotril	라세카도트릴	Racecadotril
+ing:radium 223 dichloride	radium 223 dichloride	radium 223 dichloride
+ing:radium 223 dichloride	라듐-223염화물	Radium 223 dichloride
+ing:radium dichloride(223ra)	radium dichloride(223ra)	radium dichloride(223ra)
+ing:radium dichloride(223ra)	라듐 염화물(223Ra)	Radium Dichloride(223Ra)
+ing:radotinib	radotinib	radotinib
+ing:radotinib	라도티닙	Radotinib
+ing:raloxifen	raloxifen	raloxifen
+ing:raltegravir	raltegravir	raltegravir
+ing:raltegravir	랄테그라빌	Raltegravir
+ing:ramipril	ramipril	ramipril
+ing:ramipril	라미프릴	Ramipril
+ing:ramosetron	ramosetron	ramosetron
+ing:ramosetron	라모세트론	Ramosetron
+ing:ramucirumab	ramucirumab	ramucirumab
+ing:ramucirumab	라무시루맙	Ramucirumab
+ing:ranibizumab	ranibizumab	ranibizumab
+ing:ranibizumab	라니비주맙	Ranibizumab
+ing:ranolazine	ranolazine	ranolazine
+ing:ranolazine	라놀라진	Ranolazine
+ing:rasagiline	rasagiline	rasagiline
+ing:rasagiline	라사길린	Rasagiline
+ing:rasburicase	rasburicase	rasburicase
+ing:rasburicase	라스부리카제	Rasburicase
+ing:ravulizumab	ravulizumab	ravulizumab
+ing:ravulizumab	라불리주맙	Ravulizumab
+ing:recombinant respiratory syncytial virus pre-fusion f protein, adjuvanted	recombinant respiratory syncytial virus pre-fusion f protein, adjuvanted	recombinant respiratory syncytial virus pre-fusion f protein, adjuvanted
+ing:recombinant respiratory syncytial virus pre-fusion f protein, adjuvanted	재조합호흡기세포융합바이러스융합-전단백질F, 면역증가제	Recombinant respiratory syncytial virus pre-fusion F protein, Adjuvanted
+ing:regorafenib	regorafenib	regorafenib
+ing:regorafenib	레고라페닙	Regorafenib
+ing:remdesivir	remdesivir	remdesivir
+ing:remdesivir	렘데시비르	Remdesivir
+ing:remifentanil	remifentanil	remifentanil
+ing:remifentanil	레미펜타닐	Remifentanil
+ing:remimazolam	remimazolam	remimazolam
+ing:remimazolam	레미마졸람	Remimazolam
+ing:repaglinide	repaglinide	repaglinide
+ing:repaglinide	레파글리니드	Repaglinide
+ing:retapamulin	retapamulin	retapamulin
+ing:retapamulin	레타파물린	Retapamulin
+ing:revaprazan	revaprazan	revaprazan
+ing:revaprazan	레바프라잔	Revaprazan
+ing:ribavirin	ribavirin	ribavirin
+ing:ribavirin	리바비린	Ribavirin
+ing:ribociclib	ribociclib	ribociclib
+ing:ribociclib	리보시클립	Ribociclib
+ing:ribostamycin	ribostamycin	ribostamycin
+ing:ribostamycin	리보스타마이신	Ribostamycin
+ing:rifabutin	rifabutin	rifabutin
+ing:rifabutin	리파부틴	Rifabutin
+ing:rifampicin	rifampicin	rifampicin
+ing:rifampicin	rifampin	rifampin
+ing:rifampicin	리팜피신	Rifampicin
+ing:rifampicin + isoniazid	rifampicin + isoniazid	rifampicin + isoniazid
+ing:rifampicin + isoniazid + pyrazinamide	rifampicin + isoniazid + pyrazinamide	rifampicin + isoniazid + pyrazinamide
+ing:rifampicin + isoniazid + pyrazinamide + ethambutol	rifampicin + isoniazid + pyrazinamide + ethambutol	rifampicin + isoniazid + pyrazinamide + ethambutol
+ing:rifaximin	rifaximin	rifaximin
+ing:rifaximin	리팍시민	Rifaximin
+ing:rilpivirine	rilpivirine	rilpivirine
+ing:rilpivirine	릴피비린	Rilpivirine
+ing:rilpivirine + dolutegravir	rilpivirine + dolutegravir	rilpivirine + dolutegravir
+ing:riluzole	riluzole	riluzole
+ing:riluzole	리루졸	Riluzole
+ing:riociguat	riociguat	riociguat
+ing:riociguat	리오시구앗	Riociguat
+ing:ripasudil	ripasudil	ripasudil
+ing:ripasudil	리파스딜	Ripasudil
+ing:risankizumab	risankizumab	risankizumab
+ing:risankizumab	리산키주맙	Risankizumab
+ing:risedronate	risedronate	risedronate
+ing:risperidone	risperidone	risperidone
+ing:risperidone	리스페리돈	Risperidone
+ing:ritlecitinib	ritlecitinib	ritlecitinib
+ing:ritlecitinib	리틀레시티닙	Ritlecitinib
+ing:ritodrine	ritodrine	ritodrine
+ing:ritodrine	리토드린	Ritodrine
+ing:ritonavir	ritonavir	ritonavir
+ing:ritonavir	리토나비르	Ritonavir
+ing:ritonavir + lopinavir	ritonavir + lopinavir	ritonavir + lopinavir
+ing:rituximab	rituximab	rituximab
+ing:rituximab	리툭시맙	Rituximab
+ing:rivaroxaban	rivaroxaban	rivaroxaban
+ing:rivaroxaban	리바록사반	Rivaroxaban
+ing:rivastigmine	rivastigmine	rivastigmine
+ing:rivastigmine	리바스티그민	Rivastigmine
+ing:roflumilast	roflumilast	roflumilast
+ing:roflumilast	로플루밀라스트	Roflumilast
+ing:rokitamycin	rokitamycin	rokitamycin
+ing:rokitamycin	로키타마이신	Rokitamycin
+ing:romiplostim	romiplostim	romiplostim
+ing:romiplostim	로미플로스팀	Romiplostim
+ing:romosozumab	romosozumab	romosozumab
+ing:romosozumab	로모소주맙	Romosozumab
+ing:ropinirole	ropinirole	ropinirole
+ing:ropinirole	로피니롤	Ropinirole
+ing:ropivacaine	ropivacaine	ropivacaine
+ing:ropivacaine	로피바카인	Ropivacaine
+ing:rosiglitazone	rosiglitazone	rosiglitazone
+ing:rosuvastatin	rosuvastatin	rosuvastatin
+ing:rosuvastatin	로수바스타틴	Rosuvastatin
+ing:rosuvastatin + amlodipine	rosuvastatin + amlodipine	rosuvastatin + amlodipine
+ing:rosuvastatin + amlodipine + ezetimibe + losartan	rosuvastatin + amlodipine + ezetimibe + losartan	rosuvastatin + amlodipine + ezetimibe + losartan
+ing:rosuvastatin + amlodipine + ezetimibe + telmisartan	rosuvastatin + amlodipine + ezetimibe + telmisartan	rosuvastatin + amlodipine + ezetimibe + telmisartan
+ing:rosuvastatin + amlodipine + fimasartan	rosuvastatin + amlodipine + fimasartan	rosuvastatin + amlodipine + fimasartan
+ing:rosuvastatin + amlodipine + losartan	rosuvastatin + amlodipine + losartan	rosuvastatin + amlodipine + losartan
+ing:rosuvastatin + amlodipine + olmesartan	rosuvastatin + amlodipine + olmesartan	rosuvastatin + amlodipine + olmesartan
+ing:rosuvastatin + amlodipine + telmisartan	rosuvastatin + amlodipine + telmisartan	rosuvastatin + amlodipine + telmisartan
+ing:rosuvastatin + amlodipine + valsartan	rosuvastatin + amlodipine + valsartan	rosuvastatin + amlodipine + valsartan
+ing:rosuvastatin + candesartan	rosuvastatin + candesartan	rosuvastatin + candesartan
+ing:rosuvastatin + ezetimibe	rosuvastatin + ezetimibe	rosuvastatin + ezetimibe
+ing:rosuvastatin + ezetimibe + telmisartan	rosuvastatin + ezetimibe + telmisartan	rosuvastatin + ezetimibe + telmisartan
+ing:rosuvastatin + fimasartan	rosuvastatin + fimasartan	rosuvastatin + fimasartan
+ing:rosuvastatin + gemigliptin	rosuvastatin + gemigliptin	rosuvastatin + gemigliptin
+ing:rosuvastatin + metformin	rosuvastatin + metformin	rosuvastatin + metformin
+ing:rosuvastatin + nebivolol	rosuvastatin + nebivolol	rosuvastatin + nebivolol
+ing:rosuvastatin + olmesartan	rosuvastatin + olmesartan	rosuvastatin + olmesartan
+ing:rosuvastatin + omega-3-acid ethyl esters 90	rosuvastatin + omega-3-acid ethyl esters 90	rosuvastatin + omega-3-acid ethyl esters 90
+ing:rosuvastatin + telmisartan	rosuvastatin + telmisartan	rosuvastatin + telmisartan
+ing:rosuvastatin + valsartan	rosuvastatin + valsartan	rosuvastatin + valsartan
+ing:rotigotine	rotigotine	rotigotine
+ing:rotigotine	로티고틴	Rotigotine
+ing:roxadustat	roxadustat	roxadustat
+ing:roxadustat	록사두스타트	Roxadustat
+ing:roxatidine	roxatidine	roxatidine
+ing:roxatidine	록사티딘	Roxatidine
+ing:roxithromycin	roxithromycin	roxithromycin
+ing:roxithromycin	록시트로마이신	Roxithromycin
+ing:rufinamide	rufinamide	rufinamide
+ing:rufinamide	루피나미드	Rufinamide
+ing:rupatadine fumarate	rupatadine fumarate	rupatadine fumarate
+ing:ruxolitinib	ruxolitinib	ruxolitinib
+ing:ruxolitinib	룩소리티닙	Ruxolitinib
+ing:s-amlodipine	s-amlodipine	s-amlodipine
+ing:s-amlodipine	에스암로디핀	S-Amlodipine
+ing:s-pantoprazole	s-pantoprazole	s-pantoprazole
+ing:s-pantoprazole	에스판토프라졸	S-Pantoprazole
+ing:s-pantoprazole sodium	s-pantoprazole sodium	s-pantoprazole sodium
+ing:sacubitril· valsartan	sacubitril· valsartan	sacubitril· valsartan
+ing:safinamide	safinamide	safinamide
+ing:safinamide	사피나미드	Safinamide
+ing:salbutamol	salbutamol	salbutamol
+ing:salbutamol	살부타몰	Salbutamol
+ing:salmeterol	salmeterol	salmeterol
+ing:salmeterol	살메테롤	Salmeterol
+ing:salmeterol + budesonide	salmeterol + budesonide	salmeterol + budesonide
+ing:salmeterol + fluticasone	salmeterol + fluticasone	salmeterol + fluticasone
+ing:salsalate	salsalate	salsalate
+ing:salsalate	살살레이트	Salsalate
+ing:sapropterin	sapropterin	sapropterin
+ing:sapropterin	사프롭테린	Sapropterin
+ing:sarpogrelate	sarpogrelate	sarpogrelate
+ing:sarpogrelate	사르포그렐레이트	Sarpogrelate
+ing:saxagliptin	saxagliptin	saxagliptin
+ing:saxagliptin	삭사글립틴	Saxagliptin
+ing:scopolamine hydrobromide	scopolamine hydrobromide	scopolamine hydrobromide
+ing:scopolamine hydrobromide	스코폴라민브롬화수소산염수화물	Scopolamine Hydrobromide Hydrate
+ing:scopolia extract	scopolia extract	scopolia extract
+ing:secukinumab	secukinumab	secukinumab
+ing:secukinumab	세쿠키누맙	Secukinumab
+ing:selegiline	selegiline	selegiline
+ing:selegiline	셀레길린	Selegiline
+ing:selexipag	selexipag	selexipag
+ing:selexipag	셀렉시팍	Selexipag
+ing:selinexor	selinexor	selinexor
+ing:selinexor	셀리넥서	Selinexor
+ing:semaglutide	semaglutide	semaglutide
+ing:semaglutide	세마글루티드	Semaglutide
+ing:senna ex.	senna ex.	senna ex.
+ing:sennoside	sennoside	sennoside
+ing:sennoside	센노사이드	Sennoside
+ing:sertraline	sertraline	sertraline
+ing:sertraline	설트랄린	Sertraline
+ing:sevelamer	sevelamer	sevelamer
+ing:sevelamer	세벨라머	Sevelamer
+ing:sevoflurane	sevoflurane	sevoflurane
+ing:sevoflurane	세보플루란	Sevoflurane
+ing:sibutramine	sibutramine	sibutramine
+ing:sibutramine	시부트라민	Sibutramine
+ing:sildenafil	sildenafil	sildenafil
+ing:sildenafil	실데나필	Sildenafil
+ing:silodosin	silodosin	silodosin
+ing:silodosin	실로도신	Silodosin
+ing:siltuximab	siltuximab	siltuximab
+ing:siltuximab	실툭시맙	Siltuximab
+ing:silver sulfadiazine	silver sulfadiazine	silver sulfadiazine
+ing:silver sulfadiazine	설파디아진은	Silver Sulfadiazine
+ing:silversulfadiazine	silversulfadiazine	silversulfadiazine
+ing:simethicone	simethicone	simethicone
+ing:simvastatin	simvastatin	simvastatin
+ing:simvastatin	심바스타틴	Simvastatin
+ing:simvastatin + amlodipine	simvastatin + amlodipine	simvastatin + amlodipine
+ing:simvastatin + ezetimibe	simvastatin + ezetimibe	simvastatin + ezetimibe
+ing:simvastatin + fenofibrate	simvastatin + fenofibrate	simvastatin + fenofibrate
+ing:sirolimus	sirolimus	sirolimus
+ing:sirolimus	시롤리무스	Sirolimus
+ing:sisomicin	sisomicin	sisomicin
+ing:sisomicin	시소마이신	Sisomicin
+ing:sitagliptin	sitagliptin	sitagliptin
+ing:sitagliptin	시타글립틴	Sitagliptin
+ing:sodium bicarbonate	sodium bicarbonate	sodium bicarbonate
+ing:sodium chromate(51cr)	sodium chromate(51cr)	sodium chromate(51cr)
+ing:sodium chromate(51cr)	크롬산나트륨	Sodium Chromate(51Cr)
+ing:sodium citrate	sodium citrate	sodium citrate
+ing:sodium fluoride(18f)	sodium fluoride(18f)	sodium fluoride(18f)
+ing:sodium hydroxide	sodium hydroxide	sodium hydroxide
+ing:sodium iodide	sodium iodide	sodium iodide
+ing:sodium iodide(123i)	sodium iodide(123i)	sodium iodide(123i)
+ing:sodium iodide(123i)	요오드화나트륨(123I)	Sodium iodide(123I)
+ing:sodium iodide(131i)	sodium iodide(131i)	sodium iodide(131i)
+ing:sodium iodide(131i)	요오드화나트륨(131I)	Sodium Iodide(131I)
+ing:sodium iodide(i-131)	sodium iodide(i-131)	sodium iodide(i-131)
+ing:sodium molybdate(99mo)	sodium molybdate(99mo)	sodium molybdate(99mo)
+ing:sodium molybdate(99mo)	몰리브덴산나트륨 (99Mo)	Sodium Molybdate (99Mo)
+ing:sodium molybdate(99mo) + sodium pertechnetate	sodium molybdate(99mo) + sodium pertechnetate	sodium molybdate(99mo) + sodium pertechnetate
+ing:sodium pertechnetate	99mtc	99mtc
+ing:sodium pertechnetate	sodium pertechnetate	sodium pertechnetate
+ing:sodium phenylbutyrate	sodium phenylbutyrate	sodium phenylbutyrate
+ing:sodium phenylbutyrate	페닐부틸산나트륨	Sodium phenylbutyrate
+ing:sodium phytate	sodium phytate	sodium phytate
+ing:sodium phytate	피트산나트륨	Sodium Phytate
+ing:sodium picosulfate	sodium picosulfate	sodium picosulfate
+ing:sodium picosulfate	피코설페이트나트륨	Sodium Picosulfate
+ing:sodium pyrophosphate	sodium pyrophosphate	sodium pyrophosphate
+ing:sodium pyrophosphate	피로인산나트륨	Sodium Pyrophosphate
+ing:sodium salicylate	sodium salicylate	sodium salicylate
+ing:sodium salicylate	살리실산나트륨	Sodium salicylate
+ing:sodium tetradecyl sulfate	sodium tetradecyl sulfate	sodium tetradecyl sulfate
+ing:sodium tetradecyl sulfate	테트라데실황산나트륨	Sodium tetradecyl sulfate
+ing:sodiumferricgluconatecomplex	sodiumferricgluconatecomplex	sodiumferricgluconatecomplex
+ing:sofosbuvir	sofosbuvir	sofosbuvir
+ing:sofosbuvir	소포스부비르	Sofosbuvir
+ing:sofosbuvir + velpatasvir	sofosbuvir + velpatasvir	sofosbuvir + velpatasvir
+ing:sofosbuvir + velpatasvir + voxilaprevir	sofosbuvir + velpatasvir + voxilaprevir	sofosbuvir + velpatasvir + voxilaprevir
+ing:solifenacin	solifenacin	solifenacin
+ing:solifenacin	솔리페나신	Solifenacin
+ing:somatostatin	somatostatin	somatostatin
+ing:somatostatin	소마토스타틴	Somatostatin
+ing:somatropin	somatropin	somatropin
+ing:somatropin	소마트로핀	Somatropin
+ing:sorafenib	sorafenib	sorafenib
+ing:sorafenib	소라페닙	Sorafenib
+ing:sotalol	sotalol	sotalol
+ing:sotalol	소타롤	Sotalol
+ing:sparfloxacin	sparfloxacin	sparfloxacin
+ing:sparfloxacin	스파플록사신	Sparfloxacin
+ing:spectinomycin	spectinomycin	spectinomycin
+ing:spectinomycin	스펙티노마이신	Spectinomycin
+ing:spesolimab	spesolimab	spesolimab
+ing:spesolimab	스페솔리맙	Spesolimab
+ing:spiramycin	spiramycin	spiramycin
+ing:spiramycin	스피라마이신	Spiramycin
+ing:spironolactone	spironolactone	spironolactone
+ing:spironolactone	스피로노락톤	Spironolactone
+ing:spironolactone + hydrochlorothiazide	spironolactone + hydrochlorothiazide	spironolactone + hydrochlorothiazide
+ing:st john's wort	st john's wort	st john's wort
+ing:st. john's wort	st. john's wort	st. john's wort
+ing:stanozolol	stanozolol	stanozolol
+ing:stanozolol	스타노조롤	Stanozolol
+ing:streptococcus pyogenes	streptococcus pyogenes	streptococcus pyogenes
+ing:streptodornase	streptodornase	streptodornase
+ing:streptokinase	streptokinase	streptokinase
+ing:streptokinase	스트렙토키나제	Streptokinase
+ing:streptokinase + streptodornase	streptokinase + streptodornase	streptokinase + streptodornase
+ing:streptomycin	streptomycin	streptomycin
+ing:streptomycin	스트렙토마이신	Streptomycin
+ing:strontium chloride	strontium chloride	strontium chloride
+ing:strontium chloride	스트론티움 클로라이드	Strontium Chloride
+ing:strontium ranelate	strontium ranelate	strontium ranelate
+ing:strontium ranelate	스트론튬라넬레이트	Strontium ranelate
+ing:sucroferric oxyhydroxide	sucroferric oxyhydroxide	sucroferric oxyhydroxide
+ing:sucroferric oxyhydroxide	수크로제이철옥시수산화물	Sucroferric oxyhydroxide
+ing:sufentanil	sufentanil	sufentanil
+ing:sufentanil	수펜타닐	Sufentanil
+ing:sulfadiazine	sulfadiazine	sulfadiazine
+ing:sulfadiazine	설파디아진	Sulfadiazine
+ing:sulfadiazine + trimethoprim	sulfadiazine + trimethoprim	sulfadiazine + trimethoprim
+ing:sulfadoxine	sulfadoxine	sulfadoxine
+ing:sulfadoxine	설파독신	Sulfadoxine
+ing:sulfadoxine + pyrimethamine	sulfadoxine + pyrimethamine	sulfadoxine + pyrimethamine
+ing:sulfamethoxazole	sulfamethoxazole	sulfamethoxazole
+ing:sulfamethoxazole	설파메톡사졸	Sulfamethoxazole
+ing:sulfamethoxazole + trimethoprim	sulfamethoxazole + trimethoprim	sulfamethoxazole + trimethoprim
+ing:sulfasalazine	sulfasalazine	sulfasalazine
+ing:sulfasalazine	설파살라진	Sulfasalazine
+ing:sulfisoxazole	sulfisoxazole	sulfisoxazole
+ing:sulfisoxazole	설피속사졸	Sulfisoxazole
+ing:sulfisoxazole + erythromycin	sulfisoxazole + erythromycin	sulfisoxazole + erythromycin
+ing:sulindac	sulindac	sulindac
+ing:sulindac	설린닥	Sulindac
+ing:sulpiride	sulpiride	sulpiride
+ing:sulpiride	설피리드	Sulpiride
+ing:sulprostone	sulprostone	sulprostone
+ing:sulprostone	설프로스톤	Sulprostone
+ing:sumatriptan	sumatriptan	sumatriptan
+ing:sumatriptan	수마트립탄	Sumatriptan
+ing:sunitinib	sunitinib	sunitinib
+ing:sunitinib	수니티닙	Sunitinib
+ing:sutimlimab	sutimlimab	sutimlimab
+ing:sutimlimab	수팀리맙	Sutimlimab
+ing:suxamethonium	suxamethonium	suxamethonium
+ing:suxamethonium	숙사메토늄	Suxamethonium
+ing:tacrolimus	tacrolimus	tacrolimus
+ing:tacrolimus	타크로리무스	Tacrolimus
+ing:tadalafil	tadalafil	tadalafil
+ing:tadalafil	타다라필	Tadalafil
+ing:tafamidis	tafamidis	tafamidis
+ing:tafamidis	타파미디스	Tafamidis
+ing:tafluprost	tafluprost	tafluprost
+ing:tafluprost	타플루프로스트	Tafluprost
+ing:tafluprost + timolol	tafluprost + timolol	tafluprost + timolol
+ing:talazoparib	talazoparib	talazoparib
+ing:talazoparib	탈라조파립	Talazoparib
+ing:talniflumate	talniflumate	talniflumate
+ing:talniflumate	탈니플루메이트	Talniflumate
+ing:talquetamab	talquetamab	talquetamab
+ing:talquetamab	탈쿠에타맙	Talquetamab
+ing:tamoxifen	tamoxifen	tamoxifen
+ing:tamoxifen	타목시펜	Tamoxifen
+ing:tamsulosin	tamsulosin	tamsulosin
+ing:tamsulosin	탐스로신	Tamsulosin
+ing:tapentadol	tapentadol	tapentadol
+ing:tapentadol	타펜타돌	Tapentadol
+ing:taurolidine	taurolidine	taurolidine
+ing:taurolidine	타우로리딘	Taurolidine
+ing:tedizolid	tedizolid	tedizolid
+ing:tedizolid	테디졸리드	Tedizolid
+ing:tegafur	tegafur	tegafur
+ing:tegafur	테가푸르	Tegafur
+ing:tegafur + gimeracil + oteracil	tegafur + gimeracil + oteracil	tegafur + gimeracil + oteracil
+ing:tegafur + uracil	tegafur + uracil	tegafur + uracil
+ing:tegoprazan	tegoprazan	tegoprazan
+ing:tegoprazan	테고프라잔	Tegoprazan
+ing:teicoplanin	teicoplanin	teicoplanin
+ing:teicoplanin	테이코플라닌	Teicoplanin
+ing:telbivudine	telbivudine	telbivudine
+ing:telbivudine	텔비부딘	Telbivudine
+ing:telithromycin	telithromycin	telithromycin
+ing:telithromycin	텔리트로마이신	Telithromycin
+ing:telmisartan	telmisartan	telmisartan
+ing:telmisartan	텔미사르탄	Telmisartan
+ing:temocapril	temocapril	temocapril
+ing:temocapril	테모카프릴	Temocapril
+ing:temozolomide	temozolomide	temozolomide
+ing:temozolomide	테모졸로미드	Temozolomide
+ing:temsirolimus	temsirolimus	temsirolimus
+ing:temsirolimus	템시롤리무스	Temsirolimus
+ing:tenecteplase	tenecteplase	tenecteplase
+ing:tenecteplase	테넥테플라제	Tenecteplase
+ing:teneligliptin	teneligliptin	teneligliptin
+ing:teneligliptin	테네리글립틴	Teneligliptin
+ing:tenofovir	tenofovir	tenofovir
+ing:tenofovir	테노포비르	Tenofovir
+ing:tenofovir alafenamide	tenofovir alafenamide	tenofovir alafenamide
+ing:tenofovir alafenamide	테노포비르알라페나미드	Tenofovir alafenamide
+ing:tenofovir disoproxil	tenofovir disoproxil	tenofovir disoproxil
+ing:tenoxicam	tenoxicam	tenoxicam
+ing:tenoxicam	테녹시캄	Tenoxicam
+ing:terazosin	terazosin	terazosin
+ing:terazosin	테라조신	Terazosin
+ing:terbinafine	terbinafine	terbinafine
+ing:terbinafine	테르비나핀	Terbinafine
+ing:terbutaline	terbutaline	terbutaline
+ing:terbutaline	테르부탈린	Terbutaline
+ing:teriflunomide	teriflunomide	teriflunomide
+ing:teriflunomide	테리플루노미드	Teriflunomide
+ing:teriparatide	teriparatide	teriparatide
+ing:teriparatide	테리파라타이드	Teriparatide
+ing:terlipressin	terlipressin	terlipressin
+ing:terlipressin	테를리프레신	Terlipressin
+ing:tertomotide	tertomotide	tertomotide
+ing:tertomotide	테르토모타이드	Tertomotide
+ing:testosterone	testosterone	testosterone
+ing:testosterone	테스토스테론	Testosterone
+ing:tetracycline	tetracycline	tetracycline
+ing:tetracycline	테트라사이클린	Tetracycline
+ing:tetrahydrozoline	tetrahydrozoline	tetrahydrozoline
+ing:tetrakis(2-methoxyisobutylisonitrile) copper(i) tetrafluoroborate	tetrakis(2-methoxyisobutylisonitrile) copper(i) tetrafluoroborate	tetrakis(2-methoxyisobutylisonitrile) copper(i) tetrafluoroborate
+ing:tetrasodium3,3-diphosphono-propane-1, 2-dicarboxylate	tetrasodium3,3-diphosphono-propane-1, 2-dicarboxylate	tetrasodium3,3-diphosphono-propane-1, 2-dicarboxylate
+ing:tetrofosmin	tetrofosmin	tetrofosmin
+ing:tetrofosmin	테트로포스민	Tetrofosmin
+ing:tezepelumab	tezepelumab	tezepelumab
+ing:tezepelumab	테제펠루맙	Tezepelumab
+ing:thalidomide	thalidomide	thalidomide
+ing:thalidomide	탈리도마이드	Thalidomide
+ing:thallium(201tl) chloride	thallium(201tl) chloride	thallium(201tl) chloride
+ing:theophylline	theophylline	theophylline
+ing:theophylline	테오필린	Theophylline
+ing:thiamine nitrate	thiamine nitrate	thiamine nitrate
+ing:thiamphenicol	thiamphenicol	thiamphenicol
+ing:thiamphenicol	티암페니콜	Thiamphenicol
+ing:thiocolchicoside	thiocolchicoside	thiocolchicoside
+ing:thiocolchicoside	티오콜키코시드	Thiocolchicoside
+ing:thiocolchicoside + aescin	thiocolchicoside + aescin	thiocolchicoside + aescin
+ing:thiopental	thiopental	thiopental
+ing:thiopental	티오펜탈	Thiopental
+ing:thiotepa	thiotepa	thiotepa
+ing:thiotepa	티오테파	Thiotepa
+ing:thiothixene	thiothixene	thiothixene
+ing:thiothixene	티오틱센	Thiothixene
+ing:thrombin	thrombin	thrombin
+ing:thrombin	트롬빈	Thrombin
+ing:thymopentin	thymopentin	thymopentin
+ing:thymopentin	thymopoietin	thymopoietin
+ing:thymopentin	thymus hormone	thymus hormone
+ing:thymopentin	티모펜틴	Thymopentin
+ing:thyrotropin alfa	thyrotropin alfa	thyrotropin alfa
+ing:tianeptine	tianeptine	tianeptine
+ing:tianeptine	티아넵틴	Tianeptine
+ing:tiaprofenate	tiaprofenate	tiaprofenate
+ing:tiaprofenic acid	tiaprofenate	tiaprofenate
+ing:tiaprofenic acid	tiaprofenic acid	tiaprofenic acid
+ing:tiaprofenic acid	티아프로펜산	Tiaprofenic acid
+ing:tibolone	tibolone	tibolone
+ing:tibolone	티볼론	Tibolone
+ing:ticagrelor	ticagrelor	ticagrelor
+ing:ticagrelor	티카그렐러	Ticagrelor
+ing:ticlopidine	ticlopidine	ticlopidine
+ing:ticlopidine	티클로피딘	Ticlopidine
+ing:tigecycline	tigecycline	tigecycline
+ing:tigecycline	타이제사이클린	Tigecycline
+ing:timolol	timolol	timolol
+ing:timolol	티몰롤	Timolol
+ing:timonacic	timonacic	timonacic
+ing:timonacic	티모나식	Timonacic
+ing:tioconazole	tioconazole	tioconazole
+ing:tioconazole	티오코나졸	Tioconazole
+ing:tiotropium	tiotropium	tiotropium
+ing:tiotropium	티오트로피움	Tiotropium
+ing:tipiracil	tipiracil	tipiracil
+ing:tipiracil	티피라실	Tipiracil
+ing:tipiracil + trifluridine	tipiracil + trifluridine	tipiracil + trifluridine
+ing:tirzepatide	tirzepatide	tirzepatide
+ing:tirzepatide	터제파타이드	Tirzepatide
+ing:tisagenlecleucel	tisagenlecleucel	tisagenlecleucel
+ing:tisagenlecleucel	티사젠렉류셀	Tisagenlecleucel
+ing:tislelizumab	tislelizumab	tislelizumab
+ing:tislelizumab	티슬렐리주맙	Tislelizumab
+ing:tizanidine	tizanidine	tizanidine
+ing:tizanidine	티자니딘	Tizanidine
+ing:tobramycin	tobramycin	tobramycin
+ing:tobramycin	토브라마이신	Tobramycin
+ing:tocilizumab	tocilizumab	tocilizumab
+ing:tocilizumab	토실리주맙	Tocilizumab
+ing:tofacitinib	tofacitinib	tofacitinib
+ing:tofacitinib	토파시티닙	Tofacitinib
+ing:tofisopam	tofisopam	tofisopam
+ing:tofisopam	토피소팜	Tofisopam
+ing:tolfenamic acid	tolfenamic acid	tolfenamic acid
+ing:tolfenamic acid	톨페남산	Tolfenamic acid
+ing:tolmetin	tolmetin	tolmetin
+ing:tolmetin	톨메틴	Tolmetin
+ing:tolperisone	tolperisone	tolperisone
+ing:tolperisone	톨페리손	Tolperisone
+ing:tolterodine	tolterodine	tolterodine
+ing:tolterodine	톨터로딘	Tolterodine
+ing:tolvaptan	tolvaptan	tolvaptan
+ing:tolvaptan	톨밥탄	Tolvaptan
+ing:topiramate	topiramate	topiramate
+ing:topiramate	토피라메이트	Topiramate
+ing:topotecan	topotecan	topotecan
+ing:topotecan	토포테칸	Topotecan
+ing:toremifene	toremifene	toremifene
+ing:toremifene	토레미펜	Toremifene
+ing:torsemide	torsemide	torsemide
+ing:torsemide	토르세미드	Torsemide
+ing:tosufloxacin	tosufloxacin	tosufloxacin
+ing:trabectedin	trabectedin	trabectedin
+ing:trabectedin	트라벡테딘	Trabectedin
+ing:trafermin	trafermin	trafermin
+ing:trafermin	트라페르민	Trafermin
+ing:tralokinumab	tralokinumab	tralokinumab
+ing:tralokinumab	트랄로키누맙	Tralokinumab
+ing:tramadol	tramadol	tramadol
+ing:tramadol	트라마돌	Tramadol
+ing:tramadol + acetaminophen	tramadol + acetaminophen	tramadol + acetaminophen
+ing:trametinib	trametinib	trametinib
+ing:trametinib	트라메티닙	Trametinib
+ing:tranexamic acid	tranexamic acid	tranexamic acid
+ing:tranexamic acid	트라넥삼산	Tranexamic Acid
+ing:tranilast	tranilast	tranilast
+ing:tranilast	트라닐라스트	Tranilast
+ing:trastuzumab	trastuzumab	trastuzumab
+ing:trastuzumab	트라스투주맙	Trastuzumab
+ing:trastuzumab deruxtecan	trastuzumab deruxtecan	trastuzumab deruxtecan
+ing:trastuzumab deruxtecan	트라스투주맙 데룩스테칸	Trastuzumab deruxtecan
+ing:trastuzumab emtansine	trastuzumab emtansine	trastuzumab emtansine
+ing:travoprost	travoprost	travoprost
+ing:travoprost	트라보프로스트	Travoprost
+ing:trazodone	trazodone	trazodone
+ing:trazodone	트라조돈염산염	Trazodone Hydrochloride
+ing:tremelimumab	tremelimumab	tremelimumab
+ing:tremelimumab	트레멜리무맙	Tremelimumab
+ing:treprostinil	treprostinil	treprostinil
+ing:treprostinil	트레프로스티닐	Treprostinil
+ing:tretinoin	tretinoin	tretinoin
+ing:tretinoin	트레티노인	Tretinoin
+ing:triamcinolone	triamcinolone	triamcinolone
+ing:triamcinolone	트리암시놀론	Triamcinolone
+ing:triamterene	triamterene	triamterene
+ing:triamterene	트리암테렌	Triamterene
+ing:triazolam	triazolam	triazolam
+ing:triazolam	트리아졸람	Triazolam
+ing:trientine	trientine	trientine
+ing:trientine	트리엔틴	Trientine
+ing:trifarotene	trifarotene	trifarotene
+ing:trifarotene	트리파로텐	Trifarotene
+ing:trifluoperazine	trifluoperazine	trifluoperazine
+ing:trifluoperazine	트리플루오페라진	Trifluoperazine
+ing:trifluridine	trifluridine	trifluridine
+ing:trimethoprim	trimethoprim	trimethoprim
+ing:tripegfilgrastim	tripegfilgrastim	tripegfilgrastim
+ing:tripegfilgrastim	트리페그필그라스팀	Tripegfilgrastim
+ing:triprolidine	triprolidine	triprolidine
+ing:triptorelin	triptorelin	triptorelin
+ing:triptorelin	트립토렐린	Triptorelin
+ing:tropisetron	tropisetron	tropisetron
+ing:tropisetron	트로피세트론	Tropisetron
+ing:trospium	trospium	trospium
+ing:trospium	트로스피움	Trospium
+ing:tucatinib	tucatinib	tucatinib
+ing:tucatinib	투카티닙	Tucatinib
+ing:tulobuterol	tulobuterol	tulobuterol
+ing:tulobuterol	툴로부테롤	Tulobuterol
+ing:ubenimex	ubenimex	ubenimex
+ing:ubenimex	우베니멕스	Ubenimex
+ing:udenafil	udenafil	udenafil
+ing:udenafil	유데나필	Udenafil
+ing:ulipristal	ulipristal	ulipristal
+ing:ulipristal	울리프리스탈	Ulipristal
+ing:umeclidinium	umeclidinium	umeclidinium
+ing:umeclidinium	유메클리디늄	Umeclidinium
+ing:umeclidinium + vilanterol	umeclidinium + vilanterol	umeclidinium + vilanterol
+ing:unoprostone	unoprostone	unoprostone
+ing:upadacitinib	upadacitinib	upadacitinib
+ing:upadacitinib	유파다시티닙	Upadacitinib
+ing:uracil	uracil	uracil
+ing:urea(14c)	urea(14c)	urea(14c)
+ing:urea(14c)	우레아 (14C)	Urea (14C)
+ing:urokinase	urokinase	urokinase
+ing:urokinase	유로키나제	Urokinase
+ing:ursodeoxycholic acid	ursodeoxycholic acid	ursodeoxycholic acid
+ing:vaccinia virus	vaccinia virus	vaccinia virus
+ing:vaccinia virus	백시니아 생바이러스	Vaccinia Virus
+ing:vadadustat	vadadustat	vadadustat
+ing:vadadustat	바다두스타트	Vadadustat
+ing:valaciclovir	valaciclovir	valaciclovir
+ing:valaciclovir	발라시클로비르	Valaciclovir
+ing:valbenazine	valbenazine	valbenazine
+ing:valbenazine	발베나진	Valbenazine
+ing:valganciclovir	valganciclovir	valganciclovir
+ing:valganciclovir	발간시클로비르	Valganciclovir
+ing:valproic acid	valproate	valproate
+ing:valproic acid	valproic acid	valproic acid
+ing:valproic acid	발프로산	Valproic acid
+ing:valsartan	valsartan	valsartan
+ing:valsartan	발사르탄	Valsartan
+ing:vancomycin	vancomycin	vancomycin
+ing:vancomycin	반코마이신	Vancomycin
+ing:vandetanib	vandetanib	vandetanib
+ing:vandetanib	반데타닙	Vandetanib
+ing:vardenafil	vardenafil	vardenafil
+ing:vardenafil	바데나필	Vardenafil
+ing:varenicline	varenicline	varenicline
+ing:varenicline	바레니클린	Varenicline
+ing:vasopressin	vasopressin	vasopressin
+ing:vasopressin	바소프레신	Vasopressin
+ing:vedolizumab	vedolizumab	vedolizumab
+ing:vedolizumab	베돌리주맙	Vedolizumab
+ing:velpatasvir	velpatasvir	velpatasvir
+ing:vemurafenib	vemurafenib	vemurafenib
+ing:vemurafenib	베무라페닙	Vemurafenib
+ing:venetoclax	venetoclax	venetoclax
+ing:venetoclax	베네토클락스	Venetoclax
+ing:venlafaxine	venlafaxine	venlafaxine
+ing:venlafaxine	벤라팍신	Venlafaxine
+ing:verapamil	verapamil	verapamil
+ing:verapamil	베라파밀	Verapamil
+ing:vericiguat	vericiguat	vericiguat
+ing:vericiguat	베리시구앗	Vericiguat
+ing:verteporfin	verteporfin	verteporfin
+ing:verteporfin	베르테포르핀	Verteporfin
+ing:vibegron	vibegron	vibegron
+ing:vibegron	비베그론	Vibegron
+ing:vigabatrin	vigabatrin	vigabatrin
+ing:vigabatrin	비가바트린	Vigabatrin
+ing:vilanterol	vilanterol	vilanterol
+ing:vildagliptin	vildagliptin	vildagliptin
+ing:vildagliptin	빌다글립틴	Vildagliptin
+ing:vinblastine	vinblastine	vinblastine
+ing:vinblastine	빈블라스틴	Vinblastine
+ing:vincristine	vincristine	vincristine
+ing:vincristine	빈크리스틴	Vincristine
+ing:vinorelbine	vinorelbine	vinorelbine
+ing:vinorelbine	비노렐빈	Vinorelbine
+ing:vismodegib	vismodegib	vismodegib
+ing:vismodegib	비스모데깁	Vismodegib
+ing:vitamin a(레티놀), β-carotene	vitamin a(레티놀), β-carotene	vitamin a(레티놀), β-carotene
+ing:voglibose	voglibose	voglibose
+ing:voglibose	보글리보스	Voglibose
+ing:vonoprazan	vonoprazan	vonoprazan
+ing:vonoprazan	보노프라잔	Vonoprazan
+ing:voriconazole	voriconazole	voriconazole
+ing:voriconazole	보리코나졸	Voriconazole
+ing:vorinostat	vorinostat	vorinostat
+ing:vorinostat	보리노스타트	Vorinostat
+ing:vortioxetine	vortioxetine	vortioxetine
+ing:vortioxetine	보티옥세틴	Vortioxetine
+ing:voxilaprevir	voxilaprevir	voxilaprevir
+ing:warfarin	warfarin	warfarin
+ing:warfarin	와파린	Warfarin
+ing:xylometazoline	xylometazoline	xylometazoline
+ing:xylometazoline	자일로메타졸린	Xylometazoline
+ing:yttrium(90y) chloride	yttrium(90y) chloride	yttrium(90y) chloride
+ing:yttrium(90y) chloride	염화이트리움(90Y)	Yttrium (90Y) Chloride
+ing:zabofloxacin	zabofloxacin	zabofloxacin
+ing:zabofloxacin	자보플록사신	Zabofloxacin
+ing:zalcitabine	zalcitabine	zalcitabine
+ing:zalcitabine	잘시타빈	Zalcitabine
+ing:zaltoprofen	zaltoprofen	zaltoprofen
+ing:zaltoprofen	잘토프로펜	Zaltoprofen
+ing:zanamivir	zanamivir	zanamivir
+ing:zanamivir	자나미비어	Zanamivir
+ing:zanubrutinib	zanubrutinib	zanubrutinib
+ing:zanubrutinib	자누브루티닙	Zanubrutinib
+ing:zastaprazan	zastaprazan	zastaprazan
+ing:zastaprazan	자스타프라잔	Zastaprazan
+ing:zidovudine	zidovudine	zidovudine
+ing:zidovudine	지도부딘	Zidovudine
+ing:zinc acetate	zinc acetate	zinc acetate
+ing:zinc acetate	아세트산아연	Zinc acetate
+ing:zinc histidine	zinc histidine	zinc histidine
+ing:zinc histidine	히스티딘아연	Zinc histidine
+ing:zingiberis rhizoma recens	zingiberis rhizoma recens	zingiberis rhizoma recens
+ing:ziprasidone	ziprasidone	ziprasidone
+ing:ziprasidone	지프라시돈	Ziprasidone
+ing:zofenopril	zofenopril	zofenopril
+ing:zofenopril	조페노프릴	Zofenopril
+ing:zolbetuximab	zolbetuximab	zolbetuximab
+ing:zolbetuximab	졸베툭시맙	Zolbetuximab
+ing:zoledronic acid	zoledronic acid	zoledronic acid
+ing:zoledronic acid	졸레드론산	Zoledronic acid
+ing:zolmitriptan	zolmitriptan	zolmitriptan
+ing:zolmitriptan	졸미트립탄	Zolmitriptan
+ing:zolpidem	zolpidem	zolpidem
+ing:zolpidem	졸피뎀	Zolpidem
+ing:zonisamide	zonisamide	zonisamide
+ing:zonisamide	조니사미드	Zonisamide
+ing:zotepine	zotepine	zotepine
+ing:zotepine	죠테핀	Zotepine
+ing:zuclopenthixol	zuclopenthixol	zuclopenthixol
+ing:zuclopenthixol	주클로펜틱솔	Zuclopenthixol
+ing:약독황열생바이러스백신	약독황열생바이러스백신	약독황열생바이러스백신
