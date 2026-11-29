@@ -4,6 +4,8 @@
 # fetched: 2026-11-29
 # raw: data/raw/20261129/manifest.tsv
 # raw_sha256: ba11e9d8473225eed80080ab41b981453a5285bb53ff00c65daa4e6b57b0b2f4
+# dev_names: data/aliases/ingredient_ko_dev.tsv
+# dev_names_sha256: e487b4129c2626da9562847882e63590058ab1c34178a659acf5b5ab6cdfb980
 uid	ko_name	source_en
 ing:(micronized)progesterone	(micronized)progesterone	(micronized)progesterone
 ing:(micronized)progesterone	progesterone	progesterone
@@ -137,6 +139,7 @@ ing:amikacin	amikacin	amikacin
 ing:amikacin	아미카신	Amikacin
 ing:amiloride	amiloride	amiloride
 ing:amiloride	아미로라이드	Amiloride
+ing:amiloride	아밀로라이드	dev
 ing:aminobenzoate potassium	aminobenzoate potassium	aminobenzoate potassium
 ing:aminobenzoate potassium	아미노벤조산칼륨	Aminobenzoate Potassium
 ing:aminocaproic acid	aminocaproic acid	aminocaproic acid
@@ -378,6 +381,7 @@ ing:blonanserin	blonanserin	blonanserin
 ing:blonanserin	블로난세린	Blonanserin
 ing:boceprevir	boceprevir	boceprevir
 ing:boceprevir	보세프레비르	Boceprevir
+ing:boceprevir	보세프레비어	dev
 ing:bortezomib	bortezomib	bortezomib
 ing:bortezomib	보르테조밉	Bortezomib
 ing:bosentan	bosentan	bosentan
@@ -674,6 +678,7 @@ ing:d-sorbitol	D-소르비톨	D-Sorbitol
 ing:d-sorbitol	d-sorbitol	d-sorbitol
 ing:d-sorbitol + glycerin + sodium citrate	d-sorbitol + glycerin + sodium citrate	d-sorbitol + glycerin + sodium citrate
 ing:dabigatran	dabigatran	dabigatran
+ing:dabigatran	다비가트란	dev
 ing:dabrafenib	dabrafenib	dabrafenib
 ing:dabrafenib	다브라페닙	Dabrafenib
 ing:dacarbazine	dacarbazine	dacarbazine
@@ -991,6 +996,7 @@ ing:eslicarbazepine acetate	에슬리카르바제핀아세테이트	Eslicarbazep
 ing:esmolol	esmolol	esmolol
 ing:esmolol	에스몰롤	Esmolol
 ing:esomeprazole	esomeprazole	esomeprazole
+ing:esomeprazole	에소메프라졸	dev
 ing:esomeprazole	에스오메프라졸	Esomeprazole
 ing:esomeprazole + calcium carbonate	esomeprazole + calcium carbonate	esomeprazole + calcium carbonate
 ing:esomeprazole + magnesium hydroxide	esomeprazole + magnesium hydroxide	esomeprazole + magnesium hydroxide
@@ -1003,6 +1009,7 @@ ing:estramustine	에스트라머스틴	Estramustine
 ing:estriol	estriol	estriol
 ing:estriol	에스트리올	Estriol
 ing:estrogen	estrogen	estrogen
+ing:estrogen	에스트로겐	dev
 ing:estropipate	estropipate	estropipate
 ing:estropipate	에스트로피페이트	Estropipate
 ing:eszopiclone	eszopiclone	eszopiclone
@@ -1344,6 +1351,7 @@ ing:idarubicin	이다루비신	Idarubicin
 ing:ifosfamide	ifosfamide	ifosfamide
 ing:ifosfamide	이포스파마이드	Ifosfamide
 ing:iguratimod	iguratimod	iguratimod
+ing:iguratimod	이구라티모드	dev
 ing:iguratimod	이그라티모드	Iguratimod
 ing:ilaprazole	ilaprazole	ilaprazole
 ing:ilaprazole	일라프라졸	Ilaprazole
@@ -1415,6 +1423,7 @@ ing:iopromide	이오프로마이드	Iopromide
 ing:iotrolan	iotrolan	iotrolan
 ing:iotrolan	이오트로란	Iotrolan
 ing:ioversol	ioversol	ioversol
+ing:ioversol	이오버솔	dev
 ing:ioversol	이오베르솔	Ioversol
 ing:ioxaglate	ioxaglate	ioxaglate
 ing:ioxaglic acid	ioxaglic acid	ioxaglic acid
@@ -2168,6 +2177,7 @@ ing:pilsicainide	필시카이니드	Pilsicainide
 ing:pimecrolimus	pimecrolimus	pimecrolimus
 ing:pimecrolimus	피메크로리무스	Pimecrolimus
 ing:pimozide	pimozide	pimozide
+ing:pimozide	피모자이드	dev
 ing:pimozide	피모짓	Pimozide
 ing:pinaverium	pinaverium	pinaverium
 ing:pinaverium	피나베륨	Pinaverium
@@ -2587,6 +2597,7 @@ ing:spironolactone	스피로노락톤	Spironolactone
 ing:spironolactone + hydrochlorothiazide	spironolactone + hydrochlorothiazide	spironolactone + hydrochlorothiazide
 ing:st john's wort	st john's wort	st john's wort
 ing:st. john's wort	st. john's wort	st. john's wort
+ing:st. john's wort	세인트존스워트	dev
 ing:stanozolol	stanozolol	stanozolol
 ing:stanozolol	스타노조롤	Stanozolol
 ing:streptococcus pyogenes	streptococcus pyogenes	streptococcus pyogenes
@@ -2841,6 +2852,7 @@ ing:trifluoperazine	trifluoperazine	trifluoperazine
 ing:trifluoperazine	트리플루오페라진	Trifluoperazine
 ing:trifluridine	trifluridine	trifluridine
 ing:trimethoprim	trimethoprim	trimethoprim
+ing:trimethoprim	트리메토프림	dev
 ing:tripegfilgrastim	tripegfilgrastim	tripegfilgrastim
 ing:tripegfilgrastim	트리페그필그라스팀	Tripegfilgrastim
 ing:triprolidine	triprolidine	triprolidine

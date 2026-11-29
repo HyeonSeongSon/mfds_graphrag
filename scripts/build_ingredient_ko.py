@@ -18,6 +18,11 @@
     개수가 같으면 순서대로 구성 성분에 ① · ② 규칙으로 붙인다. 개수가 다르면 구성 성분 행은 버리고 센다.
     원자료가 완전하지 않으면(확정 해시 · 파일 해시 · `totalCount` 중 하나라도 어긋남) 멈춘다. 일부만 받은 자료로 만들지 않는다.
   - 대체 모드: 영문 이름 · `aliases` 행만. 원자료 = `parse_dur.find_body`가 고른 DUR 고시 본문 XML 한 파일.
+  - `--dev-names data/aliases/ingredient_ko_dev.tsv`(선택, PREREG 219): 구어체 dev 문장에서 본 이름을 사전 고정 전에 더한다.
+    머리줄 `uid\\tko_name\\treason\\tseen_in`, `#` 주석. 행은 `source_en` = `dev`로 붙는다. uid가 스냅숏 노드에 없거나
+    한글이 없거나 같은 (uid, 이름)이 두 번이면 멈춘다. 파일 경로 · sha256(LF 정규화, `eval/prereg.py`와 같은 규칙)을
+    머리 주석과 해시 보고에 남긴다.
+- 해시: manifest 확정 검사 · 원자료 · DUR 본문은 바이트 그대로, 스크립트 · dev 보충 파일은 LF 정규화.
 - 출력 형식: UTF-8 · LF, `#` 머리 주석(mode · source · snapshot · fetched · raw_sha256), 머리줄 `uid\\tko_name\\tsource_en`,
   (uid, ko_name, source_en) 정렬. 소비자는 `eval/colloquial.py` `read_dict`(`#` 줄을 건너뜀).
 - 화면에는 건수와 해시만 찍는다(이름 · 키는 찍지 않음).
@@ -38,9 +43,11 @@ from pathlib import Path
 from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for _p in (ROOT, ROOT / "eval"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
+from prereg import sha256 as file_sha  # noqa: E402  텍스트 파일은 LF 정규화 해시(AMENDMENTS와 같은 규칙)
 from mfds.collect.common import Collector, FetchError, env, snapshot_dir  # noqa: E402
 from mfds.collect.drugdisp import service_key  # noqa: E402
 from mfds.ingredients import Ingredient, normalize  # noqa: E402
@@ -59,6 +66,8 @@ OPS = {
 SNAPSHOT = ROOT / "data" / "raw" / "20261105"
 OUT = ROOT / "data" / "aliases" / "ingredient_ko.tsv"
 HEADER = ("uid", "ko_name", "source_en")
+DEV_HEADER = ("uid", "ko_name", "reason", "seen_in")
+DEV_SOURCE = "dev"
 KST = timezone(timedelta(hours=9))
 _HANGUL = re.compile(r"[가-힣]")
 _WS = re.compile(r"\s+")
@@ -69,6 +78,8 @@ def sha256_bytes(b: bytes) -> str:
 
 
 def sha256_file(p: Path) -> str:
+    """바이트 그대로의 sha256. manifest 확정 검사(`manifest.sha256`과 맞춤) · 원자료 페이지 · DUR 본문 XML에 쓴다.
+    git이 관리하는 텍스트(스크립트 · dev 보충 파일)는 `file_sha`(LF 정규화)를 쓴다."""
     return sha256_bytes(p.read_bytes())
 
 
@@ -359,6 +370,31 @@ def overlap_stats(rows: set[tuple[str, str, str]], nodes: dict[str, dict]) -> Co
     })
 
 
+def read_dev(path: Path) -> list[list[str]]:
+    """dev 보충 파일의 데이터 행(칸 목록). 줄 끝은 CRLF · LF 모두 받는다(`read_text`가 \\r\\n → \\n)."""
+    lines = [x for x in path.read_text(encoding="utf-8").splitlines() if x and not x.startswith("#")]
+    if not lines or tuple(lines[0].split("\t")) != DEV_HEADER:
+        raise SystemExit(f"{rel(path)}: 머리줄이 {DEV_HEADER}가 아니다")
+    return [line.split("\t") for line in lines[1:]]
+
+
+def dev_rows(path: Path, nodes: dict[str, dict]) -> set[tuple[str, str, str]]:
+    """dev 보충 파일(PREREG 219) → (uid, 한글명, `dev`) 행. 잘못된 행이 하나라도 있으면 멈춘다."""
+    rows: set[tuple[str, str, str]] = set()
+    for n, cols in enumerate(read_dev(path), 2):
+        if len(cols) != len(DEV_HEADER) or not all(c.strip() for c in cols):
+            raise SystemExit(f"{rel(path)} {n}번째 행: 칸 수 · 빈 칸")
+        uid, ko = cols[0], cols[1]
+        if uid not in nodes:
+            raise SystemExit(f"{rel(path)} {n}번째 행: 스냅숏에 없는 uid")
+        if not _HANGUL.search(ko):
+            raise SystemExit(f"{rel(path)} {n}번째 행: 한글명에 한글이 없다")
+        if (uid, ko, DEV_SOURCE) in rows:
+            raise SystemExit(f"{rel(path)} {n}번째 행: 같은 (uid, 한글명)이 두 번")
+        rows.add((uid, ko, DEV_SOURCE))
+    return rows
+
+
 def render(rows: set[tuple[str, str, str]], meta: list[tuple[str, str]]) -> bytes:
     lines = [f"# {k}: {v}" for k, v in meta]
     lines.append("\t".join(HEADER))
@@ -371,7 +407,7 @@ def render(rows: set[tuple[str, str, str]], meta: list[tuple[str, str]]) -> byte
 
 # ---- 명령 ------------------------------------------------------------------------------
 
-def build(snapshot: Path, out: Path, dur_raw: Path | None) -> dict:
+def build(snapshot: Path, out: Path, dur_raw: Path | None, dev_names: Path | None = None) -> dict:
     snap = snapshot_nodes(snapshot)
     rows = english_rows(snap.nodes)
     ko: set[tuple[str, str, str]] = set()
@@ -391,15 +427,24 @@ def build(snapshot: Path, out: Path, dur_raw: Path | None) -> dict:
         mode, raw_sha, fetched = "public", raw.manifest_sha256, raw.fetched
         source = f"{SERVICE} {API} ({', '.join(OPS)})"
         raw_path = rel(dur_raw / "manifest.tsv")
-    st.update(overlap_stats(ko, snap.nodes))
+    st.update(overlap_stats(ko, snap.nodes))  # 공공 원자료 행만 센다(dev 보충은 아래 따로)
     meta = [("mode", mode), ("source", source), ("snapshot", rel(snapshot)), ("fetched", fetched),
             ("raw", raw_path), ("raw_sha256", raw_sha)]
+    hashes = {rel(Path(__file__)): file_sha(Path(__file__)), raw_path: raw_sha}
+    if dev_names is not None:
+        dev = dev_rows(dev_names, snap.nodes)
+        known = {(u, k) for u, k, _ in rows}
+        st["dev 보충 행"] = len(dev)
+        st["dev 보충 중 이미 있던 (uid, 한글명)"] = sum(1 for u, k, _ in dev if (u, k) in known)
+        rows |= dev
+        dev_sha = file_sha(dev_names)  # LF 정규화: CRLF로 체크아웃돼도 사전 바이트가 같게
+        meta += [("dev_names", rel(dev_names)), ("dev_names_sha256", dev_sha)]
+        hashes[rel(dev_names)] = dev_sha
     data = render(rows, meta)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(data)
-    return {"mode": mode, "stats": st, "rows": len(rows), "source": source, "fetched": fetched,
-            "hashes": {rel(Path(__file__)): sha256_file(Path(__file__)), raw_path: raw_sha,
-                       rel(out): sha256_bytes(data)}}
+    hashes[rel(out)] = sha256_bytes(data)
+    return {"mode": mode, "stats": st, "rows": len(rows), "source": source, "fetched": fetched, "hashes": hashes}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -413,6 +458,7 @@ def main(argv: list[str] | None = None) -> None:
     g.add_argument("--fallback", action="store_true")
     b.add_argument("--snapshot", type=Path, default=SNAPSHOT)
     b.add_argument("--out", type=Path, default=OUT)
+    b.add_argument("--dev-names", type=Path, default=None, help="dev 보충 파일(PREREG 219, 사전 고정 전에만)")
     args = ap.parse_args(argv)
     if args.cmd == "fetch":
         c = Collector(args.snapshot or snapshot_dir())
@@ -422,7 +468,7 @@ def main(argv: list[str] | None = None) -> None:
         print(f"이번 요청 {c.requests}회 → {rel(c.snapshot)}")
         print(f"manifest.tsv sha256 (확정, manifest.sha256): {sha256_file(c.manifest)}")
         return
-    r = build(args.snapshot, args.out, None if args.fallback else args.dur_raw)
+    r = build(args.snapshot, args.out, None if args.fallback else args.dur_raw, args.dev_names)
     print(f"모드: {r['mode']}")
     print(f"출처: {r['source']}")
     print(f"받은 날짜: {r['fetched']}")

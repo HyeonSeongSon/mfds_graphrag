@@ -10,7 +10,8 @@
   복합 성분 `A + B`(2026-11-28 사용자 결정, PREREG 218 해석): 라벨 전체(또는 그 노드 aliases)가 있거나,
   구성 성분 하나하나가 영문 이름 · aliases · 사전 한글명 중 하나로 있으면 통과. 로마자 이름은 대소문자를 가리지 않는다
 - 출력: `eval/evalset/v1/colloquial/`(git 제외). 시도 기록 `{split}_attempts.jsonl`(추가만), 결과 `{split}.jsonl`,
-  학습 데이터 근접 중복 검사용 `strings.json`. 화면에는 건수 · 해시 · 토큰 · 비용만 낸다(문장 · 키는 출력하지 않음)
+  학습 데이터 근접 중복 검사용 `strings.json`. 화면에는 건수 · 해시 · 토큰 · 비용만 낸다(문장 · 키는 출력하지 않음).
+  산출물은 LF로 쓰고, 파일 해시는 `eval/prereg.py` `sha256`(텍스트는 LF 정규화)으로 잰다(AMENDMENTS 값과 같게)
 
     python eval/colloquial.py inputs [--split dev|test]
     python eval/colloquial.py run --split dev [--group t1t3t7|refusal|t2c] [--workers 4]   # 표준 API
@@ -42,6 +43,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "eval"))
 
 from grouping import ARTICLE_MASK, LAW_MASK  # noqa: E402
+from prereg import sha256 as file_sha  # noqa: E402  파일 해시는 LF 정규화(AMENDMENTS와 같은 규칙). 산출물은 LF로 쓴다
 from mfds.disposition import has_mask  # noqa: E402
 from mfds.ingredients import normalize  # noqa: E402
 
@@ -85,6 +87,7 @@ RULES = {
 - "뜻을 지킬 것"의 법령은 정식 이름이나 약칭 중 하나로 쓰고, 조문 번호는 그대로 둔다.
 - 성분 이름은 일반인이 쓸 이름(한글 이름 포함)으로 자유롭게 써도 된다. 여러 성분이 섞인 것은 모든 성분이 드러나게 쓴다.""",
     "refusal": """이 묶음의 규칙:
+- 아래 "그대로 둘 값"은 글자 하나 바꾸지 말고 그대로 쓴다(따옴표는 빼도 된다). 다른 부처 법령 이름은 줄이거나 바꾸지 않는다.
 - "뜻을 지킬 것"의 법령은 정식 이름이나 약칭 중 하나로 쓰고, 조문 번호는 그대로 둔다(없는 조문 번호여도 그대로).
 - 묻는 주제는 그대로 둔다.""",
 }
@@ -252,9 +255,11 @@ class Checker:
                 if ws(label) not in s:
                     fails.append("slot_literal")
             elif key == "law_name":
-                names = self.law_names[uid.split(":")[1]] if uid else {label}
-                if not any(ws(n) in s for n in names):
-                    fails.append("slot_law_name")
+                if uid:  # 법령 사전에 있는 법령: 정식 이름 · 약칭 중 하나
+                    if not any(ws(n) in s for n in self.law_names[uid.split(":")[1]]):
+                        fails.append("slot_law_name")
+                elif ws(label) not in s:  # 사전에 없는 타 부처 법령: 라벨 글자 그대로
+                    fails.append("slot_literal")
             elif key == "article_no":
                 if article_no(label) not in s.replace(" ", ""):
                     fails.append("slot_article_no")
@@ -281,7 +286,7 @@ def read_dict(path: Path = DICT_TSV) -> tuple[dict[str, set[str]], str | None]:
     for line in lines[1:]:
         uid, name = line.split("\t")[:2]
         ko[uid].add(name)
-    return ko, sha(path.read_bytes())
+    return ko, file_sha(path)
 
 
 @lru_cache(maxsize=1)
@@ -310,8 +315,10 @@ def slot_lines(item: dict, laws) -> str:
             sense.append(f"- 성분: {label}(일반인이 쓸 이름으로 자유롭게)")
         elif key == "target_kind":
             sense.append(f"- 하위 법령 종류: {label}")
-        elif key == "law_name":
+        elif key == "law_name" and uid:
             sense.append(f"- 법령: {label}(정식 이름이나 약칭으로)")
+        elif key == "law_name":  # 법령 사전에 없는 타 부처 법령: 검사가 글자 그대로를 요구한다
+            keep.append(f"- {label}")
         elif key == "article_no":
             sense.append(f"- 조문 번호: 제{article_no(label)}(번호 그대로)")
         elif key == "topic":
@@ -426,7 +433,7 @@ def read_attempts(path: Path) -> dict[str, dict[int, dict]]:
 
 def append(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as f:
+    with path.open("a", encoding="utf-8", newline="\n") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
@@ -477,7 +484,7 @@ def pick(split: str, group: str | None) -> list[dict]:
 
 def cmd_inputs(a) -> None:
     rep = {"설정 해시": CONFIG_HASH[:12], "첫 프롬프트 sha256": FIRST_PROMPT_SHA[:12],
-           "재시도 프롬프트 sha256": RETRY_PROMPT_SHA[:12], "코드 sha256": sha(Path(__file__).read_bytes())[:12]}
+           "재시도 프롬프트 sha256": RETRY_PROMPT_SHA[:12], "코드 sha256": file_sha(Path(__file__))[:12]}
     ko, dsha = read_dict()
     rep["성분 한글명 사전"] = f"{len(ko)} uid, sha256 {dsha[:12]}" if dsha else "없음"
     for split in ([a.split] if a.split else ["dev", "test"]):
@@ -592,7 +599,7 @@ def cmd_batch_submit(a) -> None:
             "trial": a.tag if a.trial else None, "keys": [r["metadata"]["key"] for r in reqs],
             "config": CONFIG_HASH, "submitted": datetime.now(timezone.utc).isoformat()}
     OUT.mkdir(parents=True, exist_ok=True)
-    meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(f"배치 제출: {len(reqs)}건, {meta_path.name}, 설정 {CONFIG_HASH[:12]}")
 
 
@@ -680,6 +687,16 @@ def cmd_batch_fetch(a) -> None:
 
 # ---- 마무리 ------------------------------------------------------------------------------
 
+def final_row(x: dict, last: dict, chk: Checker, dict_sha: str | None) -> dict:
+    """결과 한 행. 통과 여부(`fails`)는 시도 기록 그대로 두고, 사전 밖 이름(`ood`)만 지금 사전으로 다시 센다
+    (사전은 성분 슬롯에만 쓰이고 성분 슬롯은 실패를 만들지 않는다. dev 보충으로 사전이 바뀌면 기록 시점 값이 낡음)."""
+    _, ood = chk.check(x, last["sentence"])
+    return {"id": f"{x['id']}:c", "orig_id": x["id"], "type": x["type"], "split": x["split"],
+            "group": x["group"], "intent": x.get("intent"), "slots": x.get("slots", {}),
+            "answer": x.get("answer"), "question": last["sentence"], "round": last["round"],
+            "ood": ood, "ood_at_generation": last["ood"], "dict_sha256": dict_sha, "config": last["config"]}
+
+
 def cmd_finalize(a) -> None:
     items = targets(a.split)
     att = read_attempts(attempts_path(a.split))
@@ -689,17 +706,15 @@ def cmd_finalize(a) -> None:
     configs = {r["config"] for a_ in att.values() for r in a_.values()}
     if a.split == "test" and len(configs) != 1:
         raise SystemExit(f"test 시도 기록의 설정 해시가 하나가 아니다: {sorted(c[:12] for c in configs)}")
+    chk = checker()
+    _, dsha = read_dict()
     rows = []
     for x in items:
         if status(x["id"], att) != "ok":
             continue
-        last = att[x["id"]][max(att[x["id"]])]
-        rows.append({"id": f"{x['id']}:c", "orig_id": x["id"], "type": x["type"], "split": x["split"],
-                     "group": x["group"], "intent": x.get("intent"), "slots": x.get("slots", {}),
-                     "answer": x.get("answer"), "question": last["sentence"], "round": last["round"],
-                     "ood": last["ood"], "config": last["config"]})
+        rows.append(final_row(x, att[x["id"]][max(att[x["id"]])], chk, dsha))
     path = OUT / f"{a.split}.jsonl"
-    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
     strings = []
     for sp in ("dev", "test"):
         f = OUT / f"{sp}.jsonl"
@@ -707,14 +722,16 @@ def cmd_finalize(a) -> None:
             strings += [{"id": r["id"], "text": r["question"]} for r in read_jsonl(f)]
     sp_path = OUT / "strings.json"
     sp_path.write_text(json.dumps(sorted(strings, key=lambda r: r["id"]), ensure_ascii=False, indent=0),
-                       encoding="utf-8")
+                       encoding="utf-8", newline="\n")
     dropped = Counter(x["type"] for x in items if status(x["id"], att) == "dropped")
     assert len(rows) + sum(dropped.values()) == len(items)
     print(f"{path.name}: {len(rows)}건 (대상 {len(items)} = 생성 {len(rows)} + 뺌 {sum(dropped.values())}), "
-          f"sha256 {sha(path.read_bytes())[:12]}")
+          f"sha256 {file_sha(path)[:12]}")
     print(f"뺀 수(유형별): {dict(dropped)}")
-    print(f"strings.json: {len(strings)}문장, sha256 {sha(sp_path.read_bytes())[:12]}")
-    print(f"시도 기록 {attempts_path(a.split).name} sha256 {sha(attempts_path(a.split).read_bytes())[:12]}")
+    print(f"사전 밖 이름 문항: {sum(1 for r in rows if r['ood'])} (생성 시점 {sum(1 for r in rows if r['ood_at_generation'])}), "
+          f"사전 sha256 {(dsha or '없음')[:12]}")
+    print(f"strings.json: {len(strings)}문장, sha256 {file_sha(sp_path)[:12]}")
+    print(f"시도 기록 {attempts_path(a.split).name} sha256 {file_sha(attempts_path(a.split))[:12]} (LF 정규화)")
 
 
 def main() -> None:

@@ -115,7 +115,11 @@ def test_refusal_and_unchecked_slots(chk):
     assert chk.check(x, "약 관련 법 44조에는 뭐가 적혀 있는지 알려 줄래요?")[0] == ["slot_law_name"]
     y = {**x, "slots": {"law_name": {"label": "주민조례발안에 관한 법률", "uid": None}}}
     assert chk.check(y, "주민조례발안에 관한 법률 21조 내용 좀 알려 줄래요?")[0] == []
-    assert chk.check(y, "주민조례 발안 법 21조 내용 좀 알려 줄래요? 궁금해서요")[0] == ["slot_law_name"]
+    assert chk.check(y, "주민조례 발안 법 21조 내용 좀 알려 줄래요? 궁금해서요")[0] == ["slot_literal"]
+    # 사전에 없는 법령은 "그대로 둘 값"으로, 사전에 있는 법령은 "뜻을 지킬 것"으로 넘긴다
+    msg_y, msg_x = C.user_message(y, chk.laws), C.user_message(x, chk.laws)
+    assert "[그대로 둘 값]\n- 주민조례발안에 관한 법률" in msg_y and "- 법령: 주민조례발안" not in msg_y
+    assert "[그대로 둘 값]" not in msg_x and "- 법령: 약사법(정식 이름이나 약칭으로)" in msg_x
 
 
 # ---- 성분 ----
@@ -134,6 +138,39 @@ def test_combination_needs_every_component(chk):
     assert chk.check(x, "esomeprazole + sodium bicarbonate랑 같이 먹으면 안 되는 거 알려 줄래요?")[1] == []  # 라벨 전체
     assert chk.check(x, "에스오메프라졸하고 탄산수소나트륨 든 약이랑 같이 먹으면 안 되는 거 알려 줘요")[1] == []  # 사전 한글명
     assert chk.check(x, "esomeprazole 들어간 복합제랑 같이 먹으면 안 되는 성분이 뭐예요? 알려 줘요")[1] == [lab]  # 하나 빠짐
+
+
+def test_final_row_recounts_ood_with_current_dict(chk):
+    x = t2c({"ing_a": {"label": "triazolam", "uid": "ing:triazolam"},
+             "ing_b": {"label": "rifampicin", "uid": "ing:rifampicin"}})
+    x = {**x, "split": "test"}
+    s = "트리아졸람이랑 리팜피신 같이 먹어도 괜찮은지 알려 줄래요?"
+    last = {"sentence": s, "round": 1, "ood": ["triazolam", "rifampicin"], "config": "c", "fails": []}
+    assert C.final_row(x, last, chk, "d")["ood"] == ["triazolam", "rifampicin"]
+    added = C.Checker(chk.resolver, chk.laws, chk.ingredients,
+                      {**chk.ko, "ing:triazolam": {"트리아졸람"}, "ing:rifampicin": {"리팜피신"}})
+    row = C.final_row(x, last, added, "d2")
+    assert row["ood"] == [] and row["ood_at_generation"] == ["triazolam", "rifampicin"]
+    assert row["dict_sha256"] == "d2" and row["question"] == s
+
+
+def test_dict_hash_ignores_line_endings(tmp_path):
+    body = "# mode: public\nuid\tko_name\tsource_en\ning:x\t엑스\tX\n"
+    lf, crlf = tmp_path / "lf.tsv", tmp_path / "crlf.tsv"
+    lf.write_bytes(body.encode("utf-8"))
+    crlf.write_bytes(body.replace("\n", "\r\n").encode("utf-8"))
+    (ko_a, sha_a), (ko_b, sha_b) = C.read_dict(lf), C.read_dict(crlf)
+    assert ko_a == ko_b == {"ing:x": {"엑스"}} and sha_a == sha_b == C.sha(body.encode("utf-8"))
+
+
+def test_append_writes_lf_after_crlf_lines(tmp_path):
+    p = tmp_path / "a.jsonl"
+    p.write_bytes(b'{"id": "x", "round": 1}\r\n')  # 이 PC에서 예전에 쓴 기록
+    C.append(p, [{"id": "y", "round": 1}])
+    raw = p.read_bytes()
+    assert raw.endswith(b'"round": 1}\n') and raw.count(b"\r\n") == 1
+    assert [r["id"] for r in C.read_jsonl(p)] == ["x", "y"]
+    assert C.file_sha(p) == C.sha(raw.replace(b"\r\n", b"\n"))
 
 
 def test_unknown_ingredient_node_stops(chk):

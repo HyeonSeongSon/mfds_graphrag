@@ -1,0 +1,15 @@
+# 성분 한글명 사전 dev 보충(PREREG 219 "dev 문장에서 본 이름은 고정 전에만 더할 수 있고, 더한 이름과 그 이유를 기록").
+# 출처: 구어체 dev 생성(설정 5afc351f5cc9, 2026-11-29)의 사전 밖 이름 10문장을 사람이 확인(모두 같은 성분을 가리킴). 2026-11-29 사용자 결정 "10개 모두".
+# reason: no_ko = 공공 원자료에 이 uid의 한글명이 없음 · variant:<사전 표기> = 사전 표기와 다른, 일반인도 쓰는 음역
+# test 구어체 문장에서 본 이름은 더하지 않는다.
+uid	ko_name	reason	seen_in
+ing:dabigatran	다비가트란	no_ko	dev:m3_pair_and_pregnancy:000
+ing:st. john's wort	세인트존스워트	no_ko	dev:t2_pair_contraindication:007
+ing:trimethoprim	트리메토프림	no_ko	dev:t2_pair_contraindication:028
+ing:estrogen	에스트로겐	no_ko	dev:t6_pair_rules_by_ingredient:000
+ing:amiloride	아밀로라이드	variant:아미로라이드	dev:m3_pair_and_pregnancy:001
+ing:pimozide	피모자이드	variant:피모짓	dev:t2_pair_contraindication:005,dev:t2_pair_contraindication:019,dev:t2_pair_contraindication:025
+ing:esomeprazole	에소메프라졸	variant:에스오메프라졸	dev:t2_pair_contraindication:022
+ing:ioversol	이오버솔	variant:이오베르솔	dev:t2_pair_contraindication:022
+ing:iguratimod	이구라티모드	variant:이그라티모드	dev:t2_pair_contraindication:025
+ing:boceprevir	보세프레비어	variant:보세프레비르	dev:t2_pair_contraindication:026

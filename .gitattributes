@@ -1,0 +1,3 @@
+# 성분 한글명 사전 · dev 보충 파일은 해시를 AMENDMENTS에 기록하므로 체크아웃해도 LF로 둔다(core.autocrlf=true PC 포함).
+# data/raw/**/manifest.tsv에는 걸지 않는다: 원본 바이트(CRLF)의 기준은 외장 백업과 manifest.sha256이다.
+data/aliases/*.tsv text eol=lf

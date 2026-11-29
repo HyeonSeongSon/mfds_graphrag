@@ -202,6 +202,78 @@ def test_fallback(snap, tmp_path):
     assert r["hashes"][B.rel(out)] == sha(out.read_bytes())
 
 
+# ---- dev 보충(PREREG 219) --------------------------------------------------------------
+
+def write_dev(path: Path, rows: list[tuple[str, ...]]) -> Path:
+    lines = ["# 주석", "\t".join(B.DEV_HEADER)] + ["\t".join(r) for r in rows]
+    path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))  # LF(윈도 텍스트 모드 CRLF 변환을 피함)
+    return path
+
+
+def test_dev_names_added_with_hash(snap, tmp_path):
+    raw, out = tmp_path / "raw", tmp_path / "ko.tsv"
+    standard_raw(raw)
+    base = B.build(snap, tmp_path / "base.tsv", raw)
+    dev = write_dev(tmp_path / "dev.tsv", [("ing:itraconazole", "이트라코나솔", "variant:이트라코나졸", "dev:x:000"),
+                                           ("ing:itraconazole", "이트라코나졸", "no_ko", "dev:x:001")])
+    r = B.build(snap, out, raw, dev)
+    ko = ko_of(out)
+    assert {"이트라코나솔", "이트라코나졸"} <= ko["ing:itraconazole"]
+    assert r["stats"]["dev 보충 행"] == 2 and r["stats"]["dev 보충 중 이미 있던 (uid, 한글명)"] == 1
+    assert r["stats"]["한글 행(uid, 한글명)"] == base["stats"]["한글 행(uid, 한글명)"]  # 공공 통계는 그대로
+    lines = out.read_text(encoding="utf-8").splitlines()
+    assert f"# dev_names_sha256: {sha(dev.read_bytes())}" in lines
+    assert "ing:itraconazole\t이트라코나솔\tdev" in lines
+    assert r["hashes"][B.rel(dev)] == sha(dev.read_bytes())
+    assert (tmp_path / "base.tsv").read_bytes() != out.read_bytes()
+
+
+def test_dev_names_crlf_checkout_gives_same_dict(snap, tmp_path):
+    """보충 파일이 CRLF로 체크아웃돼도 사전 바이트 · dev_names_sha256이 같고, 어느 칸에도 \\r이 남지 않는다."""
+    raw = tmp_path / "raw"
+    standard_raw(raw)
+    rows = [("ing:itraconazole", "이트라코나솔", "variant:이트라코나졸", "dev:x:000,dev:x:001")]
+    dev = write_dev(tmp_path / "dev.tsv", rows)  # 같은 경로(경로가 사전 머리 주석에 들어감)
+    lf_bytes = dev.read_bytes()
+    a, b = tmp_path / "a.tsv", tmp_path / "b.tsv"
+    ra = B.build(snap, a, raw, dev)
+    dev.write_bytes(lf_bytes.replace(b"\n", b"\r\n"))  # CRLF로 체크아웃된 것처럼
+    assert b"\r\n" in dev.read_bytes()
+    rb = B.build(snap, b, raw, dev)
+    assert a.read_bytes() == b.read_bytes()
+    assert ra["hashes"][B.rel(dev)] == rb["hashes"][B.rel(dev)] == sha(lf_bytes)
+    crlf = dev
+    got = B.dev_rows(crlf, B.snapshot_nodes(snap).nodes)
+    assert got == {("ing:itraconazole", "이트라코나솔", B.DEV_SOURCE)}
+    cols = B.read_dev(crlf)
+    assert cols == [list(rows[0])]  # 마지막 칸 seen_in까지 \r 없이
+    assert all("\r" not in c for r in cols for c in r) and all("\r" not in c for r in got for c in r)
+
+
+@pytest.mark.parametrize("row,msg", [
+    (("ing:nothing", "없음", "no_ko", "dev:x:000"), "없는 uid"),
+    (("ing:itraconazole", "itra", "no_ko", "dev:x:000"), "한글이 없다"),
+    (("ing:itraconazole", "이트라", "", "dev:x:000"), "빈 칸"),
+])
+def test_dev_names_bad_rows_stop(snap, tmp_path, row, msg):
+    raw = tmp_path / "raw"
+    standard_raw(raw)
+    with pytest.raises(SystemExit, match=msg):
+        B.build(snap, tmp_path / "o.tsv", raw, write_dev(tmp_path / "dev.tsv", [row]))
+    dup = write_dev(tmp_path / "dup.tsv", [("ing:itraconazole", "이트라", "no_ko", "a"),
+                                           ("ing:itraconazole", "이트라", "no_ko", "b")])
+    with pytest.raises(SystemExit, match="두 번"):
+        B.build(snap, tmp_path / "o.tsv", raw, dup)
+
+
+@pytest.mark.skipif(not (B.SNAPSHOT / "admrul").exists(), reason="스냅숏 없음(git 제외)")
+def test_repo_dev_names_valid():
+    """저장소 보충 파일: 머리줄 · uid가 실제 스냅숏 노드에 있는지."""
+    path = ROOT / "data" / "aliases" / "ingredient_ko_dev.tsv"
+    rows = B.dev_rows(path, C.ingredient_nodes())
+    assert len(rows) == 10
+
+
 # ---- 응답 검사 · 받기 ------------------------------------------------------------------
 
 def test_check_response_shapes():
