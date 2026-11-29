@@ -2,11 +2,15 @@
 
     python scripts/backup_manifest.py make 1                 # 백업 1 대상 → data/backups/backup1.sha256
     python scripts/backup_manifest.py verify 1 E:\\mfds-backup1  # 복사한 곳에서 다시 계산해 대조
+    python scripts/backup_manifest.py make colloquial --tag ood      # 시점마다 목록을 따로 남김(덮어쓰지 않음)
+    python scripts/backup_manifest.py verify colloquial D:\\mfds_backup1 --tag ood
 
 - 목록 파일은 `sha256sum` 형식(`<sha256>  <저장소 기준 경로>`)이라 Git Bash의 `sha256sum -c`로도 대조할 수 있다.
 - 복사할 때는 저장소 기준 경로를 그대로 둔다(예: `<백업 폴더>/data/raw/20261105/...`). 목록 파일도 같이 복사한다.
 - `data/backups/`는 git 제외다. 목록 파일 자체의 sha256은 PLAN 변경 이력에 적는다.
 - 백업 2 ~ 5 대상은 그 시점에 `SETS`에 더한다(각 백업에는 그 시점까지 새로 생긴 것만 더함).
+- `--tag`를 주면 목록 파일이 `backup{세트}_{태그}.sha256`이 되고, 같은 이름이 이미 있으면 `make`가 멈춘다.
+  `verify`에도 같은 태그를 준다. 태그가 없으면 `backup{세트}.sha256`(지금 동작 그대로).
 """
 
 import argparse
@@ -21,7 +25,14 @@ OUT = ROOT / "data" / "backups"
 SETS = {
     "1": ["data/raw/20261105", "data/raw/20261029", "data/raw/manual", "eval/evalset/v1", "eval/exclusion_ids.json",
           "eval/label_audit.csv"],
+    # PREREG 4-2-1 "외장 백업": 구어체 생성 직후 · 검수 직후 · 재생성 직후. review.csv(원문 · 판정 입력)는 git 밖이라
+    # 백업이 유일한 사본이고, 판정 CSV는 커밋되지만 같은 시점 사본으로 함께 둔다. 없는 대상은 건너뛰지 않고 멈춘다.
+    "colloquial": ["eval/evalset/v1/colloquial", "eval/colloquial_judgments.csv", "eval/colloquial_errors.csv"],
 }
+
+
+def manifest_path(set_name: str, tag: str | None = None) -> Path:
+    return OUT / (f"backup{set_name}_{tag}.sha256" if tag else f"backup{set_name}.sha256")
 
 
 def sha256(p: Path) -> str:
@@ -68,9 +79,14 @@ def main() -> None:
     ap.add_argument("cmd", choices=["make", "verify"])
     ap.add_argument("set", choices=sorted(SETS))
     ap.add_argument("dest", nargs="?", help="verify: 백업을 복사한 폴더(저장소 기준 경로가 그대로 있는 곳)")
+    ap.add_argument("--tag", help="목록 파일 이름 꼬리(예: ood · review). make · verify에 같은 값")
     args = ap.parse_args()
-    mpath = OUT / f"backup{args.set}.sha256"
+    if args.tag and not args.tag.replace("-", "").replace("_", "").isalnum():
+        raise SystemExit("--tag는 글자 · 숫자 · - · _만")
+    mpath = manifest_path(args.set, args.tag)
     if args.cmd == "make":
+        if args.tag and mpath.exists():
+            raise SystemExit(f"{mpath.name}가 이미 있다(그 시점 목록을 덮어쓰지 않는다, 새 태그를 쓴다)")
         text, size = make(ROOT, SETS[args.set])
         OUT.mkdir(parents=True, exist_ok=True)
         mpath.write_text(text, encoding="utf-8", newline="\n")
@@ -82,6 +98,8 @@ def main() -> None:
         return
     if not args.dest:
         raise SystemExit("verify에는 백업 폴더 경로가 필요하다")
+    if not mpath.exists():
+        raise SystemExit(f"{mpath.name}가 없다")
     r = verify(parse(mpath.read_text(encoding="utf-8")), Path(args.dest))
     print(f"# 백업 {args.set} 대조({args.dest}): " + ", ".join(f"{k} {v:,}" for k, v in r.items()))
     print(f"## 결과: {'통과' if not r['다름'] and not r['없음'] else '실패'}")

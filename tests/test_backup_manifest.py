@@ -41,3 +41,37 @@ def test_verify_counts_same_changed_missing(tmp_path: Path) -> None:
     (dst / "a" / "y.txt").write_bytes(b"changed")
     (dst / "z.json").unlink()
     assert M.verify(exp, dst) == {"같음": 1, "다름": 1, "없음": 1}
+
+
+def _main(monkeypatch, *argv):
+    monkeypatch.setattr(sys, "argv", ["backup_manifest.py", *argv])
+    M.main()
+
+
+def test_colloquial_set_and_tags(monkeypatch, tmp_path: Path, capsys) -> None:
+    src, out = tmp_path / "repo", tmp_path / "repo" / "data" / "backups"
+    (src / "eval" / "evalset" / "v1" / "colloquial").mkdir(parents=True)
+    (src / "eval" / "evalset" / "v1" / "colloquial" / "review.csv").write_bytes(b"r")
+    (src / "eval" / "evalset" / "v1" / "colloquial" / "test_abc.jsonl").write_bytes(b"t")
+    for n in ("colloquial_judgments.csv", "colloquial_errors.csv"):
+        (src / "eval" / n).write_bytes(b"j")
+    monkeypatch.setattr(M, "ROOT", src)
+    monkeypatch.setattr(M, "OUT", out)
+    assert M.manifest_path("1") == out / "backup1.sha256"  # 태그 없으면 지금 이름 그대로
+    _main(monkeypatch, "make", "colloquial", "--tag", "ood")
+    got = M.parse((out / "backupcolloquial_ood.sha256").read_text(encoding="utf-8"))
+    assert sorted(got) == ["eval/colloquial_errors.csv", "eval/colloquial_judgments.csv",
+                           "eval/evalset/v1/colloquial/review.csv", "eval/evalset/v1/colloquial/test_abc.jsonl"]
+    with pytest.raises(SystemExit):  # 같은 태그 목록은 덮어쓰지 않음
+        _main(monkeypatch, "make", "colloquial", "--tag", "ood")
+    (src / "eval" / "evalset" / "v1" / "colloquial" / "review.csv").write_bytes(b"changed")
+    _main(monkeypatch, "make", "colloquial", "--tag", "review")
+    dst = tmp_path / "dst"
+    shutil.copytree(src / "eval", dst / "eval")
+    _main(monkeypatch, "verify", "colloquial", str(dst), "--tag", "review")  # 새 목록과는 같음
+    with pytest.raises(SystemExit):  # ood 목록과는 review.csv가 다름
+        _main(monkeypatch, "verify", "colloquial", str(dst), "--tag", "ood")
+    with pytest.raises(SystemExit):  # 없는 태그
+        _main(monkeypatch, "verify", "colloquial", str(dst), "--tag", "none")
+    with pytest.raises(SystemExit):
+        _main(monkeypatch, "make", "colloquial", "--tag", "../x")

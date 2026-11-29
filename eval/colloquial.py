@@ -20,10 +20,14 @@
     python eval/colloquial.py batch-status|batch-fetch|batch-cancel --split test --group t1t3t7 --round 1
     python eval/colloquial.py check --split dev                                             # 보고 · 2회차 대상
     python eval/colloquial.py finalize --split dev
+
+사전 밖 이름 확인(PREREG 218): 사람 판정은 커밋된 `eval/colloquial_judgments.csv`(`scripts/colloquial_review.py --extract`)에서
+읽는다. `안 보존`인 1회차 문장은 같은 설정의 재시도 프롬프트로 한 번 더 만들고(이유 줄 없음), 2회차 문장이면 뺀다.
 """
 
 import argparse
 import concurrent.futures as cf
+import csv
 import hashlib
 import json
 import re
@@ -51,6 +55,7 @@ V1 = ROOT / "eval" / "evalset" / "v1"
 OUT = V1 / "colloquial"
 M4_RESOLVED = V1 / "m4_resolved_t2c.json"
 DICT_TSV = ROOT / "data" / "aliases" / "ingredient_ko.tsv"
+JUDGMENTS = ROOT / "eval" / "colloquial_judgments.csv"  # 구어체 검수 판정(커밋, PREREG 228)
 API = "https://generativelanguage.googleapis.com/v1beta"
 MODEL = "gemini-4-argon"
 THINKING = "low"
@@ -333,7 +338,7 @@ def slot_lines(item: dict, laws) -> str:
 
 def user_message(item: dict, laws, reasons: list[str] | None = None) -> str:
     msg = USER.format(input=item["input"], slots=slot_lines(item, laws) if item["group"] != "t1t3t7" else "")
-    if reasons:
+    if reasons is not None:  # 성분 안 보존 재시도(PREREG 218)는 실패 코드가 없어 이유 줄이 빈 고정 문안만 붙는다
         msg += RETRY.format(reasons="\n".join(REASONS[r] for r in reasons))
     return msg
 
@@ -438,20 +443,92 @@ def append(path: Path, rows: list[dict]) -> None:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
-def status(item_id: str, att: dict[str, dict[int, dict]]) -> str:
-    """todo1(첫 생성 전) · todo2(재시도 필요) · ok · dropped."""
+def final_attempt(item_id: str, att: dict[str, dict[int, dict]],
+                  rejects: frozenset = frozenset()) -> tuple[str, dict | None]:
+    """(상태, 결과에 쓸 시도 기록). 상태는 todo1(첫 생성 전) · todo2(재시도 필요) · ok · dropped.
+    rejects는 사람이 사전 밖 이름을 `안 보존`으로 판정한 (문항 id, 회차)다(PREREG 218, 자동 검사 실패와 같이 처리)."""
     a = att.get(item_id, {})
     if 1 not in a:
-        return "todo1"
-    if not a[1]["fails"]:
-        return "ok"
+        return "todo1", None
+    if not a[1]["fails"] and (item_id, 1) not in rejects:
+        return "ok", a[1]
     if 2 not in a:
-        return "todo2"
-    return "ok" if not a[2]["fails"] else "dropped"
+        return "todo2", None
+    if not a[2]["fails"] and (item_id, 2) not in rejects:
+        return "ok", a[2]
+    return "dropped", None
 
 
-def todo(items: list[dict], att: dict, rnd: int) -> list[dict]:
-    return [x for x in items if status(x["id"], att) == f"todo{rnd}"]
+def status(item_id: str, att: dict[str, dict[int, dict]], rejects: frozenset = frozenset()) -> str:
+    return final_attempt(item_id, att, rejects)[0]
+
+
+def todo(items: list[dict], att: dict, rnd: int, rejects: frozenset = frozenset()) -> list[dict]:
+    return [x for x in items if status(x["id"], att, rejects) == f"todo{rnd}"]
+
+
+# ---- 사람 판정(사전 밖 이름 확인) ----------------------------------------------------------
+
+OOD_STAGE = "사전 밖 이름 확인"
+OOD_STAGES = {f"{OOD_STAGE}(1회차)": 1, f"{OOD_STAGE}(2회차)": 2}
+OOD_VALUES = ("보존", "안 보존")
+
+
+def read_csv_rows(path: Path) -> list[dict]:
+    """utf-8(BOM 있어도) → cp949(엑셀이 ANSI로 다시 저장한 경우) 순서로 읽는다."""
+    raw = path.read_bytes()
+    for enc in ("utf-8-sig", "cp949"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        raise SystemExit(f"{path}: utf-8 · cp949로 읽지 못했다")
+    return list(csv.DictReader(text.splitlines(keepends=True)))
+
+
+def ood_judged(path: Path | None = None) -> dict[tuple[str, int], str]:
+    """판정 파일의 사전 밖 이름 확인 → {(원래 문항 id, 회차): 보존 | 안 보존}. 파일이 없으면 빈 사전.
+    단계가 '사전 밖 이름 확인'으로 시작하는 행만 보고 표본 단계 행은 건너뛴다. 그 형태가 다르거나, 값이 다르거나,
+    같은 (id, 단계)가 두 번이면 멈춘다(추출이 만들 수 없는 상태라 손으로 고친 흔적)."""
+    path = path or JUDGMENTS
+    if not path.exists():
+        return {}
+    out: dict[tuple[str, int], str] = {}
+    seen: set[tuple[str, int]] = set()
+    for r in read_csv_rows(path):
+        stage = (r.get("단계") or "").strip()
+        if not stage.startswith(OOD_STAGE):
+            continue
+        if stage not in OOD_STAGES:
+            raise SystemExit(f"{path.name}: 모르는 단계 '{stage}'")
+        key = ((r.get("원래 문항 id") or "").strip(), OOD_STAGES[stage])
+        if key in seen:
+            raise SystemExit(f"{path.name}: 같은 문항 · 단계가 두 번 있다 {key[0]} {stage}")
+        seen.add(key)
+        v = (r.get(OOD_STAGE) or "").strip()
+        if not v:
+            continue
+        if v not in OOD_VALUES:
+            raise SystemExit(f"{path.name}: {key[0]} 사전 밖 이름 확인 값 '{v}'(보존 / 안 보존만)")
+        out[key] = v
+    return out
+
+
+def ood_rejects(path: Path | None = None) -> frozenset:
+    return frozenset(k for k, v in ood_judged(path).items() if v == "안 보존")
+
+
+def ood_needed(items: list[dict], att: dict, rejects: frozenset, chk: "Checker") -> list[tuple[str, int]]:
+    """사람이 사전 밖 이름을 확인해야 하는 (문항 id, 회차): 지금 결과 문장 중 사전 밖 성분이 있는 것 전부.
+    생성 시점 값이 아니라 `final_row`와 같이 지금 사전으로 다시 센다. 판정 대기 = 이 중 판정 파일에 값이 없는 것."""
+    out = []
+    for x in items:
+        st, last = final_attempt(x["id"], att, rejects)
+        if st == "ok" and chk.check(x, last["sentence"])[1]:
+            out.append((x["id"], last["round"]))
+    return out
 
 
 def round_body(item: dict, rnd: int, att: dict, laws) -> dict:
@@ -503,9 +580,10 @@ def cmd_run(a) -> None:
     items = pick(a.split, a.group)
     path = attempts_path(a.split)
     errors = Counter()
+    rejects = ood_rejects()
     for rnd in (1, 2):
         att = read_attempts(path)
-        batch = todo(items, att, rnd)
+        batch = todo(items, att, rnd, rejects)
         if not batch:
             continue
         print(f"{rnd}회차 {len(batch)}건", flush=True)
@@ -530,14 +608,16 @@ def cmd_run(a) -> None:
 def report(split: str, group: str | None = None, out: bool = True) -> dict:
     items = pick(split, group)
     att = read_attempts(attempts_path(split))
+    rejects = ood_rejects()
     rep: dict = {}
     for g in sorted({x["group"] for x in items}):
         xs = [x for x in items if x["group"] == g]
-        st = Counter(status(x["id"], att) for x in xs)
+        ids = {x["id"] for x in xs}
+        st = Counter(status(x["id"], att, rejects) for x in xs)
         r1 = Counter(f for x in xs for f in att.get(x["id"], {}).get(1, {}).get("fails", []))
         r2 = Counter(f for x in xs for f in att.get(x["id"], {}).get(2, {}).get("fails", []))
         recs = [r for x in xs for r in att.get(x["id"], {}).values()]
-        final = [att[x["id"]][max(att[x["id"]])] for x in xs if status(x["id"], att) == "ok"]
+        final = [r for r in (final_attempt(x["id"], att, rejects)[1] for x in xs) if r]
         t = tokens(recs)
         mode = Counter(r["mode"] for r in recs)
         n = max(len(recs), 1)
@@ -545,7 +625,8 @@ def report(split: str, group: str | None = None, out: bool = True) -> dict:
                   "1회차 통과": sum(1 for x in xs if att.get(x["id"], {}).get(1, {}).get("fails") == []),
                   "1회차 실패 이유": dict(r1), "2회차 실패 이유": dict(r2),
                   "사전 밖 이름 문항": sum(1 for r in final if r["ood"]),
-                  "유형별 뺀 수": dict(Counter(x["type"] for x in xs if status(x["id"], att) == "dropped")),
+                  "유형별 뺀 수": dict(Counter(x["type"] for x in xs if status(x["id"], att, rejects) == "dropped")),
+                  "사람 판정 안 보존(회차별)": dict(Counter(f"{k[1]}회차" for k in rejects if k[0] in ids)),
                   "finish": dict(Counter(r.get("finish") for r in recs)),
                   "토큰": dict(t), "호출": len(recs), "호출당 평균 토큰": {k: round(v / n) for k, v in t.items()},
                   "생각 최대": max([(r.get("usage") or {}).get("thoughtsTokenCount", 0) for r in recs] or [0]),
@@ -561,7 +642,7 @@ def report(split: str, group: str | None = None, out: bool = True) -> dict:
 def cmd_check(a) -> None:
     rep = report(a.split, a.group)
     att = read_attempts(attempts_path(a.split))
-    need = [x["id"] for x in pick(a.split, a.group) if status(x["id"], att) == "todo2"]
+    need = [x["id"] for x in pick(a.split, a.group) if status(x["id"], att, ood_rejects()) == "todo2"]
     print(f"2회차 대상 {len(need)}건")
 
 
@@ -584,7 +665,7 @@ def cmd_batch_submit(a) -> None:
         items = pick(a.split, a.group)
         rnd = a.round
         att = read_attempts(attempts_path(a.split))
-        items = todo(items, att, rnd)
+        items = todo(items, att, rnd, ood_rejects())
     meta_path = batch_meta_path(a.split, a.group, rnd, a.tag if a.trial else None)
     if meta_path.exists():
         raise SystemExit(f"{meta_path.name}가 이미 있다(같은 배치를 두 번 내지 않음)")
@@ -697,24 +778,43 @@ def final_row(x: dict, last: dict, chk: Checker, dict_sha: str | None) -> dict:
             "ood": ood, "ood_at_generation": last["ood"], "dict_sha256": dict_sha, "config": last["config"]}
 
 
-def cmd_finalize(a) -> None:
-    items = targets(a.split)
-    att = read_attempts(attempts_path(a.split))
-    st = Counter(status(x["id"], att) for x in items)
+def final_rows(split: str, items: list[dict], att: dict, rejects: frozenset, chk: Checker) -> list[dict]:
+    """결과 행(`{split}.jsonl` 내용). 끝나지 않은 문항이 있거나 test 설정 해시가 둘 이상이면 멈춘다."""
+    st = Counter(status(x["id"], att, rejects) for x in items)
     if st.get("todo1") or st.get("todo2"):
         raise SystemExit(f"아직 끝나지 않은 문항이 있다: {dict(st)}")
     configs = {r["config"] for a_ in att.values() for r in a_.values()}
-    if a.split == "test" and len(configs) != 1:
+    if split == "test" and len(configs) != 1:
         raise SystemExit(f"test 시도 기록의 설정 해시가 하나가 아니다: {sorted(c[:12] for c in configs)}")
-    chk = checker()
     _, dsha = read_dict()
     rows = []
     for x in items:
-        if status(x["id"], att) != "ok":
-            continue
-        rows.append(final_row(x, att[x["id"]][max(att[x["id"]])], chk, dsha))
+        s, last = final_attempt(x["id"], att, rejects)
+        if s == "ok":
+            rows.append(final_row(x, last, chk, dsha))
+    return rows
+
+
+def rows_text(rows: list[dict]) -> str:
+    return "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+
+
+def cmd_finalize(a) -> None:
+    items = targets(a.split)
+    att = read_attempts(attempts_path(a.split))
+    rejects = ood_rejects()
+    chk = checker()
+    _, dsha = read_dict()
+    rows = final_rows(a.split, items, att, rejects, chk)
     path = OUT / f"{a.split}.jsonl"
-    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
+    text = rows_text(rows)
+    if path.exists() and file_sha(path) != sha(text):  # 판정한 버전을 남긴다(PREREG 195 · 197 같은 문항 확인)
+        old = path.with_name(f"{a.split}_{file_sha(path)[:12]}.jsonl")
+        if old.exists():
+            raise SystemExit(f"{old.name}가 이미 있다")
+        path.replace(old)
+        print(f"옛 결과를 {old.name}로 남김")
+    path.write_text(text, encoding="utf-8", newline="\n")
     strings = []
     for sp in ("dev", "test"):
         f = OUT / f"{sp}.jsonl"
@@ -723,8 +823,14 @@ def cmd_finalize(a) -> None:
     sp_path = OUT / "strings.json"
     sp_path.write_text(json.dumps(sorted(strings, key=lambda r: r["id"]), ensure_ascii=False, indent=0),
                        encoding="utf-8", newline="\n")
-    dropped = Counter(x["type"] for x in items if status(x["id"], att) == "dropped")
+    dropped = Counter(x["type"] for x in items if status(x["id"], att, rejects) == "dropped")
     assert len(rows) + sum(dropped.values()) == len(items)
+    mine = {x["id"] for x in items}
+    judged = ood_judged()
+    pending = [k for k in ood_needed(items, att, rejects, chk) if k not in judged]
+    print(f"사람 판정 안 보존: 1회차 {sum(1 for k in rejects if k[0] in mine and k[1] == 1)}(재시도) · "
+          f"2회차 {sum(1 for k in rejects if k[0] in mine and k[1] == 2)}(뺌), "
+          f"판정 대기 사전 밖 문장 {len(pending)}")
     print(f"{path.name}: {len(rows)}건 (대상 {len(items)} = 생성 {len(rows)} + 뺌 {sum(dropped.values())}), "
           f"sha256 {file_sha(path)[:12]}")
     print(f"뺀 수(유형별): {dict(dropped)}")

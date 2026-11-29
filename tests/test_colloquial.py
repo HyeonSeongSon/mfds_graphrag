@@ -250,12 +250,103 @@ def test_status_two_attempts_then_drop(tmp_path):
         C.read_attempts(p)
 
 
+def test_human_rejects_retry_first_and_drop_second():
+    att = {"a": {1: rec("a", 1, [])}, "b": {1: rec("b", 1, []), 2: rec("b", 2, [])},
+           "c": {1: rec("c", 1, []), 2: rec("c", 2, [])}, "d": {1: rec("d", 1, []), 2: rec("d", 2, ["mask"])},
+           "e": {1: rec("e", 1, []), 2: rec("e", 2, [])}}
+    rejects = frozenset({("a", 1), ("b", 1), ("c", 1), ("c", 2), ("d", 1)})
+    got = {i: C.final_attempt(i, att, rejects) for i in "abcde"}
+    assert {i: s for i, (s, _) in got.items()} == {"a": "todo2", "b": "ok", "c": "dropped", "d": "dropped", "e": "ok"}
+    assert got["b"][1]["round"] == 2  # 안 보존 1회차를 재시도한 문장을 쓴다
+    assert got["e"][1]["round"] == 1  # 1회차가 통과면 2회차 기록이 생겨도 1회차 문장을 쓴다(예전 max(att) 버그)
+    items = [{"id": i} for i in "abcde"]
+    assert [x["id"] for x in C.todo(items, att, 2, rejects)] == ["a"]
+    assert C.todo(items, att, 2) == []  # 판정이 없으면 지금과 같음
+
+
+def test_reasonless_retry_gets_fixed_text_and_hashes_stay(chk):
+    x = t2c({"ingredient": {"label": "triazolam", "uid": "ing:triazolam"}})
+    first = C.user_message(x, chk.laws)
+    assert C.user_message(x, chk.laws, None) == first
+    assert C.user_message(x, chk.laws, []) == first + C.RETRY.format(reasons="")
+    assert C.round_body(x, 2, {x["id"]: {1: rec(x["id"], 1, [])}}, chk.laws)["contents"][0]["parts"][0]["text"] \
+        == first + C.RETRY.format(reasons="")
+    # 설정 · 프롬프트 해시는 AMENDMENTS 7 값 그대로(재시도 틀 · 이유 사전만 해시하므로 이유 0개 문안은 해시에 드러나지 않음)
+    assert C.CONFIG_HASH.startswith("5afc351f5cc9")
+    assert C.FIRST_PROMPT_SHA.startswith("12416c0d77f7") and C.RETRY_PROMPT_SHA.startswith("9a94b044916f")
+
+
+def write_judgments(path, rows, enc="utf-8"):
+    head = ["원래 문항 id", "묶음", "하위 유형", "생성 버전", "단계", "정답 판정", "말투", "사전 밖 이름 확인"]
+    text = ",".join(head) + "\n" + "".join(",".join(r) + "\n" for r in rows)
+    path.write_bytes(text.encode(enc))
+
+
+def test_ood_judged_reads_only_ood_stages(tmp_path):
+    p = tmp_path / "j.csv"
+    assert C.ood_judged(p) == {} and C.ood_rejects(p) == frozenset()
+    rows = [["test:t2:001", "Text2Cypher", "T2", "v1 x", "사전 밖 이름 확인(1회차)", "", "", "안 보존"],
+            ["test:t2:002", "Text2Cypher", "T2", "v1 x", "사전 밖 이름 확인(1회차)", "", "", "보존"],
+            ["test:t2:001", "Text2Cypher", "T2", "v1 y", "사전 밖 이름 확인(2회차)", "", "", "보존"],
+            ["test:t2:003", "Text2Cypher", "T2", "v1 x", "사전 밖 이름 확인(1회차)", "", "", ""],
+            ["test:t2:001", "Text2Cypher", "T2", "v1 y", "1차", "맞음", "자연스러움", ""],
+            ["test:t2:001", "Text2Cypher", "T2", "v1 y", "2차", "틀림", "어색함", ""],
+            ["test:t7:001", "T7", "T7", "v1 y", "재생성 후 1차", "맞음", "자연스러움", ""]]
+    want = {("test:t2:001", 1): "안 보존", ("test:t2:002", 1): "보존", ("test:t2:001", 2): "보존"}
+    for enc in ("utf-8-sig", "cp949"):  # 엑셀이 ANSI로 다시 저장한 경우도 같다
+        write_judgments(p, rows, enc)
+        assert C.ood_judged(p) == want  # 표본 단계 행은 건너뛰고, 빈 값은 판정 아님
+        assert C.ood_rejects(p) == {("test:t2:001", 1)}
+    for bad in (["test:t2:009", "T", "T2", "v", "사전 밖 이름 확인(3회차)", "", "", "보존"],
+                ["test:t2:009", "T", "T2", "v", "사전 밖 이름 확인(1회차)", "", "", "모름"],
+                ["test:t2:002", "T", "T2", "v2", "사전 밖 이름 확인(1회차)", "", "", "보존"]):  # 같은 (id, 단계) 두 번
+        write_judgments(p, rows + [bad])
+        with pytest.raises(SystemExit):
+            C.ood_judged(p)
+
+
+def test_ood_needed_recounts_with_current_dict(chk):
+    x = {**t2c({"ing_a": {"label": "triazolam", "uid": "ing:triazolam"}}), "id": "test:t2:001"}
+    s = "트리아졸람이랑 다른 약 같이 먹어도 괜찮은지 알려 줄래요? 궁금해요"
+    att = {x["id"]: {1: {**rec(x["id"], 1, []), "sentence": s, "ood": []}}}  # 생성 시점 값은 비어 있어도
+    assert C.ood_needed([x], att, frozenset(), chk) == [(x["id"], 1)]
+    added = C.Checker(chk.resolver, chk.laws, chk.ingredients, {**chk.ko, "ing:triazolam": {"트리아졸람"}})
+    assert C.ood_needed([x], att, frozenset(), added) == []
+    assert C.ood_needed([x], att, frozenset({(x["id"], 1)}), chk) == []  # 재시도 대기는 판정 대상 아님
+
+
+def test_finalize_keeps_judged_version(monkeypatch, tmp_path, chk):
+    items = [{**t1(), "id": f"test:t1:{i:03d}", "split": "test"} for i in range(3)]
+    s = "가게에서 날짜 지난 재료를 그냥 쌓아 뒀으면 어떤 규정에 걸리나요?"
+    monkeypatch.setattr(C, "OUT", tmp_path)
+    monkeypatch.setattr(C, "JUDGMENTS", tmp_path / "j.csv")
+    monkeypatch.setattr(C, "targets", lambda split: items)
+    monkeypatch.setattr(C, "attempts_path", lambda split: tmp_path / "a.jsonl")
+    monkeypatch.setattr(C, "checker", lambda: chk)
+    monkeypatch.setattr(C, "read_dict", lambda: ({}, "d"))
+    C.append(tmp_path / "a.jsonl", [{**rec(x["id"], 1, []), "sentence": s, "ood": [], "config": "c"} for x in items])
+    a = type("A", (), {"split": "test"})()
+    C.cmd_finalize(a)
+    first = (tmp_path / "test.jsonl").read_bytes()
+    C.cmd_finalize(a)  # 같은 내용이면 옛 버전 파일을 만들지 않음
+    assert sorted(p.name for p in tmp_path.glob("test*.jsonl")) == ["test.jsonl"]
+    write_judgments(tmp_path / "j.csv", [["test:t1:001", "T1", "T1", "v", "사전 밖 이름 확인(1회차)", "", "", "안 보존"]])
+    with pytest.raises(SystemExit):  # 재시도 전에는 끝나지 않은 문항
+        C.cmd_finalize(a)
+    C.append(tmp_path / "a.jsonl", [{**rec("test:t1:001", 2, ["same"]), "sentence": s, "ood": [], "config": "c"}])
+    C.cmd_finalize(a)
+    old = tmp_path / f"test_{C.sha(first)[:12]}.jsonl"
+    assert old.read_bytes() == first
+    assert [r["orig_id"] for r in C.read_jsonl(tmp_path / "test.jsonl")] == ["test:t1:000", "test:t1:002"]
+
+
 def test_run_does_not_count_execution_errors(monkeypatch, tmp_path, chk):
     items = [t1(), {**t1(), "id": "test:t1:001"}]
     monkeypatch.setattr(C, "pick", lambda split, group: items)
     monkeypatch.setattr(C, "attempts_path", lambda split: tmp_path / "a.jsonl")
     monkeypatch.setattr(C, "checker", lambda: chk)
     monkeypatch.setattr(C, "report", lambda *a, **k: {})
+    monkeypatch.setattr(C, "JUDGMENTS", tmp_path / "none.csv")
     calls = []
 
     def fake(body, tries=4):
