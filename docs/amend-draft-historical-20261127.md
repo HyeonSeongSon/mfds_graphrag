@@ -101,7 +101,7 @@ python C:\Users\kikki\AppData\Local\Temp\claude\22c8d26e9b18a1ad\bcbdb5d9-8bc8-4
   - `scripts/extract.py`: 주석 · note 키만 고침. "기록만"을 근거 (3)으로, "17건 · 오탐"을 "14조문 · 오탐 확인 안 됨"으로 바꿨다. note 키는 `구법 추정`
   - `tests/test_extract.py`: 테스트 docstring만 고침. 로직은 그대로다(extract.py는 둘을 따로 내고 적재기가 합친다)
   - 기록 전 check 실패는 `schema/schema.yaml` 하나여야 하고, 기록 뒤에는 통과해야 한다.
-- **항목 6 (적재 코드):** 적재 코드와 테스트를 쓰고 `--files <적재 코드 파일>`로 기록한다. 아래 "항목 6 테스트"를 넣는다.
+- **항목 6 (적재 코드):** 적재 코드와 테스트를 쓰고 `--files <적재 코드 파일>`로 기록한다. 아래 "항목 6 테스트"를 넣는다. (2026-11-29 덧붙임: AMENDMENTS id 6은 성분 한글명 사전 고정이 먼저 썼으므로, 이 항목은 실제로는 AMENDMENTS 7로 기록된다. 이 문서 안의 "항목 6" 이름은 그대로 둔다.)
 - PREREG.md 본문은 잠금 대상이라 고치지 않고 AMENDMENTS로만 남긴다.
 
 ## 항목 5 기록할 문구
