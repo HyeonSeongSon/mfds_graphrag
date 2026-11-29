@@ -3,7 +3,7 @@
 - 기록 조건: 구어체 test finalize와 외장 백업(2026-11-30 KST, 16개 파일 해시 일치 확인) 뒤, 사람 검수 전. 기록 전에 블록 전문을 사용자에게 보이고 확정받는다.
 - 기록: `python eval/prereg.py amend --kind output --content "<아래 한 줄>" --files eval/evalset/v1/colloquial/test.jsonl eval/evalset/v1/colloquial/test_attempts.jsonl eval/evalset/v1/colloquial/strings.json`
 - 세 파일은 git 밖(`.gitignore` `eval/evalset/*/*`)이라 `prereg.py check`는 잠금 대상만 비교하고, 이 항목의 new_hashes가 기록 시점 해시로 남는다.
-- 번호: 적재 코드 기록은 이 뒤 AMENDMENTS 9가 된다.
+- 번호: 적재 코드 기록은 이 뒤 AMENDMENTS 9가 된다. (2026-11-30 정정: 9는 구어체 사람 검수 결과 `docs/amend-draft-colloquial-review-20261130.md`이고, 적재 코드는 10이 된다.)
 
 ## 항목 8 기록할 문구
 
