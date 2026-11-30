@@ -27,6 +27,8 @@ SETS = {
           "eval/label_audit.csv"],
     # PREREG 4-2-1 "외장 백업": 구어체 생성 직후 · 검수 직후 · 재생성 직후. review.csv(원문 · 판정 입력)는 git 밖이라
     # 백업이 유일한 사본이고, 판정 CSV는 커밋되지만 같은 시점 사본으로 함께 둔다. 없는 대상은 건너뛰지 않고 멈춘다.
+    # PLAN 백업 표 2: 추출 적재 뒤 — API 추출 결과(data/cache/extract) · 임베딩 캐시(data/cache/embed). API 비용 · 밤 하나
+    "2": ["data/cache"],
     "colloquial": ["eval/evalset/v1/colloquial", "eval/colloquial_judgments.csv", "eval/colloquial_errors.csv"],
 }
 
