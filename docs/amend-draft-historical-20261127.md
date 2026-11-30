@@ -1,5 +1,7 @@
 # AMENDMENTS 초안: 추출 엣지 구법 표시 확장 (2026-11-27)
 
+**기록됨: 항목 6(적재 코드) → AMENDMENTS id 10 · 2026-11-30T05:47:56Z (KST 14:47)** (kind rule, 블록 sha256 9a5b38213adf, `--files mfds/load/extracted.py mfds/load/build.py mfds/load/__main__.py`). 문구와 확인 수치는 `docs/amend-draft-extracted-load-20261130.md`. regex 테스트 셋은 판정 C가 LLM이라 뺐다.
+
 **기록됨: 항목 5 · 2026-11-27T18:20:38.569560+00:00 (KST 2026-11-28 03:20)** (kind rule, 블록 sha256 179d0f9e8517, 1,966자, `--files schema/schema.yaml scripts/amend5_regex_mixed.py`). 기록 전 check는 `schema/schema.yaml` 하나만 실패, 기록 뒤 exit 0(27 기준과 같음 · 1 AMENDMENTS에 기록된 수정). 추출 배치 결과는 받지 않은 상태였다.
 
 **기록됨: 항목 4 · 2026-11-27T11:07:36.935328+00:00** (kind rule, 블록 sha256 fbaf476d4780). 사용자가 정할 것 1~4를 권장안대로 확정했다. 기록 전후 `prereg.py check`는 둘 다 exit 0, 28개 모두 "기준과 같음"이었다.
