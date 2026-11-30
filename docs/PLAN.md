@@ -358,17 +358,18 @@ python -m mfds.collect.law --snapshot data/raw/20261106 && python -m mfds.collec
 **완료 확인:** 그래프 · 벡터 인덱스 누수 모두 0건, T6 그래프 천장 기록, dump → 복원 후 해시 일치, 라벨 오류율 산출.
 
 ## 1주차 종료 체크리스트
-- [ ] 학습 환경(`mfds-train`, Windows 또는 WSL2) · llama.cpp 빌드 · 모델 짝(4B · 8B) · T4 분기 · DUR 출처와 ID 규칙 결정
-- [ ] llama.cpp 점검 3종: flash attention + KV q8, 요청별 LoRA, `--parallel 2`에서 서로 다른 어댑터 설정
-- [ ] 공식 8B GGUF의 imatrix 사용 여부 기록
-- [ ] 벤더 약관 결과, API 예산 상한 기록(예산 상한 100달러는 11-10 결정, 약관은 기한 11-25)
-- [ ] `refs.py` · `prereg.py` 테스트 통과, 스키마 · 제약 적용(`neo4j:5.26-community`)
-- [ ] 스냅숏 수집 완료, manifest 대조, manifest 해시 기록
-- [ ] PREREG 잠금, 평가셋 v1(거절 세트 포함) · 제외 목록 · M4 후보 해시 기록
-- [ ] 평가용 그래프 적재, 그래프 · 벡터 인덱스 누수 0건, dump · 복원 연습(해시 일치)
-- [ ] 성분 정규화기 테스트 통과, DUR 별표 연번 누락 0(의약품안전나라 차이는 D1 기록 참고)
-- [ ] 라벨 오류율 산출
-- [ ] vault 기록
+(2026-11-30 확인, 근거 문서를 괄호에 적음)
+- [x] 학습 환경(`mfds-train`, Windows 또는 WSL2) · llama.cpp 빌드 · 모델 짝(4B · 8B) · T4 분기 · DUR 출처와 ID 규칙 결정 (`docs/d1-checks.md` 네이티브 Windows · b11913, `docs/model-selection.md`, AMENDMENTS 11)
+- [x] llama.cpp 점검 3종: flash attention + KV q8, 요청별 LoRA, `--parallel 2`에서 서로 다른 어댑터 설정 (`docs/d1-checks.md`, `docs/bakeoff-rule.md` 관문 1 3번 통과)
+- [x] 공식 8B GGUF의 imatrix 사용 여부 기록 (`docs/model-selection.md`: 공식 8B Q4_K_M imatrix 없음)
+- [x] 벤더 약관 결과, API 예산 상한 기록(예산 상한 100달러는 11-10 결정, 약관은 기한 11-25) (`docs/api-cost.md` 6절 · 약관 절, 약관 결론 사용자 확인 11-30 — 기한보다 늦었으나 3주차 바꿔 쓰기에만 걸림)
+- [x] `refs.py` · `prereg.py` 테스트 통과, 스키마 · 제약 적용(`neo4j:5.26-community`) (전체 테스트 480 통과, 35차)
+- [x] 스냅숏 수집 완료, manifest 대조, manifest 해시 기록 (`docs/week1-notes.md` manifest ↔ 파일 대조, AMENDMENTS 1 new_hashes `data/raw/20261105/manifest.tsv`)
+- [x] PREREG 잠금, 평가셋 v1(거절 세트 포함) · 제외 목록 · M4 후보 해시 기록 (AMENDMENTS 2 · 3, 재생성 v1-r1은 13)
+- [x] 평가용 그래프 적재, 그래프 · 벡터 인덱스 누수 0건, dump · 복원 연습(해시 일치) (`docs/week1-notes.md` 1주차 D5, `docs/neo4j-dump.md`. v1-r1 재적재는 AMENDMENTS 13)
+- [x] 성분 정규화기 테스트 통과, DUR 별표 연번 누락 0(의약품안전나라 차이는 D1 기록 참고) (`docs/d1-checks.md` 별표 1 · 2 · 3 연번 누락 0)
+- [x] 라벨 오류율 산출 (T1 0/50 · T7 0/50 AMENDMENTS 12, T3 재생성 1 5/100 AMENDMENTS 14)
+- [x] vault 기록 (`wiki/dev-tasks/mfds-graphrag-week1-d3 · d4 · d5`, 결정 문서 라벨 검수 · 채점 규칙)
 
 ---
 
@@ -1179,3 +1180,9 @@ Streamlit 한 페이지: 질문 → 답변 · 인용 근거(클릭하면 원문)
 - 테스트: `test_cypher_exec.py` 7 · `test_score_cypher.py` 9 · `test_run.py` 7 · `test_score.py` +3. 전체 480 통과 · 1 건너뜀
 - `.gitignore`에 `data/runs/`(실행 기록에 질문에서 온 문장이 들 수 있음, 정답 파일 해시는 동결 기록 · 백업 3). 설정 예시 `configs/run/`(oracle · oracle_literal · most_frequent). Text2Cypher 설정 · 프롬프트는 D3
 - 다음: D3 파이프라인(검색 3종 · 질의 경로 · Text2Cypher 프롬프트 · 답변)을 `run.py` `SYSTEMS`에 붙이고 dev 10으로 시간 실측
+
+**36차: 1주차 종료 체크리스트 마감 · 벤더 약관 확인 (2026-11-30)**
+
+- 1주차 종료 체크리스트 11칸을 근거 문서와 함께 표시했다. 실제 작업은 이미 끝나 있었고 칸만 비어 있었다
+- 벤더 약관: `docs/api-cost.md` 약관 절의 결론(학습 교사 DeepSeek, 약관 4.2(3)이 출력물 학습을 명시적으로 허용)을 사용자가 확인했다. 기한 11-25보다 늦은 기록이지만 3주차 D1 학습 바꿔 쓰기에만 걸린다. 별도 이용약관 미확인 · 법률 자문 아님은 한계로 남기고, 3주차 바꿔 쓰기 직전에 현행 문구를 다시 본다
+- 남은 작은 결정(동결 전): `graph_hash.py` 행 안 목록 정렬 여부(위 "`canon`은 행만 정렬하고 행 안의 목록은 정렬하지 않는다" 항목)
