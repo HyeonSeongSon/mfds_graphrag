@@ -30,6 +30,10 @@ SETS = {
     # PLAN 백업 표 2: 추출 적재 뒤 — API 추출 결과(data/cache/extract) · 임베딩 캐시(data/cache/embed). API 비용 · 밤 하나
     "2": ["data/cache"],
     "colloquial": ["eval/evalset/v1/colloquial", "eval/colloquial_judgments.csv", "eval/colloquial_errors.csv"],
+    # PREREG 4-2 · :413 재생성(AMENDMENTS 13, 구성 고정): v1-r1(jsonl은 git 밖) · 새 추출 해석 · 이전(잠금 refs) 추출 해석.
+    # v1 디렉터리 · exclusion_ids.json은 백업 1 · colloquial에 이미 있고 바뀌지 않았다.
+    "r1": ["eval/evalset/v1-r1", "data/cache/extract/results_resolved.jsonl",
+           "data/cache/extract/results_resolved_v1refs.jsonl"],
 }
 
 
