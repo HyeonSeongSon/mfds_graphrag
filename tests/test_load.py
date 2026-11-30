@@ -362,7 +362,7 @@ def test_cli_dry_run_and_eval_needs_exclusion(snap, tmp_path: Path, monkeypatch,
     ex = tmp_path / "ex.json"
     ex.write_text(json.dumps({"disposition": ["4632752"], "case": [], "drug_disposition": []}), encoding="utf-8")
     monkeypatch.setattr(sys, "argv", ["mfds.load", "--snapshot", str(snap), "--mode", "eval", "--exclusion", str(ex),
-                                      "--dry-run"])
+                                      "--dry-run", "--no-extracted"])  # 고정 스냅숏은 추출 기준 스냅숏이 아니다
     cli.main()
     out = capsys.readouterr().out
     assert "Disposition\t4" in out and "dry-run" in out and "no_context" in out

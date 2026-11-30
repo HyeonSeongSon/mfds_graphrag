@@ -1,4 +1,4 @@
-"""스냅숏 폴더 → 그래프 하나(파싱만, Neo4j 없음). 순서: 법령 → 행정규칙 → DUR → 판례 · 해석례 · 심판 → 처분 → CITES.
+"""스냅숏 폴더 → 그래프 하나(파싱만, Neo4j 없음). 순서: 법령 → 행정규칙 → DUR → 판례 · 해석례 · 심판 → (추출 엣지) → 처분 → CITES.
 
 refs 해석은 스냅숏의 법령 사전(`LawDict.from_snapshot`)과 조문 집합(`article_set`)으로 한다. 평가셋 생성기와 같은 입력이다.
 """
@@ -18,8 +18,9 @@ def _xml(d: Path) -> list[Path]:
     return sorted(d.glob("*.xml"))
 
 
-def build_graph(snapshot: Path) -> tuple[Graph, dict[str, float]]:
-    """(끝점 없는 엣지를 뺀 그래프, 단계별 초). 뺀 엣지 수는 stats의 `prune.*`."""
+def build_graph(snapshot: Path, extracted: Path | None = None) -> tuple[Graph, dict[str, float]]:
+    """(끝점 없는 엣지를 뺀 그래프, 단계별 초). 뺀 엣지 수는 stats의 `prune.*`.
+    extracted: API 추출 해석 결과(`mfds/load/extracted.py`). None이면 추출 엣지를 만들지 않는다."""
     times: dict[str, float] = {}
     t = time.perf_counter()
 
@@ -46,7 +47,8 @@ def build_graph(snapshot: Path) -> tuple[Graph, dict[str, float]]:
     for p in adm_bodies:
         adm.update(parse_admrul.parse_body(p))
     g.update(adm)
-    resolver = Resolver(LawDict.from_snapshot(snapshot), article_set(bodies))
+    laws, articles = LawDict.from_snapshot(snapshot), article_set(bodies)
+    resolver = Resolver(laws, articles)
     known = {uid for uid, (label, _) in g.nodes.items() if label in ("Article", "Paragraph")}
     g.update(parse_admrul.based_on_law(adm, resolver, known))
     lap("행정규칙")
@@ -63,6 +65,11 @@ def build_graph(snapshot: Path) -> tuple[Graph, dict[str, float]]:
     g.update(parse_decisions.parse_expc(_xml(dec / "expc" / "body")))
     g.update(parse_decisions.parse_decc(_xml(dec / "decc" / "body")))
     lap("판례 · 해석례 · 심판")
+
+    if extracted is not None:
+        from mfds.load import extracted as ext
+        g.update(ext.load(snapshot, extracted, g, known, laws, articles))
+        lap("추출 엣지")
 
     g.update(parse_disposition.parse(read_rows(snapshot), resolver, known))
     g.update(parse_disposition.parse_drug(read_drug_rows(snapshot), resolver, known))

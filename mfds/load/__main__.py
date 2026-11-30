@@ -1,6 +1,10 @@
 """스냅숏 → Neo4j 적재.
 
     python -m mfds.load --snapshot data/raw/YYYYMMDD --mode eval|full [--exclusion eval/exclusion_ids.json] [--wipe] [--dry-run]
+        [--extracted data/cache/extract/results_resolved.jsonl | --no-extracted]
+
+- 추출 엣지(`mfds/load/extracted.py`): 기본으로 넣는다. 해석 결과는 추출 때 스냅숏(`scripts/extract.py` SNAPSHOT)에서만
+  쓴다(다른 스냅숏이면 멈춤). 빼려면 `--no-extracted`
 
 - full: 스냅숏 전부. eval: `--exclusion`의 처분 · 판례 노드와 그 노드에 닿는 엣지를 뺀다(제외 목록 필수)
 - eval 모드는 비어 있지 않은 DB에 적재하지 않는다(남아 있는 제외 노드가 새지 않게, `--wipe`로 비우고 적재)
@@ -13,7 +17,7 @@ import sys
 import time
 from pathlib import Path
 
-from mfds.load import write
+from mfds.load import extracted, write
 from mfds.load.build import build_graph, load_exclusion
 
 
@@ -32,14 +36,24 @@ def main() -> None:
     ap.add_argument("--wipe", action="store_true", help="적재 전에 DB의 노드 · 엣지를 모두 지운다")
     ap.add_argument("--dry-run", action="store_true", help="파싱 · 건수만, Neo4j 접속 없음")
     ap.add_argument("--batch", type=int, default=write.BATCH)
+    x = ap.add_mutually_exclusive_group()
+    x.add_argument("--extracted", type=Path, default=extracted.DEFAULT, help="API 추출 해석 결과(기본: 2026-11-28 배치)")
+    x.add_argument("--no-extracted", action="store_true", help="추출 엣지를 넣지 않는다")
     args = ap.parse_args()
     if args.mode == "eval" and args.exclusion is None:
         ap.error("--mode eval에는 --exclusion이 필요하다")
     if not args.snapshot.is_dir():
         ap.error(f"스냅숏 폴더가 없다: {args.snapshot}")
+    ext_path = None
+    if not args.no_extracted:
+        snap_x = extracted.extract_module().SNAPSHOT
+        if args.snapshot.resolve() != snap_x.resolve():
+            raise SystemExit(f"추출 해석 결과는 {snap_x.as_posix()} 기준이다(지금 {args.snapshot.as_posix()}). "
+                             "다른 스냅숏이면 --no-extracted")
+        ext_path = args.extracted
 
     t0 = time.perf_counter()
-    g, times = build_graph(args.snapshot)
+    g, times = build_graph(args.snapshot, ext_path)
     print(f"# 적재 {'(dry-run) ' if args.dry_run else ''}{args.snapshot.as_posix()} --mode {args.mode}")
     if args.mode == "eval":
         ex = load_exclusion(args.exclusion)
@@ -50,7 +64,12 @@ def main() -> None:
         print(f"제외 목록 {args.exclusion.as_posix()}: 노드 {dict(nodes)}, 엣지 {dict(edges)}")
     show("노드", g.node_counts())
     show("엣지", g.edge_counts())
-    show("파싱 보고(버림 · 해석 실패 · 참고 수)", g.stats)
+    ext_stats = {k[len(extracted.P):]: v for k, v in g.stats.items() if k.startswith(extracted.P)}
+    show("파싱 보고(버림 · 해석 실패 · 참고 수)", {k: v for k, v in g.stats.items() if not k.startswith(extracted.P)})
+    if ext_path is None:
+        print("추출 엣지: 넣지 않음(--no-extracted)")
+    else:
+        show(f"추출 엣지 보고({ext_path.as_posix()})", ext_stats)
     no_ctx = g.stats.get("cites.admrul 해석 실패 no_context", 0)
     print(f"참고: 행정규칙 조문 안 자기 조문 참조(no_context) {no_ctx:,}건은 행정규칙 → 행정규칙 엣지가 스키마 밖이라 넣지 않는다(한계). "
           "D3 보고 수치는 조문 머리(`제N조(제목)`)와 조문 아닌 단위까지 읽은 값이라 이보다 크다")
