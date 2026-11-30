@@ -6,6 +6,8 @@
     python scripts/label_audit.py --stage 1
     # 2차: 1차에서 '틀림'이 1건 이상인 유형만, 같은 시드 순서의 다음 50
     python scripts/label_audit.py --stage 2 --type T7
+    # 재생성 버전: 다시 만든 유형만 새 표본(라벨이 시드에 들어가 새 순서). 평가셋 디렉터리는 v1-r{N}
+    python scripts/label_audit.py --stage 1 --type T3 --label "재생성 1" --evalset eval/evalset/v1-r1/test.jsonl
     # 앉은 자리가 끝날 때마다: 판정 · 오류 파일 추출 + 대조 + 오류율 보고
     python scripts/label_audit.py --extract
 
@@ -75,7 +77,8 @@ def version_label(evalset_bytes: bytes, label: str = "v1") -> str:
 
 def audit_order(items: list[dict], typ: str, label: str) -> list[str]:
     pool = sorted(x["id"] for x in items if x["type"] == typ and x["split"] == "test"
-                  and x["meta"].get("answer_deleted") != "all")
+                  and x["meta"].get("answer_deleted") != "all"
+                  and not x["meta"].get("answer_empty"))  # 구성 고정 재생성에서 정답이 빈 문항(AMENDMENTS 13, 주 평가 밖)
     random.Random(f"{SEED}:label_audit:{typ}:{label}").shuffle(pool)
     return pool
 
@@ -496,7 +499,11 @@ def make(args) -> None:
     if args.stage == 1:
         if any(r["생성 버전"] == version for r in existing):
             raise SystemExit(f"{path}에 이미 {version} 행이 있다(판정을 덮어쓰지 않는다)")
-        for typ in TYPES:
+        if regen and not args.type:
+            raise SystemExit("재생성 버전 1차에는 --type이 필요하다(PREREG 4-2: 다시 생성한 그 유형만 새 표본으로 검수)")
+        if not regen and args.type:
+            raise SystemExit("v1 1차는 세 유형을 함께 뽑는다(--type 없이)")
+        for typ in ((args.type,) if regen else TYPES):
             picks += [(i, REGEN1 if regen else STAGE1) for i in stage_ids(items, typ, 1, args.label)]
         if not regen:
             picks += [(i, EXTRA) for i in t1_extra_ids(items, args.label)]

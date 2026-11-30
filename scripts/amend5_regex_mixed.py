@@ -262,7 +262,23 @@ def sample(ctx, c: dict) -> None:
         c[f"4 표본 엣지 {k}"] = e[k]
 
 
+REFS_LOCK_SHA256 = "4c696c844ca06fc345c0907d43165209aa1d8bc18ecb8d9d19cf23d8dd5d466d"  # eval/prereg_lock.json
+
+
+def refs_is_lock_version() -> bool:
+    """이 셈은 잠금 시점 refs.py(AMENDMENTS 4 · 5 기록 때)의 동작으로만 재현된다. refs.py는 AMENDMENTS 12(괄호 밖 부칙 ·
+    법령명 끊김, 구법 · 현행 중복 시 현행 우선)로 바뀌었으므로 그 뒤에는 기대값이 달라지는 것이 정상이다.
+    해시는 prereg.py와 같은 정규화(텍스트 줄 끝 LF) 값으로 비교한다."""
+    sys.path.insert(0, str(ROOT / "eval"))
+    from prereg import sha256 as prereg_sha256
+    return prereg_sha256(ROOT / "mfds" / "refs.py") == REFS_LOCK_SHA256
+
+
 def main() -> int:
+    if not refs_is_lock_version():
+        print("mfds/refs.py가 잠금 시점 판이 아니다. 이 스크립트는 잠금 시점 refs.py로만 AMENDMENTS 4 · 5 수치를 재현한다"
+              "(그 판은 git에서 잠금 커밋을 꺼내 돌린다). 멈춘다.")
+        return 2
     docs, _ = X.load_docs()
     ctx = X.snapshot_ctx()
     c: dict = {}

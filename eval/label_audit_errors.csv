@@ -1,4 +1,17 @@
 문항 id,생성 버전,위치,코드
 test:t3:011,v1 2910ce8292b2,,answer
+test:t3:017,v1 2910ce8292b2,,par_unit
+test:t3:024,v1 2910ce8292b2,,par_unit
+test:t3:025,v1 2910ce8292b2,,resolve
+test:t3:052,v1 2910ce8292b2,,par_unit
+test:t3:058,v1 2910ce8292b2,,resolve
+test:t3:064,v1 2910ce8292b2,,par_unit
+test:t3:066,v1 2910ce8292b2,,par_unit
+test:t3:067,v1 2910ce8292b2,,resolve
+test:t3:069,v1 2910ce8292b2,,par_unit
 test:t3:079,v1 2910ce8292b2,,answer
+test:t3:126,v1 2910ce8292b2,,par_unit
+test:t3:150,v1 2910ce8292b2,,par_unit
 test:t3:156,v1 2910ce8292b2,,resolve
+test:t3:178,v1 2910ce8292b2,,par_unit
+test:t3:195,v1 2910ce8292b2,,resolve

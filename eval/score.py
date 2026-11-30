@@ -244,6 +244,16 @@ def content_key(item: dict) -> str:
     return hashlib.sha256(json.dumps(x, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
+def empty_answer_ids(items: list[dict]) -> set[str]:
+    """구성 고정 재생성(AMENDMENTS 13)에서 refs.py 수정 뒤 정답이 빈 문항(`meta.answer_empty`). 주 지표 · 비교 · 합산에서
+    구어체 짝(`:c`)과 함께 빼고 건수만 따로 적는다(PREREG 4-2 T3 "남는 정답이 없는 판례는 표본에서 뺍니다"와 같은 취지)."""
+    out: set[str] = set()
+    for x in items:
+        if (x.get("meta") or {}).get("answer_empty"):
+            out |= {x["id"], x["id"] + ":c"}
+    return out
+
+
 def read_jsonl(p: Path) -> list[dict]:
     return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
 
@@ -305,7 +315,7 @@ def retrieval_table(items: list[dict], runs: dict[str, dict[str, dict]], deleted
         counts = Counter()
         for it in items:
             if it["id"] in excl:
-                counts[(it["type"], "검수 틀림 제외")] += 1
+                counts[(it["type"], "정답 빔 제외" if it["meta"].get("answer_empty") else "검수 틀림 제외")] += 1
                 continue
             g = gold(it, m4)
             if g is None:
@@ -543,10 +553,12 @@ def main() -> None:
     deleted, known = article_index(ROOT, c["SNAPSHOT"])
     m4 = json.loads(Path(args.m4_answers).read_text(encoding="utf-8")) if args.m4_answers else None
     ex = audit_exclusions(ev.parent, Path(args.judgments), items) if args.judgments else {"ids": set()}
+    empty = empty_answer_ids(items)
+    ex = {**ex, "ids": ex["ids"] | empty, "answer_empty": empty}
     res: dict = {"evalset": args.evalset, "split": args.split, "n_items": len(items), "deleted_articles": len(deleted),
                  "exclusions": {k: (sorted(v) if isinstance(v, set) else v) for k, v in ex.items()}}
     print(f"# {args.evalset} {args.split}: 문항 {len(items):,}, 삭제 조문 {len(deleted):,}, "
-          f"검수 틀림 제외 {len(ex['ids']):,}")
+          f"검수 틀림 · 정답 빔 제외 {len(ex['ids']):,}(정답 빔 {sum(not i.endswith(':c') for i in empty)})")
     if args.retrieval:
         runs = load_runs(args.retrieval)
         check_runs(items, runs, "검색", ex["ids"], m4)

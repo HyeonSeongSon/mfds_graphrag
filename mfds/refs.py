@@ -8,7 +8,9 @@
 - `구 X법(… 개정되기 전의 것)`: 현행 법령으로 해석하고 historical=True
 - 맥락 해석: 시행령 · 시행규칙 안의 `법`은 상위 법률, `영`은 시행령, `규칙`은 시행규칙. `이 법` · `이 영` · `이 규칙`은 지금 법령
 - `같은 법` · `동법`은 바로 앞에 나온 법령, `같은 법 시행령`은 그 법령의 시행령. `같은 조` · `같은 항`은 바로 앞 조 · 항
-- 법령명 없는 조문: 쉼표 · `및` · `또는` · `부터 … 까지`로 이어지면 앞 참조의 법령, 아니면 지금 문서의 법령
+- 법령명 없는 조문: 쉼표 · `및` · `또는` · `부터 … 까지`로 이어지면 앞 참조의 법령, 아니면 지금 문서의 법령.
+  단 사이의 괄호 밖 글자에 `부칙`이나 법령명 꼴(사전 밖 법령 · 고시 이름)이 있으면 잇지 않는다(AMENDMENTS 12)
+- 같은 uid가 여러 번 나오면 하나만 남기고, 구법 · 현행 인용이 함께 있으면 현행 표시가 남는다(AMENDMENTS 12)
 - 법령명 없는 항 · 호도 이어지면 앞 참조의 조(· 항)를 물려받는다(`제18조 제1항, 제5항`)
 - `제N항부터 제M항까지`는 사이 번호를 모두 낸다
 - 처분 표기 `제44조(제목) 1항10호`처럼 `제` 없는 항 · 호도 받는다. 목(가목 · (자)목)은 호까지만 본다
@@ -155,6 +157,10 @@ class Result:
 
 LEVELS = {"art": 0, "par": 1, "item": 2}
 _JOIN_GAP = re.compile(r"[\s,ㆍ]*(?:(?:및|또는|과|와|부터|까지)[\s,ㆍ]*)*")
+# 앞 참조와 사이의 괄호 밖 글자에 이것이 있으면 뒤 조문을 앞 법령에 잇지 않는다(AMENDMENTS 12, 2026-11-30):
+# `부칙(날짜) 제N조`, 사전 밖 법령명 + 판 괄호(`구 국민건강보험법(… 전의 것) 제N조`), 고시 이름 + 괄호 등.
+# 법령명 꼴로 끝나는 낱말만 보므로 법령 본문의 `(이하 "…"라 한다) 또는 같은 항` 같은 표기는 그대로 잇는다.
+_BREAK = re.compile(r"부칙|[가-힣ㆍ]{1,40}(?:법|법률|령|규칙|규정|기준|협약)(?![가-힣])")
 
 
 class Resolver:
@@ -191,6 +197,7 @@ class Resolver:
         prev_level: str | None = None
         prev_end = 0
         stack: list[tuple[dict, str | None]] = []   # 괄호 안 참조가 바깥 맥락을 바꾸지 않게
+        outer: list[str] = []   # 바깥 참조 사이의 괄호 밖 글자(괄호를 건너 이어 모음)
 
         def emit(end: int) -> None:
             law, raw = cur["law"], text[cur["start"]:end]
@@ -214,13 +221,22 @@ class Resolver:
 
         for m in self.pattern.finditer(text):
             gap = text[prev_end:m.start()]
-            for ch in re.findall(r"[()]", gap):
+            for ch in gap:
                 if ch == "(":
                     stack.append((dict(cur), prev_level))
-                elif stack:
-                    saved, prev_level = stack.pop()
-                    cur.update(saved)
-            if ")" in gap:
+                elif ch == ")":
+                    if stack:
+                        saved, prev_level = stack.pop()
+                        cur.update(saved)
+                elif not stack:
+                    outer.append(ch)
+            broken = False
+            if not stack:  # 바깥 참조: 괄호 밖 글자에 부칙 · 법령명 꼴이 있으면 앞 참조에 잇지 않는다
+                broken = _BREAK.search("".join(outer)) is not None
+                outer.clear()
+            if broken:
+                gap = "#"  # tight도 joined도 아님
+            elif ")" in gap:
                 gap = gap[gap.rfind(")") + 1:]
             elif "(" in gap:
                 prev_level = None  # 괄호 안 첫 참조는 바깥 참조에 이어 붙이지 않는다
@@ -317,11 +333,16 @@ class Resolver:
             emit(m.end())
             prev_end = m.end()
 
-        refs, seen = [], set()
+        refs, seen = [], {}
         for r in out:
-            if isinstance(r, Ref) and r.uid not in seen:
-                seen.add(r.uid)
+            if not isinstance(r, Ref):
+                continue
+            if r.uid not in seen:
+                seen[r.uid] = len(refs)
                 refs.append(r)
+            elif refs[seen[r.uid]].historical and not r.historical:
+                # 같은 uid를 구법 · 현행으로 함께 인용하면 현행이 남는다(AMENDMENTS 12). 자리는 처음 것 그대로
+                refs[seen[r.uid]] = r
         return Result(refs, [f for f in out if isinstance(f, Failure)])
 
     def _law_token(self, kind: str, m: re.Match, context_law: str | None, last_law: str | None) -> str | None:

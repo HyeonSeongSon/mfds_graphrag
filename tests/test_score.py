@@ -112,6 +112,21 @@ def test_all_deleted_excluded_from_main_and_reported_separately() -> None:
     assert items[0]["id"] not in rt["hit5"]["T3"]  # McNemar 짝에도 없음
 
 
+def test_empty_answer_excluded_with_colloquial_pair_and_counted() -> None:
+    # 구성 고정 재생성(AMENDMENTS 13): refs.py 수정 뒤 정답이 빈 문항은 주 평가에서 짝 `:c`와 함께 빼고 건수만 적는다
+    empty = case(0, uids=(), refs=(), typ="T3")
+    empty["meta"]["answer_empty"] = True
+    items = [empty, case(1, typ="T3")]
+    ids = S.empty_answer_ids(items)
+    assert ids == {empty["id"], empty["id"] + ":c"}
+    run = {"v": {items[1]["id"]: {"ranked": [f"art:{L}:37"]}}}
+    rt = S.retrieval_table(items, run, set(), ids, None, 1, 200)["v"]
+    assert rt["table"]["T3"]["hit5"]["n"] == 1
+    assert rt["table"]["T3"]["counts"]["정답 빔 제외"] == 1 and "검수 틀림 제외" not in rt["table"]["T3"]["counts"]
+    assert empty["id"] not in rt["hit5"]["T3"]
+    S.check_runs(items, run, "검색", ids, None)  # 뺀 문항은 실행 결과가 없어도 된다
+
+
 # ---------------------------------------------------------------- 검수 틀림 제외(PLAN B5)
 
 

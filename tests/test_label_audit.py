@@ -201,6 +201,44 @@ def test_stage2_only_after_complete_stage1_with_wrong(tmp_path, monkeypatch):
         LA.make(args)
 
 
+def test_regen_stage1_samples_only_given_type_and_skips_empty_answer(tmp_path, monkeypatch):
+    """재생성 버전(AMENDMENTS 13): 1차는 --type 그 유형만, 정답이 빈 문항(answer_empty)은 풀에서 뺀다."""
+    items = _items()
+    for x in items:
+        if x["id"] in ("test:t3:003", "test:t3:011"):
+            x["meta"]["answer_empty"] = True
+    ev = tmp_path / "v1-r1" / "test.jsonl"
+    ev.parent.mkdir()
+    ev.write_bytes(b"".join(json.dumps(x, ensure_ascii=False).encode() + b"\n" for x in items))
+
+    class FakeView:
+        def __init__(self, _):
+            pass
+
+        def row(self, item, order, stage, ver):
+            return {"순서": order, "문항 id": item["id"], "유형": item["type"], "단계": stage, "생성 버전": ver}
+
+    monkeypatch.setattr(LA, "View", FakeView)
+    out = tmp_path / "audit.csv"
+    args = NS(evalset=str(ev), label="재생성 1", out=str(out), stage=1, type=None, snapshot="x")
+    with pytest.raises(SystemExit, match="--type"):
+        LA.make(args)
+    args.type = "T3"
+    LA.make(args)
+    got, _ = LA.read_audit(out)
+    assert {r["유형"] for r in got} == {"T3"} and {r["단계"] for r in got} == {LA.REGEN1} and len(got) == 50
+    assert not {r["문항 id"] for r in got} & {"test:t3:003", "test:t3:011"}
+    assert [r["문항 id"] for r in got] == LA.stage_ids(items, "T3", 1, "재생성 1")
+    # answer_empty가 없는 v1 자료에서는 표본 순서가 그대로다(조건 추가가 기존 표본을 바꾸지 않음)
+    plain = _items()
+    assert LA.stage_ids(plain, "T3", 1, "v1") == LA.stage_ids([dict(x) for x in plain], "T3", 1, "v1")
+    v1 = tmp_path / "v1" / "test.jsonl"
+    v1.parent.mkdir()
+    v1.write_bytes(ev.read_bytes())
+    with pytest.raises(SystemExit, match="세 유형"):
+        LA.make(NS(evalset=str(v1), label="v1", out=str(tmp_path / "a2.csv"), stage=1, type="T3", snapshot="x"))
+
+
 def test_label_must_match_evalset_dir(tmp_path) -> None:
     """라벨은 표본 순서 시드에 들어간다: 형식(v1 / 재생성 N)과 디렉터리(v1 / v1-r{N})가 맞아야 한다."""
     LA.check_label("v1", tmp_path / "v1" / "test.jsonl")
@@ -216,6 +254,7 @@ def test_existing_audit_file_extracts_unchanged() -> None:
     if not real.exists():
         pytest.skip("label_audit.csv 없음(git 제외 파일)")
     rows, _ = LA.read_audit(real)
-    assert rows and {r["생성 버전"].rsplit(None, 1)[0] for r in rows} == {"v1"}
+    labels = {r["생성 버전"].rsplit(None, 1)[0] for r in rows}
+    assert rows and "v1" in labels and labels <= {"v1"} | {f"재생성 {n}" for n in range(1, 10)}
     r = LA.extract(rows)  # 판정 중이어도 생성 버전 때문에 생기는 문제는 없어야 한다
     assert not [p for p in r["problems"] if "버전" in str(p)]

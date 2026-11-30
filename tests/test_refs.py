@@ -195,6 +195,46 @@ def test_duplicates_removed(r) -> None:
     assert uids(r, "제3조 및 제3조", YAKSA) == [f"art:{YAKSA}:3"]
 
 
+# AMENDMENTS 12(2026-11-30, 라벨 검수 T3 오류 패턴): 괄호 밖 부칙 · 법령명 끊김, 구법 · 현행 중복 시 현행
+
+def test_addenda_article_is_not_main_body(r) -> None:
+    # `부칙(날짜) 제N조`는 본문 조문이 아니다: 앞 법령에도, 바로 앞 법령명에도 붙이지 않는다
+    assert uids(r, "건강기능식품에 관한 법률 제44조 제4호, 부칙(2002. 8. 26.) 제1조, 제5조") == [f"item:{HFOOD}:44:0:4"]
+    assert uids(r, "약사법 부칙(1994. 1. 7.) 제4조 제1항, 약사법시행령 부칙(1994. 7. 7.) 제2조 제1항") == []
+
+
+def test_unknown_law_with_version_paren_breaks_chain(r) -> None:
+    text = ("약사법 제6조 제3항, 제93조 제1항 제2호 / [2] 구 국민건강보험법(2011. 12. 31. 법률 제11141호로 전부 개정되기 "
+            "전의 것) 제52조 제1항(현행 제57조 제1항 참조)")
+    assert uids(r, text) == [f"par:{YAKSA}:6:3", f"item:{YAKSA}:93:1:2"]
+    assert "no_context" in reasons(r, text)
+
+
+def test_notice_name_with_paren_breaks_chain(r) -> None:
+    text = "식품위생법 제22조 제1항, 식품제조영업허가기준 제2조 (1985. 3. 11. 보건사회부 고시 제85-17호로 개정된 것) 제4호, 제1조 제6호"
+    assert uids(r, text) == [f"par:{FOOD}:22:1"]
+
+
+def test_definition_paren_still_chains(r) -> None:
+    # 법령 본문의 `(이하 "…"라 한다)`는 법령명 꼴이 아니라 그대로 앞 참조에 잇는다(좁힌 규칙의 이유)
+    text = "제31조제1항제1호에 따라 지정을 받은 기관(이하 \"실시기관\"이라 한다) 또는 같은 항 제2호"
+    assert uids(r, text, YAKSA, "34") == [f"item:{YAKSA}:31:1:1", f"item:{YAKSA}:31:1:2"]
+
+
+def test_mfds_law_with_version_paren_unchanged(r) -> None:
+    res = r.resolve("구 식품위생법(2011. 6. 7. 법률 제10787호로 개정되기 전의 것) 제37조 제4항, 제44조")
+    assert [(x.uid, x.historical) for x in res.refs] == [(f"par:{FOOD}:37:4", True), (f"art:{FOOD}:44", True)]
+
+
+def test_same_uid_old_then_current_keeps_current(r) -> None:
+    text = "구 식품위생법(1986. 5. 10. 법률 제3823호로 전문 개정되기 전의 것) 제22조 제1항, 식품위생법 제22조 제1항, 제21조"
+    res = r.resolve(text)
+    assert [(x.uid, x.historical) for x in res.refs] == [(f"par:{FOOD}:22:1", False), (f"art:{FOOD}:21", False)]
+    # 현행 → 구법 순서도 현행이 남는다(처음 것이 현행이라 그대로)
+    res = r.resolve("식품위생법 제22조 제1항, 구 식품위생법(1986. 5. 10. 법률 제3823호로 전문 개정되기 전의 것) 제22조 제1항")
+    assert [(x.uid, x.historical) for x in res.refs] == [(f"par:{FOOD}:22:1", False)]
+
+
 # 실패해야 하는 사례
 
 def test_other_ministry_law_is_not_mfds(r) -> None:
