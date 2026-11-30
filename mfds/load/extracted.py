@@ -26,8 +26,10 @@ from mfds.load.graph import Graph, article_or_paragraph
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT = ROOT / "data" / "cache" / "extract" / "results_resolved.jsonl"
-# 2026-11-28 배치 결과(PLAN 1106행): results.jsonl f03bb0bf0d3f… · results_resolved.jsonl 7ddc37a69ee6…
-EXPECTED_RESOLVED = "7ddc37a69ee669e7b67e878d94c36e8290a9f807f9345a2c91e73702104c1ea1"
+# 2026-11-28 배치 결과(PLAN 1106행): results.jsonl f03bb0bf0d3f…. 해석 결과는 refs.py AMENDMENTS 12 판으로 다시 만든 것
+# (2026-11-30, `extract.py check results.jsonl --all --resolved`, 13문서 16항목 변화, AMENDMENTS 13). 이전 판(잠금 refs)
+# 7ddc37a69ee669e7b67e878d94c36e8290a9f807f9345a2c91e73702104c1ea1은 results_resolved_v1refs.jsonl · 외장 백업 2에 있다.
+EXPECTED_RESOLVED = "f505d023e844b38b2b3322a6a62400bd0785c073c640ac9911b768c66bef6b11"
 EXPECTED_RESULTS = "f03bb0bf0d3fb127e0dcb2cf0f4dcb57c31393b7b90a32c6271a9774f35958a5"
 # docs/schema.md "추출 엣지의 구법 표시" 공포일 표(AMENDMENTS 4). 약사법 시행규칙은 식약처 법령 사전에 없다(AMENDMENTS 5 (a))
 PROMULGATION = {"식품위생법": "20090206", "식품위생법 시행령": "20090806", "식품위생법 시행규칙": "20090812",

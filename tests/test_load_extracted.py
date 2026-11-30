@@ -291,10 +291,13 @@ def test_real_citation_counts():
     st = {k[len(E.P):]: v for k, v in E.build(rows, base, set(), E.Grounds(ctx.laws, ctx.family_rx)).stats.items()}
     skip = "건너뜀(필드 있는 판례)"
     assert st["문서 대상"] == 2242 and st[f"문서 {skip}"] == 723
-    assert (st["근거별 citation 대상 (1)"], st["근거별 citation 대상 (3)"]) == (446, 212)
-    assert (st[f"근거별 citation {skip} (1)"], st[f"근거별 citation {skip} (3)"]) == (228, 68)
-    # 항목마다 그대로 센 값(PLAN 680 · 302): 차이는 같은 text 항목 중복(1) 6과 별표 uid(3) 22
+    # refs.py AMENDMENTS 12 판으로 다시 해석한 값(AMENDMENTS 13). 잠금 refs 판(AMENDMENTS 10)은 대상 (446, 212) ·
+    # 건너뜀 (228, 68) · 항목별 (680, 302, 22)였다. 차이: 사전 밖 법령 · 고시 이름 뒤 조문이 약사법 · 식품위생법 구법 조문으로
+    # 잘못 붙던 (1) 7항목이 빠지고(대상 4 = 심판 1문서 4항목, 건너뜀 3), 판례 1항목이 약사법(1) → 약사법 시행령(3)으로 바뀜
+    assert (st["근거별 citation 대상 (1)"], st["근거별 citation 대상 (3)"]) == (442, 212)
+    assert (st[f"근거별 citation {skip} (1)"], st[f"근거별 citation {skip} (3)"]) == (225, 69)
+    # 항목마다 그대로 센 값: 기준 단위와의 차이는 같은 text 항목 중복(1) 6과 별표 uid(3) 22(이 관계는 그대로)
     flat_h = sum(len(x["historical"]) for r in rows for x in r["items"])
     flat_i = sum(len(x["historical_inferred"]) for r in rows for x in r["items"])
     anx_i = sum(1 for r in rows for x in r["items"] for a in x["historical_inferred"] if a.startswith("anx:"))
-    assert (flat_h, flat_i, anx_i) == (680, 302, 22)
+    assert (flat_h, flat_i, anx_i) == (673, 303, 22)
