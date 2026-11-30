@@ -302,3 +302,54 @@ def test_ratio_excluded_type_row_and_paired_precision() -> None:
     assert ex["excluded_types"] == ["T3"] and ex["base"]["n"] == 40
     pr = rows["전체"]["base"]["precision"]
     assert pr["neutral_dropped"] == 1 and pr["n"] == 42  # 짝 43 중 한쪽이 중립인 1개를 양쪽에서 뺌
+
+
+# ---------------------------------------------------------------- 구어체 행 · 실행 옆 파일 (2026-11-30)
+
+
+def _wl(p, rows):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+
+
+def _col_root(tmp_path):
+    root = tmp_path / "evalset"
+    meta = {"answer_deleted": "none", "rep_left": 1}
+    main = [{"id": f"test:t7:{i:03d}", "type": "T7", "split": "test", "meta": meta,
+             "answer": {"uids": [f"art:{L}:{i}"], "deleted": [], "refs": [f"art:{L}:{i}"]}} for i in range(3)]
+    col = [{"id": x["id"] + ":c", "orig_id": x["id"], "type": "T7", "group": "t1t3t7", "split": "test",
+            "question": f"c{i}", "answer": x["answer"]} for i, x in enumerate(main)]
+    for d in ("v1", "v1-r1"):
+        _wl(root / d / "test.jsonl", main)
+        _wl(root / d / "colloquial" / "test.jsonl", col)
+    return root, main, col
+
+
+def test_colloquial_meta_and_exclusions_only_colloquial(tmp_path) -> None:
+    import hashlib
+    root, main, col = _col_root(tmp_path)
+    items = S.load_colloquial(root / "v1-r1", "test")
+    assert [x["meta"] for x in items] == [x["meta"] for x in main] and items[0]["id"] == "test:t7:000:c"
+    sha12 = hashlib.sha256((root / "v1" / "colloquial" / "test.jsonl").read_bytes()).hexdigest()[:12]
+    j = tmp_path / "cj.csv"
+    j.write_text("원래 문항 id,묶음,하위 유형,생성 버전,단계,정답 판정,말투,사전 밖 이름 확인\n"
+                 f"test:t7:001,T7,,v1 {sha12},1차,틀림,자연스러움,\n"
+                 f"test:t7:002,T7,,v1 {sha12},1차,맞음,자연스러움,\n", encoding="utf-8")
+    cx = S.colloquial_exclusions(root, j, items)
+    assert cx["ids"] == {"test:t7:001:c"} and cx["moved"] == {"T7": 1} and cx["wrong"] == 1  # 원래 문항은 남김
+
+
+def test_robust_pairs_only_both_sides(tmp_path) -> None:
+    root, main, col = _col_root(tmp_path)
+    items = S.load_colloquial(root / "v1-r1", "test")
+    off = {x["id"]: {"id": x["id"], "ranked": x["answer"]["uids"]} for x in main}
+    cr = {x["id"]: {"id": x["id"], "ranked": ["art:x:1"]} for x in items}
+    r = S.robust_table(main, items, off, cr, set(), {"test:t7:001:c"}, None, 1, 200)["T7"]
+    assert r["n"] == 2 and r["diff"] == 1.0  # 구어체 틀림 001은 짝에서 빠짐
+
+
+def test_check_runs_covered_types() -> None:
+    items = [case(), {**case(), "id": "test:t3:000", "type": "T3"}]
+    S.check_runs(items, {"mf": {"test:t1:000": {"id": "test:t1:000", "ranked": []}}}, "검색", set(), None, {"mf": {"T1"}})
+    with pytest.raises(SystemExit, match="누락"):
+        S.check_runs(items, {"mf": {"test:t1:000": {"id": "test:t1:000", "ranked": []}}}, "검색", set(), None, {"mf": None})

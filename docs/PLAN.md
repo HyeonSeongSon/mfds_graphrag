@@ -725,10 +725,16 @@ T4 하위 유형(단순 조회는 제외. T2 · T4 · T6 슬롯은 정답이 비
 ## B4. Text2Cypher 기준선 (D3~D4)
 - **프롬프트:** 스키마 요약(라벨 · 관계 · 주요 속성, `schema.yaml`의 `text2cypher_lookup` 전부. **"가지조문이 아니면 branch는 0. 제44조는 {number: 44, branch: 0}이고 제44조의2는 {number: 44, branch: 2}"** 문장을 반드시 넣는다. 빠지면 제44조를 찾는 쿼리가 제44조의2 · 의3까지 잡는다) + few-shot(held-out이 아닌 평가 의도마다 1개, 문장은 학습용 틀 · 슬롯은 학습 슬롯 풀, 2주차 D3 작성, PREREG 4-6) + 질문 → Cypher 또는 `NO_QUERY`. 평가 문항 · held-out 의도는 예시에 쓰지 않는다. 어댑터 B는 few-shot 없이 학습 형식 그대로
 - **실행:** 읽기 전용 트랜잭션, 시간 제한 5초, 결과 200행 제한(정답이 200행 이하인 슬롯만 뽑으므로 정답이 잘리지 않음). 문법 오류 · 시간 초과는 오답
-- **채점:** `eval/score_cypher.py`가 PREREG 4-3 규칙으로 비교
+- **채점:** `eval/score_cypher.py`가 PREREG 4-3 규칙으로 비교(35차). 실행 · 결과 해석은 `eval/cypher_exec.py`(읽기 전용 · 늘 롤백 · 5초 · `fetch(201)`로 200행 초과 표시)
+  - 정답: `score_cypher.py gold`가 동결 그래프에서 정답 템플릿을 같은 해석 함수(`extract`)로 정규화해 `data/runs/gold/t2c_gold_<평가셋>.json`(git 밖)에 쓴다. 이 파일 sha256이 동결 기록의 "정답 Cypher 결과 파일 해시"
+  - **프롬프트 필수 문장(2주차 D3):** 결과 해석이 "정답 종류 uid 집합"이라, 스키마 요약 · few-shot에 "속성으로 찾고 `.uid`를 반환하라"가 반드시 들어가야 한다(어댑터 B 학습 정답 Cypher도 uid 반환)
 
 ## B5. 실행 · 채점 도구
-- `eval/run.py --config <yaml> --split dev|test|refusal`: 문항별 결과(jsonl) · 시간 · 토큰 수 기록, 이어서 실행 가능
+- `eval/run.py --config <yaml> --split dev|test [--set main|refusal|colloquial] [--input headline|unmasked|law_masked]`: 문항별 결과(jsonl) · 시간 · 토큰 수 기록, 이어서 실행 가능(35차)
+  - 옆 파일 `<출력>.meta.json`: 설정 · 적용 한도 · 프롬프트 · 모델 해시, git 커밋 · 미커밋 수, 다룬 유형(시스템 정의), `partial`(`--ids` · `--limit`), redo 이력. test 채점은 옆 파일 없음 · partial을 거부
+  - **test 가드:** 모델 없는 확인용(`oracle` · `oracle_literal`) 밖의 시스템은 설정 `frozen_amendment: N` 항목 본문에 설정(`frozen_amendment` 줄 뺀 내용) · 프롬프트 · 실행 · 채점 코드(`run.py` · `score.py` · `score_cypher.py` · `cypher_exec.py` · `stats.py`) 해시가 모두 있고 미커밋 변경이 0일 때만 test를 돈다. 기록할 값은 `run.py --freeze-hashes --config …`
+  - 실행 오류는 최대 2회 재시도 뒤 `error`(최종, 이어서 실행에서 건너뜀), 연속 3문항 `error`면 멈춤. `--redo-errors --redo-reason`은 PREREG 재시도 규칙 밖이라 **사용자가 정한다**(이전 기록 보존, id마다 마지막 기록 하나)
+  - 지금 시스템: `oracle`(세 task) · `oracle_literal`(거절 세트 빈 결과 경로) · `most_frequent`(최빈 조문, T1 · T3 · T7) · `text2cypher`(llama-server). 벡터 · 그래프 · 하이브리드 · 답변은 D3에 `SYSTEMS`로 더함
 - `eval/score.py`: hit@5 · recall@5 · 인용률 · 정밀도 · 판정 정확도 · 숫자 정확도. 삭제 조문 정답은 PREREG 4-2 "삭제 조문 정답"대로 처리한다(현행 정답으로 채점, 삭제 조문 인용은 앞 5개 자리를 차지하되 적중 · 정밀도에서 중립, 전부 삭제 문항은 주 평가에서 빼고 별도 줄, 방식별 삭제 조문 인용 수 출력). 단위 테스트는 항 보조 지표 5개 + 삭제 조문 2개(PREREG 4-5)
   - **검수 `틀림` 제외(PREREG 4-2 판정 기록, 2026-11-24 J11):** 커밋된 `label_audit_judgments.csv` · `colloquial_judgments.csv`의 `틀림`을 읽어, 판정한 버전 디렉터리 jsonl의 그 문항 줄에서 `id`를 뺀 키 정렬 JSON sha256(내용 값)으로 채점 버전 문항을 찾아 뺀다(id · 정답 uid로 맞추지 않음). 라벨 `틀림`은 원래 문항과 구어체 짝을, 구어체 `틀림`은 구어체 문항만 빼고, 말투 강건성 짝은 두 쪽이 다 남은 문항만 쓴다. 모든 구성에서 같은 문항을 빼고, 표마다 n · 뺀 수(유형별 · 코드별) · 옮긴 판정 수 · 옮기지 못한 판정 수를 출력한다. 단위 테스트: id가 밀린 재생성 버전에서 같은 내용 문항을 찾음, 내용이 바뀐 문항은 빼지 않음, 라벨 틀림이 구어체 짝까지 뺌
 - `eval/stats.py`: 양측 정확 McNemar(PREREG 4-5: 불일치 수와 상관없이 늘 정확 검정, 연속성 보정 · mid-p 없음), Wilson, 짝 · 짝 없는 부트스트랩 백분위 구간 · API 대비 비율(`BOOTSTRAP_SEED` · `BOOTSTRAP_N`). 31차에 PREREG와 맞춤(이전 문구 "불일치 25 미만은 정확 이항"은 PREREG 4-5와 달랐음)
@@ -1151,3 +1157,25 @@ Streamlit 한 페이지: 질문 → 답변 · 인용 근거(클릭하면 원문)
 - **AMENDMENTS 12(kind fix):** A(괄호 밖 글자에 부칙 · 법령명 꼴이면 잇지 않음, 넓은 판은 법령 본문 9곳을 깨뜨려 좁힘) · D(현행 우선). refs.py 정규화 sha256 6dba5b701b25. 파급 실측: 판례 33 · full 그래프 REFERENCES −53 · 구법 표시 7 · CITES −1, T1 · T7 · 법령 본문 0. 맨 항 표기가 산문 뒤에서 앞 참조에 잇는 기존 동작은 고치면 고시 · T7 파급이 커서 한계로 둠. `scripts/amend5_regex_mixed.py`는 잠금 판 refs에서만 돌도록 가드
 - **AMENDMENTS 13(kind rule) 구성 고정 재생성(사용자 결정):** 생성기를 다시 돌리면 T3 test 35/200 · T4-M2 23/60 · 제외 목록이 연쇄로 바뀌어(구어체 재생성 필요) 문항 구성 · 제외 목록은 v1 그대로 두고 정답만 `eval/regen_answers.py`로 재계산 → `eval/evalset/v1-r1`(test 5231ef0bb698). refs.py 수정 전 v1 바이트 항등 확인. 바뀐 문항 T3 test 9 · dev 2, 빈 정답 2(test:t3:058 · dev:t3:000, `answer_empty`로 주 평가 · 검수 풀에서 짝과 함께 뺌), m2_case 정답 변화 0. 추출 재해석 results_resolved f505d023e844(13문서 16항목, 모두 개선), 근거별 citation 대상 (1) 442 · (3) 212. eval 재적재 노드 46,975 · 엣지 89,292, 템플릿 532 불일치 0, M4 정답 그대로. 백업 r1(b020183196af) 외장 대조 통과
 - 새 표본: `label_audit.py --stage 1 --type T3 --label "재생성 1"` 50행(이전 100과 29 겹침). **사용자 판정 대기**: 1차 틀림 0이면 0/50 확정, 1건 이상이면 2차 50(합 5 이하 진행). 채점은 동결 때 v1-r1
+
+**34차: T3 재생성 1 라벨 검수 확정 (2026-11-30)**
+
+- 새 표본(재생성 1 5231ef0bb698) 1차 3/50 → 2차 2/50 → **T3 5/100 = 5.0%(Wilson [2.2%, 11.2%]) → 5% 이하, 진행**. T3 행은 상한 11.2%보다 작은 차이를 주장하지 않는다. AMENDMENTS 14(kind output, 판정 eea663451dcf · 오류 d9c8591c751a)
+- 같은 내용 문항 판정 변화(138 · 021 v1 맞음 → 재생성 틀림, 156 코드 변화)는 v1 기록을 고치지 않고 AMENDMENTS 14에 남김. 남는 패턴: 약사법 시행규칙 사전 밖 · 같은법시행령 뒤 같은법시행규칙(074) · '구' 없는 개정 전 표기(138)
+- 채점 제외 T3 6문항 + 빈 정답 058 → T3 주 평가 test n 176. 라벨 검수(PREREG 4-2) 완료. 다음: 채점 도구 `eval/run.py` · `eval/score_cypher.py`, 12-02 동결 · 백업 3
+
+**35차: 채점 도구 `eval/cypher_exec.py` · `score_cypher.py` · `run.py`, `score.py` 구어체 행 (2026-11-30)**
+
+- PLAN B4 · B5, PREREG 4-3 · 4-5대로 작성(잠금 목록 밖, 2주차 D4 저녁 동결 때 해시 기록). 외부 검토 3회 반영
+- **Text2Cypher 결과 해석(2026-11-30 사용자 결정, 결과를 보기 전. PREREG 4-3은 "정규 ID 집합이 같으면 정답"만 정함):**
+  1. 정규 ID 집합: 모든 칸을 펼쳐(노드는 `uid`, 리스트 · 맵 안까지) 그 의도 정답 종류의 uid만 모음 — M1 · M2 `art:`, **M4 `art:` + `admart:`**(템플릿이 고시 조문도 냄, 36문항 중 6 · uid 9), M3 `ing:`. 이름 · 번호 칸은 무시, 같은 종류 uid를 더 내면 오답. 정답 · 모델 결과는 같은 함수(`cypher_exec.extract`)로 정규화
+  2. T6: 결과 전체에서 숫자 값이 정확히 하나이고 정답과 같을 때만 정답
+  3. T2: 성분 uid 집합 · DurRule uid 집합이 같고, 판정 문자열 칸이 있으면 그것도 같아야 함(없으면 규칙 있음 = 금기). **PREREG와 다른 점:** 성분 uid를 순서 없는 집합으로 봐 (uid, uid, …) 튜플보다 약간 느슨함(사용자 결정, 동결 AMENDMENTS에 명시)
+  4. 거절 세트 법령명: 문자열 리터럴이 **그 문항 법령의** 정식 이름 · 약칭을 부분 문자열로 품으면 인정(공백만 정규화). 조 번호는 정수 리터럴. uid 리터럴(`law:<ID>` · `art:<ID>:<번호>`)도 인정. 한계: 포함 규칙이라 그 이름을 품은 더 긴 이름(예: 약사법 질문에 '약사법 시행규칙')도 통과
+- **내 해석(사용자가 정하지 않음, 동결 기록에 함께):** "빈 결과" = 0행 또는 모든 값 null인 행만 · `NO_QUERY` = 울타리 · 공백을 뗀 출력이 정확히 `NO_QUERY` · 최빈 조문 = 조문 단위로 올려 서로 다른 문서 수(T1 식품 처분 `BASED_ON`, T3 판례 `REFERENCES` 구법 제외 · 모든 source, T7 의약품 처분 `BASED_ON`), 동률 uid 순
+- 정답 파일 `data/runs/gold/t2c_gold_v1-r1.json` sha256 57cac29af9f3: test 450 · dev 70, `check_templates.actual`과 문항마다 같음, 그래프 천장 불일치 0(M4는 `m4_resolved_t2c` 기준), 그래프 결과 해시 e7e6810aa821 · 건수 해시 f14ae8fad641(AMENDMENTS 13 기록값과 같음)
+- `score.py` 보강: `--colloquial`(구어체에 원래 문항 meta 붙임), 구어체 검수 `틀림`은 구어체 문항만 뺌(test:t7:046 · 060), `--robust`(말투 강건성 짝), 실행 옆 파일 검사(test에서 옆 파일 없음 · partial 거부, 다룬 유형 안에서만 필수 문항), `이름=경로[,경로]`
+- 확인(v1-r1, 읽기 전용): oracle Text2Cypher test 450 · 거절 150 · 구어체 600 모두 1.0, `oracle_literal` 거절 150 = 빈 결과 경로 100 + NO_QUERY 50. oracle 검색 · 답변 test 1.0, n T1 200 · T3 176 · T7 121(구어체 T3 174 · T7 119). 최빈 조문은 dev만 실행(test는 가드가 거부). Neo4j 노드 수 그대로
+- 테스트: `test_cypher_exec.py` 7 · `test_score_cypher.py` 9 · `test_run.py` 7 · `test_score.py` +3. 전체 480 통과 · 1 건너뜀
+- `.gitignore`에 `data/runs/`(실행 기록에 질문에서 온 문장이 들 수 있음, 정답 파일 해시는 동결 기록 · 백업 3). 설정 예시 `configs/run/`(oracle · oracle_literal · most_frequent). Text2Cypher 설정 · 프롬프트는 D3
+- 다음: D3 파이프라인(검색 3종 · 질의 경로 · Text2Cypher 프롬프트 · 답변)을 `run.py` `SYSTEMS`에 붙이고 dev 10으로 시간 실측

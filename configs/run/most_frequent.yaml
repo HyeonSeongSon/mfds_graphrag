@@ -1,0 +1,4 @@
+# 최빈 조문 기준선(PREREG 4-5 300행): T1 · T3 · T7, 평가용 그래프 근거 횟수 상위 5 고정 순위. test는 동결 뒤(frozen_amendment)
+task: retrieval
+system: most_frequent
+backend: local

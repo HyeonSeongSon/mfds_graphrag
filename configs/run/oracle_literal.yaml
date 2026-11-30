@@ -1,0 +1,4 @@
+# 도구 확인용: 거절 세트에 법령명 · 조 번호 리터럴의 빈 결과 쿼리(채점 빈 결과 경로 확인). 모델 없음
+task: cypher
+system: oracle_literal
+backend: local

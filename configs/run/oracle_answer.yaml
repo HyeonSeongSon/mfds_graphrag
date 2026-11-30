@@ -1,0 +1,4 @@
+# 도구 확인용: 정답을 그대로 낸다(eval/run.py oracle). 모델 없음, test 가드 밖
+task: answer
+system: oracle
+backend: local

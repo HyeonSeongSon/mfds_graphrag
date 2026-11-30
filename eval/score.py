@@ -42,7 +42,12 @@ Text2Cypher(4-3 결과 일치 · 거절 세트 쿼리 채점)는 따로 `eval/sc
   `v1` 또는 `재생성 N`(184행 문구 그대로)이다. 라벨 → 디렉터리는 `v1` → `v1`, `재생성 N` → `v1-r{N}`(413행)이다(`label_dir`).
 - **검수 `틀림` 제외(4-2 J11):** `--judgments`(커밋된 `label_audit_judgments.csv`)의 `틀림` 문항을, 판정한 버전 jsonl 줄에서
   `id`만 뺀 키 정렬 JSON sha256(내용 값)으로 채점 버전에서 찾아 모든 구성에서 똑같이 뺀다. 구어체 짝(`:c`)도 함께 뺀다.
-  구어체 검수 판정(`colloquial_judgments.csv`)은 구어체 파일 형식이 정해지면 같은 `content_key`로 연결한다.
+- **구어체 행(4-2-1, `--colloquial`):** `colloquial/<split>.jsonl`에 원래 문항의 `meta`를 `orig_id`로 붙여 같은 규칙으로
+  잰다. 구어체 검수 `틀림`(`--colloquial-judgments`)은 판정 버전 구어체 줄의 내용 값으로 찾아 **구어체 문항만** 뺀다.
+  `--robust 이름=공문서,구어체`: 말투 강건성 짝(298행, 공문서 쪽은 `run.py --input law_masked` 실행, 두 쪽이 다 남은 문항만).
+- **실행 옆 파일(`run.py`의 `<실행>.meta.json`):** test 채점에는 옆 파일이 있어야 하고 `partial`이 아니어야 한다.
+  옆 파일의 다룬 유형(시스템 정의, 예: 최빈 조문 T1 · T3 · T7)이 있으면 그 유형 안에서만 필수 문항을 본다.
+  `--retrieval` · `--answers`는 `이름=경로[,경로]`로 여러 기록 파일을 이을 수 있다.
 """
 
 import argparse
@@ -484,6 +489,86 @@ def load_runs(specs: list[str]) -> dict[str, dict[str, dict]]:
     return runs
 
 
+def meta_path(run: Path) -> Path:
+    """실행 옆 파일(`eval/run.py`): `<실행>.meta.json`."""
+    return Path(run).with_suffix(".meta.json")
+
+
+def run_meta(run: Path, split: str) -> dict | None:
+    """실행 옆 파일을 읽는다. test 채점에는 옆 파일이 있어야 하고 `partial`(`--ids` · `--limit` 실행)이 아니어야 한다
+    (옆 파일을 지워 partial 검사를 피하지 못하게). split이 다르면 중단."""
+    mp = meta_path(run)
+    meta = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else None
+    if split == "test":
+        if meta is None:
+            raise SystemExit(f"{Path(run).as_posix()}: 옆 파일 {mp.name}이 없는 실행은 test 채점에 쓰지 않는다")
+        if meta.get("partial"):
+            raise SystemExit(f"{Path(run).as_posix()}: 일부만 돌린 실행(partial)은 test 채점에 쓰지 않는다")
+    if meta and meta.get("split") not in (None, split):
+        raise SystemExit(f"{Path(run).as_posix()}: 실행 split {meta.get('split')} ≠ 채점 split {split}")
+    return meta
+
+
+def load_runs_meta(specs: list[str], split: str) -> tuple[dict[str, dict[str, dict]], dict[str, set[str] | None]]:
+    """`이름=경로[,경로…]` → (구성별 문항 기록, 구성별 다룬 유형). 다룬 유형은 옆 파일의 `types`(시스템 정의에서 온 값)의
+    합집합이고, 옆 파일이 하나라도 없으면 None(모든 유형을 필수로 봄)."""
+    runs: dict[str, dict[str, dict]] = {}
+    covered: dict[str, set[str] | None] = {}
+    for s in specs or []:
+        name, paths = s.split("=", 1)
+        recs: list[dict] = []
+        types: set[str] | None = set()
+        for p in paths.split(","):
+            meta = run_meta(Path(p), split)
+            recs += read_jsonl(Path(p))
+            types = None if (types is None or not meta or meta.get("types") is None) else types | set(meta["types"])
+        dup = [i for i, n in Counter(r["id"] for r in recs).items() if n > 1]
+        if dup:
+            raise SystemExit(f"{name}: 같은 id가 두 번 이상 있는 문항 {len(dup)}개")
+        runs[name], covered[name] = {r["id"]: r for r in recs}, types
+    return runs, covered
+
+
+def load_colloquial(evalset: Path, split: str, groups: tuple[str, ...] | None = None) -> list[dict]:
+    """구어체 문항(`colloquial/<split>.jsonl`)에 원래 문항의 `meta`를 `orig_id`로 붙인다(정답 · 슬롯은 구어체 줄 그대로,
+    구성 고정 재생성에서 원래 문항과 같게 맞춰 둠). `groups`가 있으면 그 묶음만."""
+    orig = {x["id"]: x for x in load_items(evalset, split)}
+    out = []
+    for x in read_jsonl(evalset / "colloquial" / f"{split}.jsonl"):
+        if groups and x.get("group") not in groups:
+            continue
+        o = orig.get(x["orig_id"])
+        if o is None:
+            raise SystemExit(f"구어체 {x['id']}의 원래 문항 {x['orig_id']}이 평가셋에 없음")
+        out.append({**x, "meta": o.get("meta") or {}})
+    return out
+
+
+def colloquial_exclusions(evalset_root: Path, judgments: Path, scoring: list[dict]) -> dict:
+    """구어체 검수 `틀림`(PREREG 4-2 판정 기록 192행: `answer_broken` · `slot_lost`) → 채점 버전에서 뺄 **구어체 문항** id.
+    판정 버전(`<라벨> <colloquial/test.jsonl sha256 앞 12자>`)의 구어체 줄 내용 값으로 찾는다(원래 문항은 남김)."""
+    rows = list(csv.DictReader(judgments.open(encoding="utf-8-sig")))
+    wrong = [r for r in rows if r.get("정답 판정") == "틀림"]
+    by_key = {content_key({k: v for k, v in x.items() if k != "meta"}): x["id"] for x in scoring}
+    ids, moved, lost = set(), Counter(), Counter()
+    cache: dict[str, dict[str, dict]] = {}
+    for r in wrong:
+        label, sha12 = r["생성 버전"].rsplit(None, 1)
+        if label not in cache:
+            p = evalset_root / label_dir(label) / "colloquial" / "test.jsonl"
+            if hashlib.sha256(p.read_bytes()).hexdigest()[:12] != sha12:
+                raise SystemExit(f"구어체 판정 버전 {r['생성 버전']}과 {p.as_posix()} 해시가 다름")
+            cache[label] = {x["orig_id"]: x for x in read_jsonl(p)}
+        judged = cache[label].get(r["원래 문항 id"])
+        hit = by_key.get(content_key(judged)) if judged else None
+        if hit:
+            ids.add(hit)
+            moved[r["묶음"]] += 1
+        else:
+            lost[r["묶음"]] += 1
+    return {"ids": ids, "moved": dict(moved), "lost": dict(lost), "wrong": len(wrong)}
+
+
 def required(item: dict, kind: str, m4: dict | None) -> bool:
     """실행에 반드시 있어야 하는 문항인가(검수 틀림 제외는 호출 쪽)."""
     g = gold(item, m4)
@@ -493,11 +578,14 @@ def required(item: dict, kind: str, m4: dict | None) -> bool:
 
 
 def check_runs(items: list[dict], runs: dict[str, dict[str, dict]], kind: str, excl: set[str],
-               m4: dict | None) -> None:
-    """모르는 id · 필수 문항 누락 · (답변) 모르는 status · backend 섞임이면 중단. 같은 id 중복은 load_runs가 막는다."""
+               m4: dict | None, covered: dict[str, set[str] | None] | None = None) -> None:
+    """모르는 id · 필수 문항 누락 · (답변) 모르는 status · backend 섞임이면 중단. 같은 id 중복은 load_runs가 막는다.
+    `covered`(실행 옆 파일의 다룬 유형, 시스템 정의에서 온 값)가 있으면 그 유형 안에서만 필수 문항을 본다."""
     ids = {x["id"] for x in items}
-    need = {x["id"] for x in items if x["id"] not in excl and required(x, kind, m4)}
     for name, recs in runs.items():
+        cov = (covered or {}).get(name)
+        need = {x["id"] for x in items if x["id"] not in excl and required(x, kind, m4)
+                and (cov is None or x["type"] in cov)}
         bad = []
         if set(recs) - ids:
             bad.append(f"평가셋 split에 없는 id {len(set(recs) - ids)}개")
@@ -526,6 +614,25 @@ def article_index(root: Path, snapshot: str) -> tuple[set[str], set[str]]:
     return {u for u, a in arts.items() if a.deleted}, known
 
 
+def robust_table(main_items: list[dict], col_items: list[dict], off: dict[str, dict], col: dict[str, dict],
+                 deleted: set[str], excl: set[str], m4: dict | None, seed: int, n_boot: int) -> dict:
+    """말투 강건성(PREREG 4-5 298행): 같은 문항의 공문서(조문 + 법령명 가림 입력) 대 구어체 hit@5 짝 비교(차이 = 공문서 −
+    구어체). 두 쪽이 모두 남은 문항만 쓴다(구어체 검수 틀림 · 라벨 틀림 · 정답 빔 · 전부 삭제는 뺌)."""
+    cols = {x["orig_id"]: x for x in col_items}
+    a: dict[str, dict[str, int]] = defaultdict(dict)
+    b: dict[str, dict[str, int]] = defaultdict(dict)
+    for it in main_items:
+        cx = cols.get(it["id"])
+        if it["type"] not in CASE_TYPES or cx is None or it["id"] in excl or cx["id"] in excl:
+            continue
+        g = gold(it, m4)
+        if g is None or g.status != "main" or it["id"] not in off or cx["id"] not in col:
+            continue
+        a[it["type"]][it["id"]] = rank_scores(off[it["id"]]["ranked"], g, deleted)["hit5"]
+        b[it["type"]][it["id"]] = rank_scores(col[cx["id"]]["ranked"], g, deleted)["hit5"]
+    return {t: compare(a[t], b[t], seed, n_boot) for t in sorted(a)}
+
+
 def load_items(evalset: Path, split: str) -> list[dict]:
     items = read_jsonl(evalset / f"{split}.jsonl")
     if (evalset / "refusal.jsonl").exists():
@@ -544,24 +651,33 @@ def main() -> None:
     ap.add_argument("--ratio", help="로컬:API (답변 구성 이름)")
     ap.add_argument("--m4-answers", help="T4-M4 검색 · 답변 정답 JSON {문항 id: [uid, ...]}")
     ap.add_argument("--judgments", help="라벨 검수 판정 csv(eval/label_audit_judgments.csv)")
+    ap.add_argument("--colloquial", action="store_true", help="구어체 짝(colloquial/<split>.jsonl)을 채점")
+    ap.add_argument("--colloquial-judgments", help="구어체 검수 판정 csv(eval/colloquial_judgments.csv)")
+    ap.add_argument("--robust", action="append",
+                    help="이름=공문서(--input law_masked) 검색 jsonl,구어체 검색 jsonl: 말투 강건성 짝(4-5 298행)")
     ap.add_argument("--out", help="전체 결과 JSON")
     args = ap.parse_args()
     c = prereg.read_constants(ROOT)
     seed, n_boot = c["BOOTSTRAP_SEED"], c["BOOTSTRAP_N"]
     ev = ROOT / args.evalset
-    items = load_items(ev, args.split)
+    main_items = load_items(ev, args.split)
+    col_items = load_colloquial(ev, args.split) if (args.colloquial or args.robust) else []
+    items = col_items if args.colloquial else main_items
     deleted, known = article_index(ROOT, c["SNAPSHOT"])
     m4 = json.loads(Path(args.m4_answers).read_text(encoding="utf-8")) if args.m4_answers else None
-    ex = audit_exclusions(ev.parent, Path(args.judgments), items) if args.judgments else {"ids": set()}
-    empty = empty_answer_ids(items)
-    ex = {**ex, "ids": ex["ids"] | empty, "answer_empty": empty}
+    # 라벨 검수 틀림은 공문서 문항에서 찾아 구어체 짝(:c)까지 뺀다. 구어체 검수 틀림은 구어체 문항만 뺀다(4-2 192행).
+    ex = audit_exclusions(ev.parent, Path(args.judgments), main_items) if args.judgments else {"ids": set()}
+    empty = empty_answer_ids(main_items)
+    cx = colloquial_exclusions(ev.parent, Path(args.colloquial_judgments), col_items)         if (args.colloquial_judgments and col_items) else {"ids": set()}
+    ex = {**ex, "ids": ex["ids"] | empty | cx["ids"], "answer_empty": empty,
+          "colloquial": {**cx, "ids": sorted(cx["ids"])}}
     res: dict = {"evalset": args.evalset, "split": args.split, "n_items": len(items), "deleted_articles": len(deleted),
                  "exclusions": {k: (sorted(v) if isinstance(v, set) else v) for k, v in ex.items()}}
     print(f"# {args.evalset} {args.split}: 문항 {len(items):,}, 삭제 조문 {len(deleted):,}, "
           f"검수 틀림 · 정답 빔 제외 {len(ex['ids']):,}(정답 빔 {sum(not i.endswith(':c') for i in empty)})")
     if args.retrieval:
-        runs = load_runs(args.retrieval)
-        check_runs(items, runs, "검색", ex["ids"], m4)
+        runs, covered = load_runs_meta(args.retrieval, args.split)
+        check_runs(items, runs, "검색", ex["ids"], m4, covered)
         rt = retrieval_table(items, runs, deleted, ex["ids"], m4, seed, n_boot)
         res["retrieval"] = {k: v["table"] for k, v in rt.items()}
         for name, v in rt.items():
@@ -583,8 +699,8 @@ def main() -> None:
                       f"p={r['p']:.4f} (b={r['b']}, c={r['c']}, n={r['n']})")
         res["retrieval_compare"] = cmp
     if args.answers:
-        runs = load_runs(args.answers)
-        check_runs(items, runs, "답변", ex["ids"], m4)
+        runs, covered = load_runs_meta(args.answers, args.split)
+        check_runs(items, runs, "답변", ex["ids"], m4, covered)
         if args.ratio:
             lo_name, api_name = args.ratio.split(":")
             if backend_of(runs[lo_name]) != "local" or backend_of(runs[api_name]) != "api":
@@ -612,6 +728,18 @@ def main() -> None:
             print(f"## API 대비 비율 {lo_name}/{api_name}: {r['base']['ratio']:.3f} "
                   f"[{r['base']['lo']:.3f}, {r['base']['hi']:.3f}] n={r['base']['n']}, 뺌 {r['dropped']}"
                   + (" (5% 초과, 기술 통계)" if r["descriptive_only"] else ""))
+    if args.robust:
+        res["robust"] = {}
+        for spec in args.robust:
+            name, paths = spec.split("=", 1)
+            off_p, col_p = paths.split(",")
+            off, _ = load_runs_meta([f"o={off_p}"], args.split)
+            col, _ = load_runs_meta([f"c={col_p}"], args.split)
+            r = robust_table(main_items, col_items, off["o"], col["c"], deleted, ex["ids"], m4, seed, n_boot)
+            res["robust"][name] = r
+            for t, v in r.items():
+                print(f"## 말투 강건성 {name} {t}: 공문서 − 구어체 {v['diff']:+.3f} [{v['lo']:+.3f}, {v['hi']:+.3f}] "
+                      f"p={v['p']:.4f} n={v['n']}" + (" (기술 통계)" if t in NO_TEST else ""))
     if args.out:
         Path(args.out).write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
         print(f"## 결과 {args.out}")

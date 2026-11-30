@@ -26,3 +26,5 @@ eval/evalset/*/*
 !eval/evalset/*/data_card.md
 eval/exclusion_ids.json
 eval/label_audit.csv
+# evaluation run records & gold files (may contain question-derived text; hashes go to AMENDMENTS)
+data/runs/
