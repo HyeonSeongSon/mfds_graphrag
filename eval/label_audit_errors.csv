@@ -1,31 +1,45 @@
 문항 id,생성 버전,위치,코드
+test:t3:001,재생성 1 5231ef0bb698,,par_unit
+test:t3:003,재생성 1 5231ef0bb698,,par_unit
 test:t3:007,재생성 1 5231ef0bb698,,par_unit
 test:t3:011,v1 2910ce8292b2,,answer
 test:t3:017,v1 2910ce8292b2,,par_unit
 test:t3:021,재생성 1 5231ef0bb698,,resolve
 test:t3:024,v1 2910ce8292b2,,par_unit
+test:t3:024,재생성 1 5231ef0bb698,,par_unit
 test:t3:025,v1 2910ce8292b2,,resolve
+test:t3:031,재생성 1 5231ef0bb698,,par_unit
+test:t3:033,재생성 1 5231ef0bb698,,par_unit
 test:t3:041,재생성 1 5231ef0bb698,,par_unit
+test:t3:050,재생성 1 5231ef0bb698,,par_unit
 test:t3:052,v1 2910ce8292b2,,par_unit
 test:t3:052,재생성 1 5231ef0bb698,,par_unit
+test:t3:054,재생성 1 5231ef0bb698,,par_unit
 test:t3:058,v1 2910ce8292b2,,resolve
 test:t3:064,v1 2910ce8292b2,,par_unit
 test:t3:065,재생성 1 5231ef0bb698,,par_unit
 test:t3:066,v1 2910ce8292b2,,par_unit
+test:t3:066,재생성 1 5231ef0bb698,,par_unit
 test:t3:067,v1 2910ce8292b2,,resolve
 test:t3:069,v1 2910ce8292b2,,par_unit
+test:t3:070,재생성 1 5231ef0bb698,,par_unit
 test:t3:074,재생성 1 5231ef0bb698,,par_unit
 test:t3:074,재생성 1 5231ef0bb698,,resolve
 test:t3:079,v1 2910ce8292b2,,answer
 test:t3:088,재생성 1 5231ef0bb698,,par_unit
+test:t3:102,재생성 1 5231ef0bb698,,par_unit
+test:t3:102,재생성 1 5231ef0bb698,,resolve
 test:t3:121,재생성 1 5231ef0bb698,,par_unit
 test:t3:126,v1 2910ce8292b2,,par_unit
 test:t3:126,재생성 1 5231ef0bb698,,par_unit
+test:t3:131,재생성 1 5231ef0bb698,,par_unit
 test:t3:134,재생성 1 5231ef0bb698,,par_unit
 test:t3:138,재생성 1 5231ef0bb698,,answer
+test:t3:145,재생성 1 5231ef0bb698,,par_unit
 test:t3:150,v1 2910ce8292b2,,par_unit
 test:t3:150,재생성 1 5231ef0bb698,,par_unit
 test:t3:156,v1 2910ce8292b2,,resolve
+test:t3:156,재생성 1 5231ef0bb698,,source_typo
 test:t3:169,재생성 1 5231ef0bb698,,par_unit
 test:t3:178,v1 2910ce8292b2,,par_unit
 test:t3:194,재생성 1 5231ef0bb698,,par_unit
