@@ -1,0 +1,153 @@
+{
+  "test:m4_citing_articles:000": [
+    "art:001783:76",
+    "art:004138:38-2"
+  ],
+  "test:m4_citing_articles:001": [
+    "art:002015:39"
+  ],
+  "test:m4_citing_articles:002": [
+    "art:013481:32"
+  ],
+  "test:m4_citing_articles:003": [
+    "art:012486:14",
+    "art:012500:26"
+  ],
+  "test:m4_citing_articles:004": [
+    "art:001507:9-6",
+    "art:005249:31",
+    "art:008483:7-3",
+    "art:008483:7-9",
+    "art:008483:7-10",
+    "admart:50828:1"
+  ],
+  "test:m4_citing_articles:005": [
+    "art:001783:76",
+    "art:001783:98"
+  ],
+  "test:m4_citing_articles:006": [
+    "art:014317:6"
+  ],
+  "test:m4_citing_articles:007": [
+    "art:001805:75",
+    "art:001805:82",
+    "art:001805:95",
+    "art:004097:28",
+    "art:004097:65-2"
+  ],
+  "test:m4_citing_articles:008": [
+    "art:012247:45"
+  ],
+  "test:m4_citing_articles:009": [
+    "art:011794:102",
+    "admart:37259:1",
+    "admart:37259:5"
+  ],
+  "test:m4_citing_articles:010": [
+    "art:001507:41",
+    "art:001507:45",
+    "art:005249:14",
+    "art:005249:31-2",
+    "art:008483:58"
+  ],
+  "test:m4_citing_articles:011": [
+    "art:001978:5-2",
+    "art:001978:29",
+    "art:001978:119",
+    "art:003205:42"
+  ],
+  "test:m4_citing_articles:013": [
+    "art:005668:14",
+    "art:005668:16"
+  ],
+  "test:m4_citing_articles:014": [
+    "art:002025:4-8"
+  ],
+  "test:m4_citing_articles:015": [
+    "art:004097:50-4"
+  ],
+  "test:m4_citing_articles:016": [
+    "admart:24228:3-2"
+  ],
+  "test:m4_citing_articles:017": [
+    "art:013481:18",
+    "art:013481:31",
+    "art:013744:13",
+    "art:013744:14",
+    "admart:71986:20"
+  ],
+  "test:m4_citing_articles:018": [
+    "art:009609:9",
+    "art:009609:16",
+    "art:009609:29-3",
+    "art:009609:33",
+    "art:009837:16"
+  ],
+  "test:m4_citing_articles:019": [
+    "art:001978:114",
+    "art:003205:42"
+  ],
+  "test:m4_citing_articles:020": [
+    "art:001978:44",
+    "art:001978:50",
+    "art:001978:55",
+    "art:001978:113"
+  ],
+  "test:m4_citing_articles:022": [
+    "art:001805:75",
+    "art:001805:97",
+    "art:001805:101",
+    "art:004097:32",
+    "art:004097:65",
+    "art:004097:65-2",
+    "art:007634:60-2"
+  ],
+  "test:m4_citing_articles:023": [
+    "art:001507:43",
+    "art:008483:50-5"
+  ],
+  "test:m4_citing_articles:024": [
+    "art:004138:38-2"
+  ],
+  "test:m4_citing_articles:025": [
+    "art:012378:2"
+  ],
+  "test:m4_citing_articles:026": [
+    "art:009514:26",
+    "art:009514:36",
+    "art:009705:13-3"
+  ],
+  "test:m4_citing_articles:027": [
+    "art:014033:30",
+    "art:014033:31",
+    "art:014033:33",
+    "art:014142:12",
+    "admart:83276:1",
+    "admart:83276:6",
+    "admart:83276:7"
+  ],
+  "test:m4_citing_articles:028": [
+    "art:001978:9",
+    "art:001978:13-2",
+    "art:001978:31",
+    "art:001978:114",
+    "art:003205:42"
+  ],
+  "test:m4_citing_articles:029": [
+    "art:003461:22-2",
+    "art:003461:22-3",
+    "art:003461:28-2"
+  ],
+  "test:m4_citing_articles:030": [
+    "art:001783:42",
+    "art:001783:96",
+    "art:004138:24-3",
+    "art:011794:49-2",
+    "art:011794:49-3",
+    "admart:36858:1"
+  ],
+  "test:m4_citing_articles:031": [
+    "art:010729:24",
+    "art:010729:27"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "candidates_sha12": "503d658c196e",
+  "test_jsonl_sha12": "5231ef0bb698",
+  "evalset": "v1-r1",
+  "targets": 36,
+  "rows": 130,
+  "candidate_units": 168
+}
