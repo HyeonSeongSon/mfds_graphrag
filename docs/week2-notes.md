@@ -126,3 +126,17 @@ PREREG 4-2-1이 구어체 주장 행 입력을 dev로 정하라고 하므로 위
 - 눈으로 본 결함(유형당 2개 20개 표본): T4-M3 한 건 나이대 조건 누락, T4-M4 두 건 "내용이 들어가 있는/언급하는" → "관련된"으로 약화, T1 한 건 원문에 없는 주체 추가, T7 한 건 문구 추가,
   T4-M1 한 건 "시행령" → "대통령령". 이 결과를 보고 `normalize.md`를 고치지 않았다(첫 시도 그대로 결정).
 - 다음: 위치 비교(경로 분류 앞 · 뒤)를 `answer_4b_before.yaml` · `answer_4b_after.yaml`로 한다. 정규화를 켰으므로 `normalize_position`은 `before_route` 또는 `after_route`가 된다.
+
+## 정규화 위치 결정 (확정 기준 규칙 1 · 2 · 3 그대로)
+**결정: `before_route`**(경로 분류도 정규화 문장을 본다). `configs/pipeline.yaml`의 `normalize_position`을 `before_route`로 바꿨다.
+
+- n(실행 레코드로 확인): 구어체 dev 답변 178 = 비거절 158 + 거절(T5) 20. 채점(`score.py`)의 `false_refusal` 분모는 151이다(비거절 158에서 정답 미확정 T4-M4 6 등 7건이 빠짐. 빠진 7건의 내역은 확인하지 않았고, 기록 전체 158로 센 오거절도 4 대 9로 같다).
+- 실행: `configs/run/answer_4b_before.yaml` · `answer_4b_after.yaml`(최소 `answer`: 경로 분류 + `vector` 상위 5 인용, `route == refuse`이면 인용 비움), 정규화 캐시 적중. 두 행 모두 meta `git_commit` 955955e · `git_dirty` 0 ·
+  상태 `ok` 178 · 재시도 0. 시작 시점 해시(meta `hash_files`): `route.md` 6271dca5adda · `route.py` 69006e468b77(두 행 같음, 비교 중 고치지 않음), `normalize.md` c62810928c3c · `normalize.py` 55efa1f1ae0d · `ingredient_ko.tsv` 2dfcf688ffd6.
+- 규칙 1 `false_refusal`(비거절을 거절한 건수, 유형별 `k` 합산 · 채점 분모 151): `before_route` 4건(T1 1 · T3 2 · T4-M3 1) · `after_route` 9건(T1 4 · T2 1 · T4-M2 1 · T7 3).
+  기록 전체(비거절 158)로 세도 4 대 9. 차이 5건 ≥ 2건 → **낮은 쪽 `before_route`**.
+  T5 가드: 규칙 1의 승자 `before_route`의 T5 `refuse_ok` 9/20, `after_route` 10/20 → 1건 뒤짐(4건 미만) → 보류 아님.
+- 규칙 2 · 3은 쓰지 않았다(규칙 1에서 결정). 참고 `cite_hit`(결정에 쓰지 않음): T1 0.067 대 0.100 · T2 1.000 대 0.955 · T3 0.138 대 0.172 · T4-M3 0.875 대 1.000, 나머지 같음.
+- 해석 주의: 두 위치의 `false_refusal` 차이는 5건(151 중 약 3%p)으로 작고 dev 한 번의 결과다. 정규화 문장이 경로 분류기(4B)에 더 안정적인 입력이라는 것까지 보인 것은 아니다.
+  T5 거절은 두 위치 모두 절반(9~10/20)이라 경로 분류의 범위 밖 판별 자체가 약하다(이 결정과 별개의 한계).
+- D5 오전 동결 체크리스트 한 줄: "`configs/pipeline.yaml`의 `normalize_position`이 `before_route`(이 기록)와 같은가".
