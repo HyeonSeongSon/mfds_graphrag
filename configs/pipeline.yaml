@@ -11,6 +11,7 @@ answer:
 snapshot: data/raw/20261105   # refs.LawDict(법령명 · 약칭) 원천, 평가셋 생성과 같음
 graph:
   hops: 2
+  hub_exponent: 0.5              # D 시도 2: 허브 조문 감점(차수 = 구조 엣지 제외 이웃 수, 확장 기여만). 0 = 감점 없음
   vector_starts: 10              # 모든 노드 종류에 대한 벡터 상위 N(필터 없음)
   no_expand_labels: [Law, AdminRule]   # 도달해도 그 너머로 넓히지 않음(시작 노드면 expand_law_start)
   expand_law_start: false
