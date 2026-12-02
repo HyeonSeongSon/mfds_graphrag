@@ -8,7 +8,9 @@
 ## 설정(yaml)
 `task: retrieval | answer | cypher`, `system`(아래 `SYSTEMS`), `backend: local | api`, `server`(llama-server URL),
 `model_file` · `prompt_file`(있으면 sha256 기록), `limits`(없으면 PREREG 4-5 331 ~ 333행 기본값, 적용한 값을 옆 파일에 남김),
-`m4_answers`(T4-M4 검색 · 답변 정답 JSON, 없으면 oracle의 M4는 빈 목록), `frozen_amendment`(test 실행 가드, 아래).
+`m4_answers`(T4-M4 검색 · 답변 정답 JSON, 없으면 oracle의 M4는 빈 목록), `frozen_amendment`(test 실행 가드, 아래),
+`hash_files`(있으면 그 파일들도 동결 해시에 더함, 키 `file:<경로>`), `query_normalizer`(있으면 구어체 질문을
+`mfds.pipeline.normalize.apply`로 정규화한 문장을 입력으로 쓰고 기록의 `input_text`에 남김. D3 정규화 훅).
 
 ## 문항 고르기
 - `--split`은 split만 거른다(거절 파일의 test 150 · dev 20도). `--set`이 원천을 고른다. 거절 문항은 `--set refusal`과
@@ -102,6 +104,8 @@ def freeze_hashes(cfg_path: Path, cfg: dict) -> dict[str, str]:
         out["prompt"] = prereg.sha256(ROOT / cfg["prompt_file"])
     for f in CODE_FILES:
         out[f] = prereg.sha256(ROOT / f)
+    for f in sorted(cfg.get("hash_files") or []):  # config가 지정한 파일만(글롭 없음, 경로 정렬로 순서 고정)
+        out[f"file:{f}"] = prereg.sha256(ROOT / f)
     return out
 
 
@@ -313,20 +317,63 @@ def chat(ctx: Ctx, system: str, user: str) -> dict:
     return r.json()
 
 
+INFRA_MODULES = ("requests", "urllib3")
+INFRA_NEO4J = ("ServiceUnavailable", "SessionExpired", "TransientError")
+
+
+def _is_infra(e: BaseException) -> bool:
+    """다시 보낼 만한 인프라 예외(서버 · 네트워크 · DB 연결 · 캐시 미스)인가. 코드 버그(KeyError 등) · 파일 없음 · 권한 ·
+    Cypher 문법 오류(neo4j.ClientError)는 아니다(`error`는 최종 기록이라 조용히 오답이 되지 않게 터뜨려 고친 뒤 이어서 실행한다).
+    `mfds.pipeline`의 예외는 `infra = True` 속성으로 표시한다."""
+    if getattr(e, "infra", False) is True or isinstance(e, (ConnectionError, TimeoutError)):
+        return True
+    mod = type(e).__module__.split(".")[0]
+    return mod in INFRA_MODULES or (mod == "neo4j" and type(e).__name__ in INFRA_NEO4J)
+
+
+def _normalize_input(item: dict, text: str, ctx: Ctx) -> str:
+    """`query_normalizer`가 설정에 있으면 정규화한 문장(호출 시점에 import). 인프라 예외만 ExecError로 바꾼다."""
+    if not ctx.cfg.get("query_normalizer"):
+        return text
+    from mfds.pipeline import normalize
+    try:
+        return normalize.apply(ctx.cfg, item, text, ctx)
+    except Exception as e:  # noqa: BLE001
+        if _is_infra(e):
+            raise ExecError(f"normalize:{type(e).__name__}") from e
+        raise
+
+
+def lazy_system(name: str) -> Callable[[dict, str, Ctx, str], dict]:
+    """`mfds.pipeline.systems.<name>`을 호출 시점에 import해 부른다(torch · neo4j 없는 환경에서도 run.py가 import됨).
+    인프라 예외만 ExecError(`<시스템>:<예외 이름>`)로 바꾼다(`systems.py`는 `__main__` 이중 클래스 문제로 ExecError를 못 쓴다)."""
+    def run(item: dict, text: str, ctx: Ctx, task: str) -> dict:
+        from mfds.pipeline import systems
+        try:
+            return getattr(systems, name)(item, text, ctx, task)
+        except Exception as e:  # noqa: BLE001
+            if _is_infra(e):
+                raise ExecError(f"{name}:{type(e).__name__}") from e
+            raise
+    return run
+
+
 def text2cypher(item: dict, text: str, ctx: Ctx, task: str) -> dict:
     """질문 → Cypher 또는 NO_QUERY → 읽기 전용 실행. 프롬프트(스키마 요약 + few-shot)는 D3에 `prompt_file`로 넣는다.
     결과 해석(정규 ID 집합)이 맞으려면 프롬프트에 "속성으로 찾고 `.uid`를 반환하라"가 들어가야 한다(PLAN B4)."""
     prompt = ctx.cache.setdefault("prompt", (ROOT / ctx.cfg["prompt_file"]).read_text(encoding="utf-8"))
+    text = _normalize_input(item, text, ctx)
+    extra = {"input_text": text} if ctx.cfg.get("query_normalizer") else {}
     res = chat(ctx, prompt, text)
     ch = res["choices"][0]
     usage = res.get("usage") or {}
     tokens = {"prompt": usage.get("prompt_tokens"), "completion": usage.get("completion_tokens")}
     out = ch["message"].get("content") or ""
     if ch.get("finish_reason") == "length":
-        return {"status": "truncated", "output": out, "query": None, "exec": None, "tokens": tokens}
+        return {"status": "truncated", "output": out, "query": None, "exec": None, "tokens": tokens, **extra}
     q = C.parse_output(out)
     ex = None if q == C.NO_QUERY else C.execute(ctx.driver, q, None, ctx.limits["exec_timeout_s"], ctx.limits["exec_rows"])
-    return {"status": "ok", "output": out, "query": q, "exec": ex, "tokens": tokens}
+    return {"status": "ok", "output": out, "query": q, "exec": ex, "tokens": tokens, **extra}
 
 
 SYSTEMS: dict[str, System] = {
@@ -334,7 +381,11 @@ SYSTEMS: dict[str, System] = {
     "oracle_literal": System({"cypher"}, {REFUSAL}, oracle_literal),
     "most_frequent": System({"retrieval"}, set(CASE), most_frequent),
     "text2cypher": System({"cypher"}, None, text2cypher),
-    # D3: vector · graph(귀속 경로 정보 포함) · hybrid · answer
+    # D3: 검색 3종(graph는 귀속 경로 정보 포함) · 답변. 구현은 mfds/pipeline/systems.py(호출 시점에 import)
+    "vector": System({"retrieval"}, None, lazy_system("vector")),
+    "graph": System({"retrieval"}, None, lazy_system("graph")),
+    "hybrid": System({"retrieval"}, None, lazy_system("hybrid")),
+    "answer": System({"answer"}, None, lazy_system("answer")),
 }
 
 
@@ -434,6 +485,7 @@ def main(argv: list[str] | None = None) -> None:
         "types": sorted(types), "evalset": args.evalset, "evalset_test_sha256": file_sha(ev / "test.jsonl"),
         "prompt_sha256": prereg.sha256(ROOT / cfg["prompt_file"]) if cfg.get("prompt_file") else None,
         "model_file_sha256": file_sha(ROOT / cfg["model_file"]) if cfg.get("model_file") else None,
+        "hash_files": {f: prereg.sha256(ROOT / f) for f in sorted(cfg.get("hash_files") or [])} or None,
         "git_commit": head, "git_dirty": dirty,
         "partial": bool(meta.get("partial") or args.ids or args.limit is not None),
         "stopped": False,

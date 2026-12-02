@@ -1,0 +1,7 @@
+# Text2Cypher dev 실행(베이스 4B Q4 + few-shot 8개). test용은 12-03 저녁 동결 때 별도 config로 만든다.
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
+prompt_file: configs/prompts/text2cypher.md

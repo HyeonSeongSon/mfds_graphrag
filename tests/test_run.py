@@ -176,3 +176,100 @@ def test_main_refuses_test_without_freeze(tmp_path, ev, monkeypatch) -> None:
     use(monkeypatch, Fake())
     with pytest.raises(SystemExit, match="frozen_amendment"):
         go(cfg(tmp_path), ev, tmp_path / "t.jsonl", split="test")
+
+
+# ---------------------------------------------------------------- D3: hash_files · 정규화 훅 · 인프라 예외 · 시스템 등록
+
+
+class CacheMiss(Exception):
+    infra = True  # mfds.pipeline 예외 표시
+
+
+def fake_module(monkeypatch, name: str, **attrs):
+    import types
+    m = types.ModuleType(name)
+    for k, v in attrs.items():
+        setattr(m, k, v)
+    monkeypatch.setitem(sys.modules, name, m)
+    return m
+
+
+def test_freeze_hashes_hash_files_only_when_listed(tmp_path) -> None:
+    c = cfg(tmp_path, system="text2cypher", task="cypher")
+    base = R.freeze_hashes(c, {"task": "cypher"})
+    assert not any(k.startswith("file:") for k in base)  # 목록이 없으면 지금과 같다
+    assert R.freeze_hashes(c, {"task": "cypher", "hash_files": []}) == base
+    got = R.freeze_hashes(c, {"task": "cypher", "hash_files": ["scripts/serve_llama.ps1", "mfds/__init__.py"]})
+    files = [k for k in got if k.startswith("file:")]
+    assert files == ["file:mfds/__init__.py", "file:scripts/serve_llama.ps1"]  # 경로 정렬로 순서 고정
+    assert {k: v for k, v in got.items() if not k.startswith("file:")} == base
+    with pytest.raises(FileNotFoundError):
+        R.freeze_hashes(c, {"hash_files": ["없는/파일.txt"]})
+
+
+def test_is_infra() -> None:
+    import requests
+    from neo4j import exceptions as N
+    for e in (requests.ConnectionError(), requests.Timeout(), ConnectionError(), TimeoutError(), CacheMiss(),
+              N.ServiceUnavailable("x"), N.SessionExpired("x"), N.TransientError("x")):
+        assert R._is_infra(e), type(e)
+    for e in (KeyError("k"), TypeError(), FileNotFoundError(), PermissionError(), OSError(28, "disk full"),
+              N.ClientError("syntax"), ValueError()):
+        assert not R._is_infra(e), type(e)
+
+
+def test_text2cypher_normalizer_hook(tmp_path, ev, monkeypatch) -> None:
+    prompt = tmp_path / "p.md"
+    prompt.write_text("시스템", encoding="utf-8")
+    seen = {}
+    monkeypatch.setattr(R, "chat", lambda c, s, u: seen.update(user=u) or {"choices": [{"finish_reason": "stop", "message": {"content": "NO_QUERY"}}]})
+    fake_module(monkeypatch, "mfds.pipeline.normalize", apply=lambda cfg, item, text, ctx=None: "정규화:" + text)
+    it = slot("dev:m1:0", "T4-M1", "m1_delegated_articles")
+    on = R.Ctx({"prompt_file": str(prompt), "query_normalizer": True}, R.DEFAULT_LIMITS["local"], ev)
+    r = R.text2cypher(it, "원문", on, "cypher")
+    assert seen["user"] == "정규화:원문" and r["input_text"] == "정규화:원문" and r["query"] == "NO_QUERY"
+    off = R.Ctx({"prompt_file": str(prompt)}, R.DEFAULT_LIMITS["local"], ev)
+    r = R.text2cypher(it, "원문", off, "cypher")  # 설정이 없으면 지금과 똑같이 동작(입력 그대로, 새 키 없음)
+    assert seen["user"] == "원문" and "input_text" not in r
+
+
+def test_normalizer_infra_error_becomes_error_record_and_bug_propagates(tmp_path, ev, monkeypatch) -> None:
+    prompt = tmp_path / "p.md"
+    prompt.write_text("시스템", encoding="utf-8")
+    monkeypatch.setattr(R, "chat", lambda c, s, u: {"choices": [{"finish_reason": "stop", "message": {"content": "NO_QUERY"}}]})
+    ctx = R.Ctx({"prompt_file": str(prompt), "query_normalizer": True}, R.DEFAULT_LIMITS["local"], ev)
+    it = slot("dev:m1:0", "T4-M1", "m1_delegated_articles")
+
+    def miss(cfg, item, text, ctx=None):
+        raise CacheMiss()
+    fake_module(monkeypatch, "mfds.pipeline.normalize", apply=miss)
+    rec = R.run_one(it, "q", R.SYSTEMS["text2cypher"], ctx, "cypher")
+    assert rec["status"] == "error" and rec["error"] == "normalize:CacheMiss" and rec["retries"] == 2
+
+    def bug(cfg, item, text, ctx=None):
+        return cfg["없는키"]
+    fake_module(monkeypatch, "mfds.pipeline.normalize", apply=bug)
+    with pytest.raises(KeyError):  # 코드 버그는 error 기록으로 숨기지 않고 터뜨린다
+        R.run_one(it, "q", R.SYSTEMS["text2cypher"], ctx, "cypher")
+
+
+def test_lazy_systems_registered_and_exceptions(tmp_path, ev, monkeypatch) -> None:
+    import requests
+    for name in ("vector", "graph", "hybrid"):
+        assert R.SYSTEMS[name].tasks == {"retrieval"} and R.SYSTEMS[name].types is None
+    assert R.SYSTEMS["answer"].tasks == {"answer"} and R.SYSTEMS["answer"].types is None
+
+    def vector(item, text, ctx, task):
+        raise requests.ConnectionError("서버 없음")
+
+    def graph(item, text, ctx, task):
+        raise KeyError("버그")
+    fake_module(monkeypatch, "mfds.pipeline.systems", vector=vector, graph=graph,
+                hybrid=lambda i, t, c, k: {"ranked": ["art:1:2"]})
+    ctx = R.Ctx({}, R.DEFAULT_LIMITS["local"], ev)
+    it = case("dev:t1:0")
+    rec = R.run_one(it, "q", R.SYSTEMS["vector"], ctx, "retrieval")
+    assert rec["status"] == "error" and rec["error"] == "vector:ConnectionError"
+    with pytest.raises(KeyError):
+        R.run_one(it, "q", R.SYSTEMS["graph"], ctx, "retrieval")
+    assert R.run_one(it, "q", R.SYSTEMS["hybrid"], ctx, "retrieval")["ranked"] == ["art:1:2"]
