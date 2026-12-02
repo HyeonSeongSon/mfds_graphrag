@@ -34,6 +34,14 @@ SETS = {
     # v1 디렉터리 · exclusion_ids.json은 백업 1 · colloquial에 이미 있고 바뀌지 않았다.
     "r1": ["eval/evalset/v1-r1", "data/cache/extract/results_resolved.jsonl",
            "data/cache/extract/results_resolved_v1refs.jsonl"],
+    # PLAN 백업 표 3(2주차 D4 저녁 동결 직후): 평가용 그래프 dump(F.0, d4freeze) · 성분 한글명 사전(고정판 + dev 추가분) ·
+    # 정답 Cypher 결과 파일(해시는 AMENDMENTS) · 기준 4B Q4 파일 자체 · 모델 해시 목록(AMENDMENTS 11이 든 eval/AMENDMENTS.md).
+    # 구어체 세트는 `colloquial` · `r1` 세트에 이미 있어 "새로 생긴 것만" 규칙에 따라 중복하지 않는다.
+    "3": ["data/neo4j/backups/d4freeze", "data/aliases/ingredient_ko.tsv", "data/aliases/ingredient_ko_dev.tsv",
+          "data/runs/gold/t2c_gold_v1-r1.json", "models/qwen3-4b/qwen3-4b-Q4_K_M.gguf", "eval/AMENDMENTS.md"],
+    # 질의 정규화 캐시(켬으로 결정, 2주차 D4): test 사전 채움 결과가 든다. 캐시 키에 모델 · 프롬프트 · 코드 해시가 있어 이 사본이
+    # 밤 `cache_only` 실행의 입력 그대로다. test 채움 직후 · D5 retrieval · answer 채움 직후에 `--tag`로 따로 만든다.
+    "norm": ["data/cache/normalize"],
 }
 
 

@@ -1,0 +1,11 @@
+# Text2Cypher test 보조 행(2주차 D4 저녁 동결): 정규화 없이 원래 구어체 입력으로 4B를 돌린다(PREREG 297행 "다른 입력 행", 정규화 효과를 같은 문항에서 본다).
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
+prompt_file: configs/prompts/text2cypher.md
+hash_files:
+  - configs/prompts/fewshot_examples.yaml
+  - configs/prompts/text2cypher_head.md
+frozen_amendment: 16

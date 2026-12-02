@@ -219,3 +219,18 @@ PREREG 4-2-1이 구어체 주장 행 입력을 dev로 정하라고 하므로 위
 
 main 합산 1위는 graph이고 현재 값(`vector`)보다 27건 높아 3건 이상 차이 조건을 충족한다. 구어체 합산도 1위가 graph라 두 합산이 같은 방향이다(사용자에게 올릴 상황 아님). **결정: `configs/pipeline.yaml`의 `answer.retrieval`을 `graph`로 바꾼다.** 이 값은 D5 오전 `pipeline.yaml` 해시와 함께 동결 항목에 기록한다. 위치 비교(`before_route`)와 독립이다.
 한계: dev 수치이며 test 일반화 주장이 아니다. hybrid가 graph보다 낮은 점은 위 후속 과제에 적었다.
+
+## 12-03 저녁 동결 · 밤 실행 체크리스트 (F 준비 결과)
+**준비된 것(커밋 대상):** test 설정 3개(`configs/run/t2c_4b_test.yaml` · `t2c_8b_test.yaml` · `t2c_4b_test_raw.yaml`, 모두 `frozen_amendment: 16`), `docs/finetune-data.md` 잠금 초안, `docs/amend-draft-d4-freeze-20261203.md`(AMENDMENTS 16 기록 문구 + 가드 대조 시뮬레이션: 세 설정의 `freeze_hashes` 전부가 항목 본문에 있음),
+`scripts/backup_manifest.py` 세트 `3` · `norm` + 테스트. 그래프 동결 값은 `docs/neo4j-dump.md`. 정규화 위치 `before_route`, `answer.retrieval` `graph`는 `configs/pipeline.yaml`(해시는 D5 오전 동결 항목).
+
+**순서(G):**
+1. 전체 `pytest` 통과 · 모든 변경 커밋(작업 트리 깨끗). 동결 뒤에는 `eval/*.py` · `normalize.py` · `normalize.md` · `prefill_normalize.py` · 프롬프트 · test 설정 · `ingredient_ko.tsv` · `docs/finetune-data.md`를 고치지 않는다(고치면 가드가 막고, 필요하면 AMENDMENTS에 먼저 적는다).
+2. 사용자가 초안 문구를 확정하고 `python eval/prereg.py amend --kind rule …`(초안 파일의 명령)로 항목 16을 기록 → `eval/AMENDMENTS.md` 커밋. **기록 전에 항목 수가 15인지 확인**하고(`python -c "import sys; sys.path.insert(0,'eval'); import prereg; print(len(prereg.amendments_entries()))"`), 기록 직후 출력된 `"id"`가 16인지 본다(어긋나면 세 test 설정의 `frozen_amendment`와 초안 번호를 고치고 다시 커밋).
+3. 4B 서버(8082) 확인(`/props`의 모델 파일이 4B Q4_K_M) → `python scripts/prefill_normalize.py --config configs/run/t2c_4b_test.yaml --task cypher --split test`(폴백 건수 · id는 보고만, 서버 오류가 있을 때만 중단).
+4. `python scripts/prefill_normalize.py --verify-config configs/run/t2c_4b_test.yaml configs/run/t2c_8b_test.yaml --split test` → CacheMiss 0.
+5. 백업 목록(읽기만, 외장 복사는 병행): `python scripts/backup_manifest.py make norm --tag 1203` · `python scripts/backup_manifest.py make 3 --tag d4`(**항상 `--tag`**: 태그 없는 `make`는 기존 목록을 덮어쓴다). `verify`에도 같은 태그.
+6. `git status --porcelain` 비어 있음 확인 → ④ 4B 주장 행 → ⑤ 4B `_raw` 보조 행 → ⑥ 서버를 8B로 교체 → 8B 행. 각 단계 사이에 저장소 clean 확인.
+- **밤 동안 저장소에 쓰지 않는다**(문서 포함: `git status --porcelain`이 test 실행마다 검사된다). 쓴 것은 ④ 전에 커밋한다. `data/cache/normalize`는 ④ 시작 뒤에 고치거나 지우지 않는다.
+- 미완 파일(E의 `subgraph.py` 등)은 아직 만들지 않았다. 생기면 동결 전에 커밋하거나 `git stash -u`(새 파일 포함)로 치운다.
+- **D5(12-04) 오전:** `pipeline.yaml` · `route.md` · 답변 프롬프트 해시 동결 항목 기록, `normalize_position`이 `before_route`인지, `answer.retrieval`이 `graph`인지 확인, OpenAI 한도 확인, retrieval · answer test 사전 채움 뒤 `make norm --tag 1204`.

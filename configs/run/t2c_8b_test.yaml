@@ -1,0 +1,22 @@
+# Text2Cypher test 실행(2주차 D4 저녁 동결, 기성 8B Q4 + 4B와 같은 few-shot 8개 + 질의 정규화 켬). 정규화는 4B가 만든 같은 캐시를 읽는다:
+# normalizer_model은 8B가 아니라 4B Q4 파일 해시(캐시 키), 서버 모델은 prefill 때만 4B이고 이 실행은 캐시만 쓴다.
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-8b/Qwen3-8B-Q4_K_M.gguf
+prompt_file: configs/prompts/text2cypher.md
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: true
+hash_files:
+  - configs/prompts/fewshot_examples.yaml
+  - configs/prompts/normalize.md
+  - configs/prompts/text2cypher_head.md
+  - data/aliases/ingredient_ko.tsv
+  - mfds/pipeline/normalize.py
+  - scripts/prefill_normalize.py
+frozen_amendment: 16

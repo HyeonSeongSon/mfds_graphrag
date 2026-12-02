@@ -1,0 +1,23 @@
+# Text2Cypher test 실행(2주차 D4 저녁 동결, 베이스 4B Q4 + few-shot 8개 + 질의 정규화 켬). 주장 행 = 구어체 + 정규화 입력(PREREG 297행).
+# 정규화는 사전 채움(scripts/prefill_normalize.py)이 만든 캐시만 쓴다(normalizer_cache_only: true): 미스면 새로 만들지 않고 멈춘다.
+# frozen_amendment 줄은 설정 해시에서 빠진다(순환 방지). 정규화 위치는 이 task(cypher)에 해당 없음.
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
+prompt_file: configs/prompts/text2cypher.md
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: true
+hash_files:
+  - configs/prompts/fewshot_examples.yaml
+  - configs/prompts/normalize.md
+  - configs/prompts/text2cypher_head.md
+  - data/aliases/ingredient_ko.tsv
+  - mfds/pipeline/normalize.py
+  - scripts/prefill_normalize.py
+frozen_amendment: 16

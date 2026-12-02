@@ -75,3 +75,23 @@ def test_colloquial_set_and_tags(monkeypatch, tmp_path: Path, capsys) -> None:
         _main(monkeypatch, "verify", "colloquial", str(dst), "--tag", "none")
     with pytest.raises(SystemExit):
         _main(monkeypatch, "make", "colloquial", "--tag", "../x")
+
+
+def test_set3_and_norm_are_defined_and_missing_targets_stop(monkeypatch, tmp_path: Path) -> None:
+    assert {"3", "norm"} <= set(M.SETS)
+    assert "data/neo4j/backups/d4freeze" in M.SETS["3"] and "models/qwen3-4b/qwen3-4b-Q4_K_M.gguf" in M.SETS["3"]
+    assert M.SETS["norm"] == ["data/cache/normalize"]
+    with pytest.raises(SystemExit):                    # 대상이 하나라도 없으면 멈춘다(건너뛰지 않음)
+        M.files_of(tmp_path, M.SETS["3"])
+
+
+def test_norm_set_lists_cache_files_with_tag(monkeypatch, tmp_path: Path, capsys) -> None:
+    src, out = tmp_path / "repo", tmp_path / "repo" / "data" / "backups"
+    (src / "data" / "cache" / "normalize").mkdir(parents=True)
+    (src / "data" / "cache" / "normalize" / "abc.json").write_bytes(b"{}")
+    monkeypatch.setattr(M, "ROOT", src)
+    monkeypatch.setattr(M, "OUT", out)
+    _main(monkeypatch, "make", "norm", "--tag", "1203")
+    assert (out / "backupnorm_1203.sha256").is_file()
+    with pytest.raises(SystemExit):                    # 같은 태그 두 번째는 덮어쓰지 않고 멈춤
+        _main(monkeypatch, "make", "norm", "--tag", "1203")
