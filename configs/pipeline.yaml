@@ -7,11 +7,10 @@ vector:
 hybrid:
   rrf_k: 60        # RRF(vector · graph 두 목록을 조문 단위로 바꾼 뒤 결합)
 answer:
-  retrieval: vector   # 최소 answer의 기본 검색 방식(graph · hybrid가 생기면 결정 전까지 정한다)
+  retrieval: graph   # D4 dev 결과로 정함(docs/week2-notes.md "그래프 검색 개선 시도 결과"): main · 구어체 합산 모두 graph가 1위
 snapshot: data/raw/20261105   # refs.LawDict(법령명 · 약칭) 원천, 평가셋 생성과 같음
 graph:
   hops: 2
-  vector_rank_decay: 0.8         # D 시도 3: 벡터 시작 노드 가중치 = 코사인 × 0.8^순위(순위 0부터). 1.0 = 감쇠 없음
   vector_starts: 10              # 모든 노드 종류에 대한 벡터 상위 N(필터 없음)
   no_expand_labels: [Law, AdminRule]   # 도달해도 그 너머로 넓히지 않음(시작 노드면 expand_law_start)
   expand_law_start: false
