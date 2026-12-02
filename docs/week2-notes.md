@@ -225,12 +225,15 @@ main 합산 1위는 graph이고 현재 값(`vector`)보다 27건 높아 3건 이
 `scripts/backup_manifest.py` 세트 `3` · `norm` + 테스트. 그래프 동결 값은 `docs/neo4j-dump.md`. 정규화 위치 `before_route`, `answer.retrieval` `graph`는 `configs/pipeline.yaml`(해시는 D5 오전 동결 항목).
 
 **순서(G):**
-1. 전체 `pytest` 통과 · 모든 변경 커밋(작업 트리 깨끗). 동결 뒤에는 `eval/*.py` · `normalize.py` · `normalize.md` · `prefill_normalize.py` · 프롬프트 · test 설정 · `ingredient_ko.tsv` · `docs/finetune-data.md`를 고치지 않는다(고치면 가드가 막고, 필요하면 AMENDMENTS에 먼저 적는다).
-2. 사용자가 초안 문구를 확정하고 `python eval/prereg.py amend --kind rule …`(초안 파일의 명령)로 항목 16을 기록 → `eval/AMENDMENTS.md` 커밋. **기록 전에 항목 수가 15인지 확인**하고(`python -c "import sys; sys.path.insert(0,'eval'); import prereg; print(len(prereg.amendments_entries()))"`), 기록 직후 출력된 `"id"`가 16인지 본다(어긋나면 세 test 설정의 `frozen_amendment`와 초안 번호를 고치고 다시 커밋).
+1. 준비물 커밋 `56a3cad`(2026-12-02). pytest 558 통과 · 1 건너뜀(12-02 재확인 값, F 보고와 같음, 12-03 G0-0에서 다시 확인). 12-03 저녁에는 초안 `docs/amend-draft-d4-freeze-20261203.md`의 기록 직전 게이트 G0(0 pytest · 1 clean · 2 항목 수 · 3 `--freeze-hashes` 대조 · 4 finetune-data · 정답 JSON · dump 대조 · 5 `prereg.py check`)를 돌리고, 실패하면 초안의 분기 (a) · (b1) · (b2)를 따른다. 동결 뒤에는 `eval/*.py` · `normalize.py` · `normalize.md` · `prefill_normalize.py` · 프롬프트 · test 설정 · `ingredient_ko.tsv` · `docs/finetune-data.md`를 고치지 않는다(고치면 가드가 막고, 필요하면 AMENDMENTS에 먼저 적는다).
+2. G0 통과 뒤, 사용자가 초안 문구를 확정하고 `python eval/prereg.py amend --kind rule …`(초안 파일의 명령)로 항목 16을 기록 → `eval/AMENDMENTS.md` 커밋. **기록 전에 항목 수가 15인지 확인**하고(`python -c "import sys; sys.path.insert(0,'eval'); import prereg; print(len(prereg.amendments_entries()))"`), 기록 직후 출력된 `"id"`가 16인지 본다(어긋나면 초안 분기 (a): 세 test 설정의 `frozen_amendment` · 초안 번호 · `docs/finetune-data.md` 52행 번호와 블록 (7) 해시까지 고치고 다시 커밋). 기록 뒤 확인 1~2(초안 "기록 뒤 확인").
 3. 4B 서버(8082) 확인(`/props`의 모델 파일이 4B Q4_K_M) → `python scripts/prefill_normalize.py --config configs/run/t2c_4b_test.yaml --task cypher --split test`(폴백 건수 · id는 보고만, 서버 오류가 있을 때만 중단).
 4. `python scripts/prefill_normalize.py --verify-config configs/run/t2c_4b_test.yaml configs/run/t2c_8b_test.yaml --split test` → CacheMiss 0.
-5. 백업 목록(읽기만, 외장 복사는 병행): `python scripts/backup_manifest.py make norm --tag 1203` · `python scripts/backup_manifest.py make 3 --tag d4`(**항상 `--tag`**: 태그 없는 `make`는 기존 목록을 덮어쓴다). `verify`에도 같은 태그.
-6. `git status --porcelain` 비어 있음 확인 → ④ 4B 주장 행 → ⑤ 4B `_raw` 보조 행 → ⑥ 서버를 8B로 교체 → 8B 행. 각 단계 사이에 저장소 clean 확인.
+5. 백업 목록(읽기만, 외장 복사는 병행, 세트 `3`은 AMENDMENTS를 담으므로 항목 16 커밋 뒤에 만든다): `python scripts/backup_manifest.py make norm --tag 1203` · `python scripts/backup_manifest.py make 3 --tag d4`(**항상 `--tag`**: 태그 없는 `make`는 기존 목록을 덮어쓴다). `verify`에도 같은 태그.
+6. `git status --porcelain` 비어 있음 확인 → ④ 4B 주장 행 → ⑤ 4B `_raw` 보조 행 → ⑥ 서버를 8B로 교체 → 8B 행. 각 단계 사이에 저장소 clean 확인. 8B 행 시작 시각과 예상 종료 시각(시작 + 약 8시간)을 적어 둔다(D5 오전 일정의 시작점).
 - **밤 동안 저장소에 쓰지 않는다**(문서 포함: `git status --porcelain`이 test 실행마다 검사된다). 쓴 것은 ④ 전에 커밋한다. `data/cache/normalize`는 ④ 시작 뒤에 고치거나 지우지 않는다.
 - 미완 파일(E의 `subgraph.py` 등)은 아직 만들지 않았다. 생기면 동결 전에 커밋하거나 `git stash -u`(새 파일 포함)로 치운다.
 - **D5(12-04) 오전:** `pipeline.yaml` · `route.md` · 답변 프롬프트 해시 동결 항목 기록, `normalize_position`이 `before_route`인지, `answer.retrieval`이 `graph`인지 확인, OpenAI 한도 확인, retrieval · answer test 사전 채움 뒤 `make norm --tag 1204`.
+  - 다음 동결 항목은 17이다. 기록 전에 항목 수가 16인지 확인한다(D4와 같은 번호 의존).
+  - 8B 행이 끝나기 전에는 AMENDMENTS 17 기록 · 커밋을 하지 않는다(test 가드는 실행 시작 때만 `git status`를 보지만, 밤 동안 쓰지 않는다는 규칙을 이어 간다).
+  - D5 오전 동결(`pipeline.yaml` · `route.md` · 답변 프롬프트)이 retrieval · answer test 사전 채움보다 먼저다. 그래서 8B 예상 종료 시각이 D5 일정의 시작점이 되고, 늦어지면 D5 일정을 그만큼 민다.

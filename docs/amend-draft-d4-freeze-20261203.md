@@ -2,11 +2,31 @@
 
 - 계기: PREREG 4-7 "2주차 D4 저녁(첫 test 실행 전)". `eval/run.py`의 test 가드(`freeze_hashes`)는 아래 해시가 모두 한 AMENDMENTS 항목에 있고 작업 트리가 깨끗할 때만 test를 돌린다.
   세 test 설정(`configs/run/t2c_4b_test.yaml` · `t2c_8b_test.yaml` · `t2c_4b_test_raw.yaml`)은 이미 `frozen_amendment: 16`을 담고 있다(그 줄은 설정 해시에서 빠진다).
-- 기록 조건: 이 초안 · 설정 · finetune-data.md · 코드를 커밋해 작업 트리가 깨끗한 뒤에 기록한다. 기록 전에 아래 블록을 사용자가 확정한다. 기록 뒤 `eval/AMENDMENTS.md`를 커밋한다.
+- 기록 조건: 준비물(이 초안 · 세 설정 · finetune-data.md · 코드)은 `56a3cad`로 커밋됨(2026-12-02). 이 문서를 포함해 이후 고친 것은 다시 커밋한 뒤 기록한다. 기록 전에 아래 블록을 사용자가 확정하고 아래 G0를 모두 통과해야 한다. 기록 뒤 `eval/AMENDMENTS.md`를 커밋한다.
 - 기록: `python eval/prereg.py amend --kind rule --content "<아래 한 줄>" --files configs/prompts/fewshot_examples.yaml configs/prompts/normalize.md configs/prompts/text2cypher.md configs/prompts/text2cypher_head.md data/aliases/ingredient_ko.tsv data/runs/gold/t2c_gold_v1-r1.json docs/finetune-data.md eval/cypher_exec.py eval/run.py eval/score.py eval/score_cypher.py eval/stats.py mfds/pipeline/normalize.py scripts/prefill_normalize.py`
   (`--files`는 해시를 `new_hashes`에 전체 값으로 남긴다. 설정 해시는 `config_sha256`(frozen_amendment 줄 제외)이라 본문에 12자로 적는다.)
-- 항목 번호 16은 지금 항목 수 15에서 온 값이다(`id = 항목 수 + 1`, 2026-12-03 확인: id 1~15 연속 · 사슬 정상 · `eval/AMENDMENTS.md` 커밋됨). 다른 항목이 먼저 들어가면 세 설정의 `frozen_amendment`를 그 번호로 바꾸고 이 초안의 번호도 고친다(설정을 바꾸면 커밋 · 해시 대조를 다시 한다).
+- 항목 번호 16은 지금 항목 수 15에서 온 값이다(`id = 항목 수 + 1`, 2026-12-02 확인(`56a3cad` 기준): id 1~15 연속 · `prereg.py check` 통과 · `eval/AMENDMENTS.md` 커밋됨). 12-03 확인은 아래 G0-2에서 다시 한다. 다른 항목이 먼저 들어가면 아래 분기 (a)를 따른다(설정만이 아니라 `docs/finetune-data.md`의 번호와 블록 (7) 해시도 바뀐다).
   기록 직전 확인: `python -c "import sys; sys.path.insert(0,'eval'); import prereg; print(len(prereg.amendments_entries()))"`가 15여야 한다. 기록 직후 `amend`가 출력하는 `"id"`가 16이어야 한다. 번호가 어긋나면 test 가드가 "AMENDMENTS 항목 N이 없다" 또는 "해시가 없음"으로 멈추므로(조용히 통과하지 않음) 밤 실행 전 `--freeze-hashes`로 대조하면 잡힌다.
+
+## 기록 직전 게이트(G0)
+
+`conda activate mfds-graphrag` 상태에서 저장소 루트에서 돌린다. 하나라도 실패하면 기록하지 않는다. "블록"은 아래 "`## 항목 N 기록할 문구`" 절 아래 첫 코드 펜스의 내용이다. 블록 안 숫자를 기대값으로 쓰고, 이 절에는 기대 해시를 고정하지 않는다(분기로 블록을 고친 뒤 다시 돌려도 꼬이지 않게).
+
+0. `pytest -q` 통과(통과 · 건너뜀 수를 적는다).
+1. `git status --porcelain` 출력 없음.
+2. 항목 수 = 블록 번호 − 1(지금은 15): `python -c "import sys; sys.path.insert(0,'eval'); import prereg; print(len(prereg.amendments_entries()))"`. 다르면 분기 (a).
+3. 세 설정의 `--freeze-hashes` 값 앞 12자가 모두 블록에 있음(가드 대상 코드 · 프롬프트 · 정규화 파일 · 설정의 드리프트를 잡는다). 빠지면 분기 (b1).
+   `python -c "import re,subprocess,sys; q=chr(96)*3; t=open('docs/amend-draft-d4-freeze-20261203.md',encoding='utf-8').read(); b=re.search(r'^## 항목 \d+ 기록할 문구\n.*?'+q+r'\n(.*?)\n'+q,t,re.S|re.M).group(1); cs=['configs/run/t2c_4b_test.yaml','configs/run/t2c_8b_test.yaml','configs/run/t2c_4b_test_raw.yaml']; m=[(c,l.split()[0]) for c in cs for l in subprocess.run([sys.executable,'eval/run.py','--config',c,'--freeze-hashes'],capture_output=True,text=True,check=True).stdout.splitlines() if l.strip() and l.split()[1][:12] not in b]; print('G0-3 missing:',m or 0); sys.exit(1 if m else 0)"`
+4. 가드 밖 파일(블록에만 있고 git · 가드로 안 보임)이 블록 값과 같음. `finetune-data.md`는 블록 (7)에 앞 12자, 정답 JSON(`.gitignore:30`)과 dump(`.gitignore:6`)는 블록 (1)에 64자 전체 · 쉼표 표기 바이트 수(`f"{n:,}바이트"`)로 찾는다. `finetune-data.md`가 다르면 분기 (b1), 정답 JSON이나 dump가 다르면 분기 (b2).
+   `python -c "import re,sys,pathlib; sys.path.insert(0,'eval'); import prereg; P=pathlib.Path; q=chr(96)*3; t=open('docs/amend-draft-d4-freeze-20261203.md',encoding='utf-8').read(); b=re.search(r'^## 항목 \d+ 기록할 문구\n.*?'+q+r'\n(.*?)\n'+q,t,re.S|re.M).group(1); s1=b.split(' (2) ')[0]; s7=b.split(' (7) ')[1]; d=P('data/neo4j/backups/d4freeze/neo4j.dump'); r={'finetune(7)':prereg.sha256(P('docs/finetune-data.md'))[:12] in s7,'gold(1)':prereg.sha256(P('data/runs/gold/t2c_gold_v1-r1.json')) in s1,'dump_size(1)':f'{d.stat().st_size:,}바이트' in s1,'dump_sha(1)':prereg.sha256(d) in s1}; print('G0-4',r); sys.exit(0 if all(r.values()) else 1)"`
+   모델 gguf(4B `6c80e5d6c692` · 8B `d98cdcbd03e1`, AMENDMENTS 11 값)는 가드 meta에 기록되고 백업 세트 `3`의 verify로 확인하므로 G0에 넣지 않는다.
+5. `python eval/prereg.py check` 통과.
+- 손으로 `Get-FileHash`로 대조하지 않는다. 텍스트 파일은 LF로 맞춰 재야 해서(`prereg.sha256`) 작업 사본이 CRLF인 파일(예: `eval/score.py`)은 값이 다르게 나온다.
+
+분기(N = G0-2에서 읽은 항목 수 + 1):
+- (a) 번호가 어긋남(항목 수 ≠ 블록 번호 − 1): 세 test 설정의 `frozen_amendment`와 이 초안 안의 모든 16(제목 · 4행 · 8~9행 · 절 제목 · 기록 뒤 확인의 id)을 N으로, 기대값으로 쓴 15(9행 · G0-2)를 N−1로 고친다(8행의 "12-02 확인: id 1~15 연속"은 사실 기록이라 두고 "12-03 G0에서 N−1 확인"을 덧붙인다). `docs/week2-notes.md` "12-03 저녁 동결" 절 안의 16 · 15도 N · N−1로, D5 항목의 17 · 16도 N+1 · N으로 고친다(해시 대상 아님, 절 안을 검색해 찾는다). `docs/finetune-data.md` 52행의 "AMENDMENTS 16"도 N으로 고치고, 이 파일 해시가 바뀌므로 블록 (7)의 해시를 새 `prereg.sha256` 앞 12자로 갱신한다. 설정 해시는 `frozen_amendment` 줄을 빼고 재므로 블록 (6)은 그대로다. 커밋하고 G0를 처음부터 다시 한다.
+- (b1) 코드 · 프롬프트 · 설정 · `finetune-data.md` 해시가 어긋남: 바뀐 파일의 새 해시로 블록 (2)~(7)의 해당 값을 고친다. 커밋하고, 무엇이 왜 바뀌었는지 사용자에게 알린 뒤 G0를 처음부터 다시 한다.
+- (b2) dump 또는 정답 JSON이 어긋남: 기록을 중단하고 사용자 판단을 받는다. 숫자만 고쳐 쓰지 않는다(그래프나 정답이 바뀐 것이라 블록 (1)의 그래프 결과 · 내용 해시, 노드 · 엣지 수, 천장 불일치 0, 제약 · 인덱스 수, check 결과가 모두 무효).
 
 ## 항목 16 기록할 문구
 
@@ -15,6 +35,6 @@
 ```
 
 ## 기록 뒤 확인
-1. `python eval/run.py --config configs/run/t2c_4b_test.yaml --freeze-hashes`의 모든 값 앞 12자가 새 항목에 있는지(각 설정 세 개).
+1. `amend` 출력의 `"id"`가 16(분기 (a)를 탔으면 N)이고, `python eval/run.py --config configs/run/t2c_4b_test.yaml --freeze-hashes`의 모든 값 앞 12자가 새 항목에 있는지(각 설정 세 개).
 2. `git status --porcelain`이 비어 있음(AMENDMENTS.md 커밋 포함).
-3. `python scripts/prefill_normalize.py --verify-config configs/run/t2c_4b_test.yaml configs/run/t2c_8b_test.yaml --split test` CacheMiss 0(사전 채움 뒤).
+3. (사전 채움 뒤) `python scripts/prefill_normalize.py --verify-config configs/run/t2c_4b_test.yaml configs/run/t2c_8b_test.yaml --split test` CacheMiss 0.
