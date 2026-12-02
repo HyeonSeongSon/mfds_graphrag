@@ -10,7 +10,7 @@ answer:
   retrieval: vector   # 최소 answer의 기본 검색 방식(graph · hybrid가 생기면 결정 전까지 정한다)
 snapshot: data/raw/20261105   # refs.LawDict(법령명 · 약칭) 원천, 평가셋 생성과 같음
 graph:
-  hops: 2
+  hops: 3
   vector_starts: 10              # 모든 노드 종류에 대한 벡터 상위 N(필터 없음)
   no_expand_labels: [Law, AdminRule]   # 도달해도 그 너머로 넓히지 않음(시작 노드면 expand_law_start)
   expand_law_start: false
