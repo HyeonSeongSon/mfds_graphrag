@@ -1,0 +1,18 @@
+# D 시도용 hybrid 검색 dev 실행 + 질의 정규화 켬(구어체 문항에만 적용, 캐시만 사용: 미스면 새로 만들지 않고 멈춘다). Neo4j · 임베딩 서버 필요.
+task: retrieval
+system: hybrid
+backend: local
+embed_server: http://127.0.0.1:8083
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: true
+hash_files:
+  - configs/pipeline.yaml
+  - mfds/pipeline/graph.py
+  - mfds/pipeline/retrieve.py
+  - configs/prompts/normalize.md
+  - mfds/pipeline/normalize.py
+  - data/aliases/ingredient_ko.tsv

@@ -1,0 +1,9 @@
+# D 시도용 graph 검색 dev 실행(main + 정규화 없음). Neo4j · 임베딩 서버 필요. 설정 값은 configs/pipeline.yaml이고 시도마다 커밋해 git_commit으로 식별한다(docs/week2-notes.md D 기준).
+task: retrieval
+system: graph
+backend: local
+embed_server: http://127.0.0.1:8083
+hash_files:
+  - configs/pipeline.yaml
+  - mfds/pipeline/graph.py
+  - mfds/pipeline/retrieve.py
