@@ -1,0 +1,22 @@
+# 정규화 위치 비교용 최소 answer(경로 분류 + vector 상위 5 인용), 구어체 dev. normalize_position은 이 config가 configs/pipeline.yaml 값을 덮어쓴다.
+# 비교하는 동안 route.md · route.py를 고치지 않는다(hash_files로 시작 시점 해시를 meta에 남김).
+task: answer
+system: answer
+backend: local
+server: http://127.0.0.1:8082
+embed_server: http://127.0.0.1:8083
+model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
+prompt_file: configs/prompts/route.md
+normalize_position: before_route
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: false
+hash_files:
+  - configs/prompts/route.md
+  - mfds/pipeline/route.py
+  - configs/prompts/normalize.md
+  - mfds/pipeline/normalize.py
+  - data/aliases/ingredient_ko.tsv

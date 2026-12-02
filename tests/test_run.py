@@ -191,6 +191,11 @@ def fake_module(monkeypatch, name: str, **attrs):
     for k, v in attrs.items():
         setattr(m, k, v)
     monkeypatch.setitem(sys.modules, name, m)
+    # `from pkg import mod`는 패키지 속성을 먼저 보므로, 진짜 모듈이 이미 import돼 있으면 그 속성도 가짜로 바꾼다
+    import importlib
+    parent, _, child = name.rpartition(".")
+    if parent:
+        monkeypatch.setattr(importlib.import_module(parent), child, m, raising=False)
     return m
 
 

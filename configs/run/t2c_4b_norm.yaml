@@ -1,0 +1,18 @@
+# Text2Cypher dev 실행 + 질의 정규화 켬(정규화 켤지 말지 기준 `docs/week2-notes.md`의 켬 행). 정규화는 4B(8082)가 하고 캐시에 남긴다.
+# 정규화 모델 파일 해시는 4B Q4 GGUF의 sha256 64자 전체(AMENDMENTS 11 · 끔 기준 행 meta의 model_file_sha256과 같음).
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
+prompt_file: configs/prompts/text2cypher.md
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: false
+hash_files:
+  - configs/prompts/normalize.md
+  - mfds/pipeline/normalize.py
+  - data/aliases/ingredient_ko.tsv

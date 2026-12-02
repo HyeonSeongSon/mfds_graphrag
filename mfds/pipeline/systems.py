@@ -125,9 +125,32 @@ def _retrieve_fn(ctx):
                                    retrieve.to_units(graph_ranked(t, ctx)[0])], p["hybrid"]["rrf_k"])
 
 
+POSITIONS = ("none", "before_route", "after_route")
+
+
+def effective_position(cfg: dict, pcfg: dict) -> str:
+    """정규화 위치: config의 `normalize_position`(비교용 · 보조 raw 행)이 `configs/pipeline.yaml` 값보다 먼저다."""
+    return cfg.get("normalize_position", pcfg.get("normalize_position", "none"))
+
+
+def check_normalization(cfg: dict, pcfg: dict) -> str:
+    """`normalize_position`과 `query_normalizer`는 독립 설정이라 어긋날 수 있다(위치가 `none`인데 정규화가 켜져 있으면 조용히
+    `before_route`처럼 동작한다). 위치가 `none`이면 `query_normalizer`가 없어야 하고, 아니면 있어야 한다. 어긋나면 `ValueError`
+    (`infra` 아님 → 실행이 터져서 고친다). 유효한 위치를 돌려준다."""
+    pos = effective_position(cfg, pcfg)
+    if pos not in POSITIONS:
+        raise ValueError(f"normalize_position {pos!r}은 {POSITIONS} 중 하나여야 한다")
+    has = bool(cfg.get("query_normalizer"))
+    if (pos == "none") == has:
+        raise ValueError(f"normalize_position={pos}인데 query_normalizer가 {'있다' if has else '없다'}"
+                         " (none이면 없어야 하고 before_route · after_route이면 있어야 한다)")
+    return pos
+
+
 def answer(item: dict, text: str, ctx, task: str) -> dict:
     from mfds.pipeline import answer as A
+    pcfg = {**_pipeline(ctx), "normalize_position": check_normalization(ctx.cfg, _pipeline(ctx))}
     prompt = ctx.cache.setdefault("route_prompt", (retrieve.ROOT / ctx.cfg["prompt_file"]).read_text(encoding="utf-8"))
     normalized, extra = _input(item, text, ctx)
-    rec = A.run(item, text, normalized, ctx, _retrieve_fn(ctx), prompt, _pipeline(ctx))
+    rec = A.run(item, text, normalized, ctx, _retrieve_fn(ctx), prompt, pcfg)
     return {**rec, **extra}
