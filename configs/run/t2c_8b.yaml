@@ -1,0 +1,7 @@
+# Text2Cypher dev 실행(8B Q4 + 4B와 같은 few-shot 8개, -ngl은 scripts/serve_llama.ps1 -Model 8b). test용은 12-03 저녁 동결 때 별도 config.
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-8b/Qwen3-8B-Q4_K_M.gguf
+prompt_file: configs/prompts/text2cypher.md

@@ -1,0 +1,5 @@
+# 그래프 검색 dev 실행(Neo4j · 임베딩 서버 필요)
+task: retrieval
+system: graph
+backend: local
+embed_server: http://127.0.0.1:8083

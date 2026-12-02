@@ -1,0 +1,5 @@
+# 벡터 검색 dev 실행(임베딩 서버 scripts/embed_server.py 필요, 질의 벡터는 디스크 캐시)
+task: retrieval
+system: vector
+backend: local
+embed_server: http://127.0.0.1:8083

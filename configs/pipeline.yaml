@@ -1,0 +1,17 @@
+# 파이프라인 검색 상수(2주차 D3 초안). 동결 뒤 바꾸면 세 방식을 모두 다시 돌린다. 이 파일의 해시는 D5 오전 동결 항목에 기록한다.
+# 정규화 위치(normalize_position) 값은 12-03 저녁 동결 항목에 따로 적는다(none | before_route | after_route).
+normalize_position: none
+embed_server: http://127.0.0.1:8083
+vector:
+  k: 20            # 행 상위 k(별표 청크는 별표 uid로 합침) → 조문 단위 변환 → 앞 5개를 채점
+hybrid:
+  rrf_k: 60        # RRF(vector · graph 두 목록을 조문 단위로 바꾼 뒤 결합)
+answer:
+  retrieval: vector   # 최소 answer의 기본 검색 방식(graph · hybrid가 생기면 결정 전까지 정한다)
+snapshot: data/raw/20261105   # refs.LawDict(법령명 · 약칭) 원천, 평가셋 생성과 같음
+graph:
+  hops: 2
+  vector_starts: 10              # 모든 노드 종류에 대한 벡터 상위 N(필터 없음)
+  no_expand_labels: [Law, AdminRule]   # 도달해도 그 너머로 넓히지 않음(시작 노드면 expand_law_start)
+  expand_law_start: false
+  weights: {article: 1.0, law: 0.5, ingredient: 1.0}   # 벡터 시작 노드는 코사인 점수가 가중치
