@@ -187,3 +187,15 @@ PREREG 4-2-1이 구어체 주장 행 입력을 dev로 정하라고 하므로 위
 - **독립 유지:** 각 시도는 기준선 `pipeline.yaml`에서 시작한다. 시도를 돌린 뒤 다음 시도 전에 `pipeline.yaml`의 시도 값을 기준선(`hops: 2`, 새 키 기본값)으로 되돌려 커밋하고, `git diff 29e07c0 -- configs/pipeline.yaml`에 그 시도 외 변경이 없음을 확인한 뒤 돌린다(코드 변경은 기본값 동치 테스트가 보장). 기준선 행은 `git_commit 29e07c0`, `git_dirty 2`로 돌았고, 현재 `graph.py` · `retrieve.py` · `pipeline.yaml`은 `29e07c0`과 같다(`git diff` 비어 있음). 다만 당시 dirty 2건의 내용은 확인하지 못했다(그 시점 작업 트리 상태는 meta에 남지 않는다). 기준선 재현이 필요하면 `29e07c0`의 코드로 `scripts/d_eval.py` 표를 다시 낼 수 있다.
 - **시도용 config:** `configs/run/{graph,hybrid}_d.yaml`(main), `{graph,hybrid}_norm_d.yaml`(구어체, 정규화 켬, `normalizer_cache_only: true`: 캐시 미스면 새로 만들지 않고 멈춘다. 4B가 아닌 모델이 떠 있을 때 잘못된 정규화 문장이 캐시에 들어가는 일을 막는다). 기준선 행의 config(`graph.yaml` · `graph_norm.yaml` 등)와 해시가 충돌하지 않는다. vector는 그래프 변경과 무관하므로 기준선 행(`data/runs/d0`)을 그대로 쓴다.
 - **시간 점검:** 시도 1은 먼저 `--limit 5`로 실행 시간을 재서 133 + 133문항이 상한 안에 들어오는지 본다(3홉 BFS는 허브에서 그래프 큰 부분을 시작 노드마다 훑을 수 있다). 지금은 문항당 약 0.02초다.
+
+## 그래프 검색 개선 시도 결과 (D4, 위 기준대로)
+기준선: main 80/133, 구어체(켬) 69/133. 행은 `data/runs/d1*`(git 밖), 표는 `python scripts/d_eval.py data/runs/d1 graph`로 낸다.
+
+| 시도 | 변경(`pipeline.yaml`) | 커밋 | main T1/T2/T3/M1/M2/M3/T7 → 합산 | 구어체 합산 | 채택 |
+|---|---|---|---|---|---|
+| 기준선 | `hops: 2` | 29e07c0 | 10/22/16/5/4/8/15 → **80** | **69** | — |
+| 1 | `hops: 3` | 6be6499 (`git_dirty 0`, `hash_files` 기록) | 10/22/15/4/4/8/16 → **79** (−1) | **69** (0) | 아니오: (a) 85 이상에 −6 모자람 |
+
+- 시도 1 유형별 증감(main): T3 −1 · M1 −1 · T7 +1, 나머지 0. 구어체: T3 +1 · M2 −1, 나머지 0. 어느 유형도 3건 이상 나빠지지 않아 (c)에 걸리지 않는다.
+- 해석(검증하지 않음): 12-02 원인 분석에서 3홉에야 닿는 것으로 센 T1 12건이 3홉을 열어도 앞 5개에 들지 못했다. 거리 감쇠 `1/(1+d)`에서 3홉 기여는 1/4이라 닿아도 순위 밖일 가능성이 크다. 이 해석은 이번 행으로 확인하지 못했고 시도 2 · 3의 결과와 함께 본다.
+- 새 키 `graph.hub_exponent`(기본 0) · `graph.vector_rank_decay`(기본 1.0)를 `graph.py` · `systems.py`에 구현했고, 기본값에서 main dev 147 레코드의 `ranked`가 `data/runs/d0/graph_main.jsonl`과 모두 같은 것을 확인했다(기본값 동치 테스트도 추가).

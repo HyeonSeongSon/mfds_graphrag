@@ -79,10 +79,11 @@ def graph_ranked(text: str, ctx) -> tuple[list[str], dict]:
     for u, kind in g.law_article_starts(text, _resolver(ctx)):
         starts.append((u, kind, w[kind]))
     starts += [(u, "ingredient", w["ingredient"]) for u in g.ingredient_starts(text)]
-    for u, sc, lab in vector_ranked(text, ctx, all_kinds=True)[:p["vector_starts"]]:
-        starts.append((u, _start_kind(lab), max(sc, 0.0)))
+    decay = p.get("vector_rank_decay", 1.0)       # 벡터 시작 노드 가중치 = 코사인 × decay^순위(순위 0부터). 1.0 = 감쇠 없음
+    for rank, (u, sc, lab) in enumerate(vector_ranked(text, ctx, all_kinds=True)[:p["vector_starts"]]):
+        starts.append((u, _start_kind(lab), max(sc, 0.0) * decay ** rank))
     hits, _ = g.expand(starts, hops=p["hops"], no_expand_labels=frozenset(p["no_expand_labels"]),
-                       expand_law_start=p["expand_law_start"])
+                       expand_law_start=p["expand_law_start"], hub_exponent=p.get("hub_exponent", 0.0))
     attr, seen = [], set()
     for u, _s, kind in hits:
         a = retrieve.article_unit(u)

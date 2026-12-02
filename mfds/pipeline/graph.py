@@ -6,7 +6,8 @@
   ③ `vector:<라벨>`: 모든 노드 종류에 대한 벡터 상위 N(필터 없음, PLAN B2). 라벨이 Case · Disposition이면 `case_disposition`으로 묶어 적는다.
 확장: 구법 참조(`historical`) 엣지는 처음부터 뺀다. 방향은 양쪽. `no_expand_labels`(기본 Law · AdminRule)는 도달해도 그 너머로 넓히지 않는다
 (법령 하나가 수백 조문을 거느려 넘치기 때문. 시작 노드면 한 홉만 넓힌다는 설정은 `expand_law_start`).
-점수 = Σ 시작 노드 가중치 / (1 + 거리). 순위 목록은 근거 종류 노드만(Article · Paragraph · Annex · AdminArticle · DurRule).
+점수 = Σ 시작 노드 가중치 / (1 + 거리). `hub_exponent`가 0보다 크면 확장으로 도달한 기여(거리 ≥ 1)를 max(1, 차수)^hub_exponent로 나눈다
+(차수 = 구조 엣지를 뺀 이웃 노드 수, 시작 노드 자신의 거리 0 기여는 감점하지 않는다. 기본 0 = 감점 없음). 순위 목록은 근거 종류 노드만(Article · Paragraph · Annex · AdminArticle · DurRule).
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from mfds.pipeline.vector import EVIDENCE
 
 ROOT = Path(__file__).resolve().parents[2]
 CASE_DISP = {"Case", "Disposition"}
+STRUCTURAL = frozenset({"HAS_ARTICLE", "HAS_PARAGRAPH", "HAS_ITEM", "HAS_ANNEX"})   # 허브 차수에서 뺀다(구조 엣지)
 
 
 def read_ko_dict(path: Path | None = None) -> dict[str, set[str]]:
@@ -101,8 +103,15 @@ class GraphData:
 
     # ------------------------------------------------------------ 확장
 
+    def degree(self, u: str) -> int:
+        """허브 차수: 구조 엣지(STRUCTURAL)를 뺀 이웃 노드의 중복 제거 개수."""
+        cache = self.__dict__.setdefault("_deg", {})
+        if u not in cache:
+            cache[u] = len({v for v, t in self.adj.get(u, ()) if t not in STRUCTURAL})
+        return cache[u]
+
     def expand(self, starts: list[tuple[str, str, float]], hops: int = 2, no_expand_labels: frozenset[str] = frozenset({"Law", "AdminRule"}),
-               expand_law_start: bool = False) -> tuple[list[tuple[str, float, str]], dict]:
+               expand_law_start: bool = False, hub_exponent: float = 0.0) -> tuple[list[tuple[str, float, str]], dict]:
         """starts: (uid, 종류, 가중치). 반환: [(uid, 점수, 가장 크게 기여한 시작 종류)](근거 종류만, 점수 내림차순), 시작 종류 집계."""
         score: dict[str, float] = defaultdict(float)
         best: dict[str, tuple[float, str]] = {}
@@ -125,6 +134,8 @@ class GraphData:
             for v, d in dist.items():
                 if self.labels[v] in EVIDENCE:
                     c = w / (1 + d)
+                    if hub_exponent and d >= 1:
+                        c /= max(1, self.degree(v)) ** hub_exponent
                     score[v] += c
                     if v not in best or c > best[v][0]:
                         best[v] = (c, kind)
