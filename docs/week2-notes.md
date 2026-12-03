@@ -240,7 +240,7 @@ main 합산 1위는 graph이고 현재 값(`vector`)보다 27건 높아 3건 이
 3. 4B 서버(8082) 확인(`/props`의 모델 파일이 4B Q4_K_M) → `python scripts/prefill_normalize.py --config configs/run/t2c_4b_test.yaml --task cypher --split test`(폴백 건수 · id는 보고만, 서버 오류가 있을 때만 중단).
 4. `python scripts/prefill_normalize.py --verify-config configs/run/t2c_4b_test.yaml configs/run/t2c_8b_test.yaml --split test` → CacheMiss 0.
 5. 백업 목록(읽기만, 외장 복사는 병행, 세트 `3`은 AMENDMENTS를 담으므로 항목 16 커밋 뒤에 만든다): `python scripts/backup_manifest.py make norm --tag 1203` · `python scripts/backup_manifest.py make 3 --tag d4`(**항상 `--tag`**: 태그 없는 `make`는 기존 목록을 덮어쓴다). `verify`에도 같은 태그.
-6. `git status --porcelain` 비어 있음 확인 → ④ 4B 주장 행 → ⑤ 4B `_raw` 보조 행 → ⑥ 서버를 8B로 교체 → 8B 행. 각 단계 사이에 저장소 clean 확인. 8B 행 시작 시각과 예상 종료 시각(시작 + 약 8시간)을 적어 둔다(D5 오전 일정의 시작점).
+6. `git status --porcelain` 비어 있음 확인 → ④ 4B 주장 행 → ⑤ 4B `_raw` 보조 행 → ⑥ 서버를 8B로 교체 → 8B 행. 각 단계 사이에 저장소 clean 확인. 서버는 `scripts/serve_llama.ps1`(4B `-Model 4b`, 8B `-Model 8b`, `-Ngl`은 기본값 그대로)로 띄우고, 각 행 시작 때 서버 로그의 `n_ctx_slot` 8192와 GPU에 올린 층 수를 저장소 밖 메모에 적는다(AMENDMENTS 16 블록 (4), 아침에 결과 기록으로 옮김). 8B 행 시작 시각과 예상 종료 시각(시작 + 약 8시간)을 적어 둔다(D5 오전 일정의 시작점).
 - **밤 동안 저장소에 쓰지 않는다**(문서 포함: `git status --porcelain`이 test 실행마다 검사된다). 쓴 것은 ④ 전에 커밋한다. `data/cache/normalize`는 ④ 시작 뒤에 고치거나 지우지 않는다.
 - 미완 파일(E의 `subgraph.py` 등)은 12-03 낮에 만든다(서브그래프 · 답변 구현). 동결 전에 테스트가 통과하는 상태로 커밋하거나 `git stash -u`(새 파일 포함)로 치운다.
 - **D5(12-04) 오전:** `pipeline.yaml` · `route.md` · 답변 프롬프트 해시 동결 항목 기록, `normalize_position`이 `before_route`인지, `answer.retrieval`이 `graph`인지 확인, OpenAI 한도 확인, retrieval · answer test 사전 채움 뒤 `make norm --tag 1204`.
