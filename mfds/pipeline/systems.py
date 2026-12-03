@@ -112,11 +112,14 @@ def hybrid(item: dict, text: str, ctx, task: str) -> dict:
     return {"ranked": fused[:RANKED_MAX], "sources": sources, **info, **extra}
 
 
-# ---------------------------------------------------------------- 답변(최소판)
+# ---------------------------------------------------------------- 답변(PLAN B3)
 
 
 def _retrieve_fn(ctx):
-    kind = _pipeline(ctx)["answer"]["retrieval"]
+    """기본 검색 방식: config `retrieval`(D5 "검색 3종 × 4B 답변" 행)이 `pipeline.yaml answer.retrieval`보다 먼저다."""
+    kind = ctx.cfg.get("retrieval") or _pipeline(ctx)["answer"]["retrieval"]
+    if kind not in ("vector", "graph", "hybrid"):
+        raise ValueError(f"retrieval {kind!r}은 vector · graph · hybrid 중 하나여야 한다")
     if kind == "vector":
         return lambda t: [u for u, _, _ in vector_ranked(t, ctx)]
     if kind == "graph":
@@ -148,10 +151,36 @@ def check_normalization(cfg: dict, pcfg: dict) -> str:
     return pos
 
 
+def _prompt(ctx, key: str) -> str:
+    path = ctx.cfg.get(key)
+    if not path:
+        raise ValueError(f"답변 config에 {key}가 없다")
+    return ctx.cache.setdefault(("prompt", path), (retrieve.ROOT / path).read_text(encoding="utf-8"))
+
+
+def _chunk_pick(ctx, text: str):
+    """별표 청크 선택: 검색과 같은 질의 텍스트의 벡터(embed_query 디스크 캐시)로 그 별표의 청크 중 가장 가까운 번호."""
+    def pick(uid: str, n_chunks: int) -> int:
+        p, idx = _pipeline(ctx), _index(ctx)
+        q = embed_query(text, prefix=idx.query_prefix, revision=idx.revision,
+                        server=ctx.cfg.get("embed_server") or p["embed_server"])
+        for no, _sc in idx.chunk_scores(q, uid):
+            if 0 <= no < n_chunks:
+                return no
+        return 0
+    return pick
+
+
 def answer(item: dict, text: str, ctx, task: str) -> dict:
+    """`subgraph_files`가 있으면 파일 모드(정규화 · 경로 분류 · 검색 없음), 없으면 만드는 실행."""
     from mfds.pipeline import answer as A
+    if ctx.cfg.get("subgraph_files"):
+        if ctx.cfg.get("query_normalizer"):
+            raise ValueError("파일 모드(subgraph_files) config에는 query_normalizer를 두지 않는다(정규화는 만드는 실행에서 끝남)")
+        return A.run_from_file(item, text, ctx, _prompt(ctx, "answer_prompt_file"))
     pcfg = {**_pipeline(ctx), "normalize_position": check_normalization(ctx.cfg, _pipeline(ctx))}
-    prompt = ctx.cache.setdefault("route_prompt", (retrieve.ROOT / ctx.cfg["prompt_file"]).read_text(encoding="utf-8"))
+    prompts = {"route": _prompt(ctx, "prompt_file"), "answer": _prompt(ctx, "answer_prompt_file"),
+               "cypher": _prompt(ctx, "cypher_prompt_file")}
     normalized, extra = _input(item, text, ctx)
-    rec = A.run(item, text, normalized, ctx, _retrieve_fn(ctx), prompt, pcfg)
+    rec = A.run(item, text, normalized, ctx, _retrieve_fn(ctx), prompts, pcfg, chunk_pick=_chunk_pick(ctx, normalized))
     return {**rec, **extra}

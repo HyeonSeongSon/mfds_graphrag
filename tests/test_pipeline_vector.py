@@ -41,6 +41,27 @@ def test_vector_top_filters_evidence_kinds_and_folds_chunks() -> None:
     assert idx.query_prefix == "query: " and idx.revision == "rev"
 
 
+def test_chunk_ids_keep_top_and_score_chunks(tmp_path) -> None:
+    """`ids`(별표 청크 `uid#순번`)를 읽어도 top() 결과는 같고, chunk_scores가 청크 번호별 점수를 낸다."""
+    import json
+    base = make_index()
+    ids = ["disp:food:1", "art:1:5", "anx:1:1#0", "anx:1:1#1", "par:1:5:2", "case:9", "dur:pair:a:b"]
+    with_ids = VectorIndex(base.vectors, base.uids, base.labels, base.meta, ids=ids)
+    q = unit(1, 0, 0)
+    assert with_ids.top(q, k=10) == base.top(q, k=10)
+    got = with_ids.chunk_scores(q, "anx:1:1")
+    assert [n for n, _ in got] == [1, 0] and got[0][1] == pytest.approx(float(unit(0.85, 0.15, 0) @ q))
+    assert with_ids.chunk_scores(q, "anx:없음") == []
+    assert [n for n, _ in base.chunk_scores(q, "anx:1:1")] == [0, 0]  # ids 없는 메타: 청크 번호 0으로 대신
+    np.save(tmp_path / "t_index.npy", base.vectors)
+    (tmp_path / "t_index.json").write_text(json.dumps({"ids": ids, "uids": base.uids, "labels": base.labels,
+                                                       "query_prefix": "query: ", "revision": "rev"}), encoding="utf-8")
+    loaded = VectorIndex.load("t", tmp_path)
+    assert loaded.ids == ids and "ids" not in loaded.meta and loaded.top(q, k=10) == base.top(q, k=10)
+    with pytest.raises(ValueError):
+        VectorIndex(base.vectors, base.uids, base.labels, ids=ids[:2])
+
+
 def test_vector_top_k_larger_than_evidence_rows() -> None:
     idx = make_index()
     assert len(idx.top(unit(0, 1, 0), k=100)) == 4

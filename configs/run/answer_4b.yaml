@@ -1,4 +1,6 @@
-# 최소 answer(경로 분류 + 검색 상위 5 인용) dev 실행. prompt_file은 경로 분류 프롬프트(최소판), 답변 프롬프트는 P3 뒤에 answer.md로 바뀐다.
+# 답변 dev 실행(PLAN B3, 만드는 실행): 경로 분류 → 검색(cypher 경로는 Text2Cypher 결과를 앞에) → 서브그래프 → 답변 JSON.
+# prompt_file은 경로 분류 프롬프트(meta prompt_sha256), 답변 · Text2Cypher 프롬프트는 아래 키(해시는 hash_files).
+# 정규화 위치는 configs/pipeline.yaml(before_route)을 따른다. 정규화는 구어체 문항(orig_id)에만 적용된다.
 task: answer
 system: answer
 backend: local
@@ -6,3 +8,27 @@ server: http://127.0.0.1:8082
 embed_server: http://127.0.0.1:8083
 model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
 prompt_file: configs/prompts/route.md
+answer_prompt_file: configs/prompts/answer.md
+cypher_prompt_file: configs/prompts/text2cypher.md
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: false
+hash_files:
+  - configs/pipeline.yaml
+  - configs/prompts/answer.md
+  - configs/prompts/text2cypher.md
+  - configs/prompts/normalize.md
+  - data/aliases/ingredient_ko.tsv
+  - mfds/pipeline/answer.py
+  - mfds/pipeline/embed_client.py
+  - mfds/pipeline/graph.py
+  - mfds/pipeline/llm.py
+  - mfds/pipeline/normalize.py
+  - mfds/pipeline/retrieve.py
+  - mfds/pipeline/route.py
+  - mfds/pipeline/subgraph.py
+  - mfds/pipeline/systems.py
+  - mfds/pipeline/vector.py

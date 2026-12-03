@@ -1,0 +1,13 @@
+# 8B 답변 시간 실측 전용(파일 모드, dev 10문항). 12-04 8B 행(D4 밤 ⑥)이 끝난 직후 서버가 아직 8B일 때 돌린다:
+#   python eval/run.py --config configs/run/answer_8b_file_dev.yaml --split dev --set main --limit 10 --out data/runs/answer_8b_file_dev/dev10.jsonl
+# subgraph_files는 12-03 낮에 조정 중인 코드로 만든 dev 파일이다(시간 실측 전용, 3주차 양자화 dev 선별에 쓰지 않는다. 그쪽은 17 뒤 다시 만든 파일).
+# 파일 모드라 정규화 · 경로 분류 · 검색을 하지 않는다(query_normalizer 없음).
+task: answer
+system: answer
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-8b/Qwen3-8B-Q4_K_M.gguf
+prompt_file: configs/prompts/answer.md
+answer_prompt_file: configs/prompts/answer.md
+subgraph_files:
+  dev_main: data/runs/subgraph/day_1203/dev_main.jsonl

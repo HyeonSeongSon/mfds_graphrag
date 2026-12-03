@@ -18,18 +18,41 @@ EVIDENCE = frozenset({"Article", "Paragraph", "Annex", "AdminArticle", "DurRule"
 
 
 class VectorIndex:
-    def __init__(self, vectors: np.ndarray, uids: list[str], labels: list[str], meta: dict | None = None) -> None:
+    def __init__(self, vectors: np.ndarray, uids: list[str], labels: list[str], meta: dict | None = None,
+                 ids: list[str] | None = None) -> None:
+        """ids: 행별 벡터 id(별표 청크는 `uid#순번`, `scripts/embed_texts.py`). 없으면 uids로 대신한다(청크 번호 0)."""
         if not (len(vectors) == len(uids) == len(labels)):
             raise ValueError("색인 행 수가 uid · 라벨 수와 다름")
+        if ids is not None and len(ids) != len(uids):
+            raise ValueError("색인 행 수가 ids 수와 다름")
         self.vectors, self.uids, self.labels, self.meta = vectors, uids, labels, meta or {}
+        self.ids = list(ids) if ids is not None else list(uids)
         self.evidence = np.array([lab in EVIDENCE for lab in labels], dtype=bool)
+        self._rows: dict[str, list[tuple[int, int]]] | None = None
 
     @classmethod
     def load(cls, name: str = "eval", root: Path | None = None) -> "VectorIndex":
         d = (root or ROOT / "data" / "cache" / "embed")
         meta = json.loads((d / f"{name}_index.json").read_text(encoding="utf-8"))
         vec = np.load(d / f"{name}_index.npy")
-        return cls(vec, meta["uids"], meta["labels"], {k: v for k, v in meta.items() if k not in ("ids", "uids", "labels")})
+        return cls(vec, meta["uids"], meta["labels"], {k: v for k, v in meta.items() if k not in ("ids", "uids", "labels")},
+                   ids=meta.get("ids"))
+
+    def chunk_scores(self, q: np.ndarray, uid: str) -> list[tuple[int, float]]:
+        """한 노드(별표)의 청크별 코사인: [(청크 번호, 점수)](점수 내림차순, 동점은 번호 순). 색인에 없으면 []."""
+        if self._rows is None:
+            rows: dict[str, list[tuple[int, int]]] = {}
+            for i, (u, vid) in enumerate(zip(self.uids, self.ids)):
+                no = int(vid.rsplit("#", 1)[1]) if "#" in vid and vid.rsplit("#", 1)[1].isdigit() else 0
+                rows.setdefault(u, []).append((i, no))
+            self._rows = rows
+        got = self._rows.get(uid, [])
+        if not got:
+            return []
+        idx = np.array([i for i, _ in got])
+        s = self.vectors[idx] @ q.astype(self.vectors.dtype)
+        out = [(no, float(sc)) for (_, no), sc in zip(got, s)]
+        return sorted(out, key=lambda x: (-x[1], x[0]))
 
     @property
     def query_prefix(self) -> str:

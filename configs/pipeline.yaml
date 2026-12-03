@@ -8,6 +8,11 @@ hybrid:
   rrf_k: 60        # RRF(vector · graph 두 목록을 조문 단위로 바꾼 뒤 결합)
 answer:
   retrieval: graph   # D4 dev 결과로 정함(docs/week2-notes.md "그래프 검색 개선 시도 결과"): main · 구어체 합산 모두 graph가 1위
+subgraph:            # 답변용 서브그래프(PLAN B3, mfds/pipeline/subgraph.py). 글자 수 예산(서버 없이 결정적), max_chars는 dev /tokenize로 정함(최대 약 3천 토큰)
+  max_chars: 3900      # 질의 결과 줄 + 본문 + 이웃 줄 합계(줄바꿈 포함). 12-03 dev main 165: 글자당 Qwen 토큰 최대 0.777 → 3,900자 ≈ 최대 3,030토큰(4,500자에서는 최대 3,447토큰)
+  body_chars: 1500     # 근거 노드 하나의 본문(항 합계 · 별표 청크) 상한
+  neighbor_chars: 120  # 이웃 요약 줄의 본문 앞부분
+  per_kind: 3          # 근거 노드마다 관계 종류(상위 위임 · 하위 위임 · 근거 고시 · 상위 근거)별 이웃 수
 snapshot: data/raw/20261105   # refs.LawDict(법령명 · 약칭) 원천, 평가셋 생성과 같음
 graph:
   hops: 2
