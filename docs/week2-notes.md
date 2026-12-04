@@ -251,3 +251,41 @@ main 합산 1위는 graph이고 현재 값(`vector`)보다 27건 높아 3건 이
   - **17 · 18 해시 범위:** test 가드는 `freeze_hashes` 전체(config · prompt · CODE_FILES · `hash_files` 전부)를 본다. 17에는 4B 답변 test config(검색 3종 × main · 거절, graph 구어체 주장 행, raw 보조 행)와 검색 test config 각각의 `--freeze-hashes` 출력 전부를 적는다. 검색 test config의 `hash_files`에도 `vector.py` · `graph.py` · `systems.py` · `retrieve.py` · `embed_client.py` · `pipeline.yaml`을 넣는다. 답변 test config 이름에는 `test`를 넣고 `normalizer_*`는 D4와 같게, `normalize_position` 키는 쓰지 않는다(raw 보조 행만 `none`).
   - **순서:** config 확정 → 커밋 → `--freeze-hashes` → 초안(`docs/amend-draft-…`) · G0식 대조 → 항목 기록 → `frozen_amendment` → 커밋 → 정규화 사전 채움(`--task answer`, `--verify-config` CacheMiss 0) → `make norm --tag 1204` → test. 17과 18 사이에는 `answer.py` · `subgraph.py` · `systems.py` · `llm.py` · `answer.md` · `pipeline.yaml`을 고치지 않는다.
   - **D5 실행 순서:** 17 뒤 서버 4B로 4B 답변 test 행 전부 + 동결 코드로 4B graph dev 다시(`configs/run/answer_4b_graph_dev.yaml`, 17 test config와 `hash_files` 같음, `normalizer_cache_only: false`만 다름, 17 전에 커밋) → split × set별 `subgraph_file.py export --amendment 17` · `verify` → `api_answer_batch.py` 커밋 · dev 3문항 API 시험(사용자 확인 뒤) → 8B 파일 모드 test config · API config(각 1개, `subgraph_files` 매핑의 파일 전부와 `api_answer_batch.py`를 `hash_files`에) 확정 · 커밋 → AMENDMENTS 18(서브그래프 파일 전부의 sha256 · 건수 + 두 config의 `--freeze-hashes` 전부) → 서버를 8B로 교체 → 8B 답변 test · API 배치 제출. 실행 사이마다 저장소 clean.
+
+## 12-03 밤 test 실행 결과 · 8B 답변 시간 실측 (12-04 기록)
+저장소 밖 실행 메모(scratchpad `night_1203_memo.txt`)와 각 기록의 `.meta.json`에서 옮겼다. 모든 행은 HEAD `1d616e0`(AMENDMENTS 16 기록 커밋), `git_dirty` 0, 재시도 0, 멈춤 없음, `partial` False다. **점수는 아직 보지 않았다**(AMENDMENTS 17 뒤 채점).
+
+**서버 조건(AMENDMENTS 16 블록 (4)이 요구한 기록):**
+- 4B: `scripts/serve_llama.ps1 -Model 4b`(기본 `-ngl 99`), `/props` 모델 `qwen3-4b-Q4_K_M.gguf` · `n_ctx` 8192 · 슬롯 1, 로그 `n_ctx_slot = 8192`, VRAM 4,529 / 6,144 MiB
+- 8B: `-Model 8b`(기본 `-ngl 24`, 나머지 층 CPU), `/props` 모델 `Qwen3-8B-Q4_K_M.gguf` · `n_ctx` 8192 · 슬롯 1, 로그 `n_ctx_slot = 8192`, VRAM 4,812 / 6,144 MiB
+- 사전 채움(`--task cypher`, test 600): 서버 오류 0, 폴백 1(`test:refusal:other_ministry_law:040:c`, 정규화 출력이 `max_tokens`에서 잘림)
+
+**Text2Cypher test 7행(시간은 KST, 문항당 평균 `t_sec`):**
+
+| 행 | config(해시) | 시간 | 기록 | 상태 | 문항당 |
+|---|---|---|---|---|---|
+| 4B 구어체 주장 행 | `t2c_4b_test.yaml` fce1e52d48af | 17:02 ~ 17:19 | 600 | ok 600 | 1.63초 |
+| 4B 공문서 | 같음 | 17:19 ~ 17:33 | 450 | ok 450 | 1.87초 |
+| 4B 거절 세트 | 같음 | 17:33 ~ 17:34 | 150 | ok 150 | 0.71초 |
+| 4B 구어체 raw 보조 행 | `t2c_4b_test_raw.yaml` 1cab4718fedb | 17:34 ~ 17:51 | 600 | ok 600 | 1.65초 |
+| 8B 공문서 | `t2c_8b_test.yaml` da1db119bda6 | 17:51 ~ 19:35 | 450 | ok 447 · truncated 3 | 13.89초 |
+| 8B 거절 세트 | 같음 | 19:35 ~ 19:47 | 150 | ok 150 | 4.69초 |
+| 8B 구어체 주장 행 | 같음 | 19:47 ~ 21:42 | 600 | ok 599 · truncated 1 | 11.42초 |
+
+- 전체 17:02 ~ 21:42, 약 4.7시간(PLAN 추정 약 8시간). 문항당 시간이 가정(4B Cypher 5초 · 8B 15초)보다 짧았다.
+- `truncated` 4건은 PREREG 4-6대로 모델의 답(오답)이다. 구성별 수로 보고한다.
+- 로그의 Neo4j `UnknownPropertyKey` · `UnknownLabel` · `UnknownRelationshipType` 경고는 모델이 만든 쿼리가 없는 속성 · 레이블을 쓴 경우다. 실행 오류가 아니며 결과 채점에서 드러난다.
+
+**8B 답변 시간 실측(dev 10문항, 파일 모드, `configs/run/answer_8b_file_dev.yaml` 423770c90f4e, 21:42 ~ 21:44):**
+- 10건 모두 ok, 재시도 0. 문항당 평균 14.1초(10.9 ~ 19.2초). 4B 같은 문항 평균은 약 4.6초다.
+- 시간 구성(평균): 프롬프트 새 토큰 약 2,330개 처리 2.8초, 출력 118토큰 생성 11.2초(약 10.5토큰/초). 출력 생성이 대부분이다.
+- PLAN 가정 25초 → 14초로 고쳤다(PLAN 39차). 입력은 낮 dev 파일 `day_1203`(조정 중 코드)이라 시간 실측 전용이고 품질 비교에 쓰지 않는다(10문항이 모두 T1).
+
+**D5 GPU 재계산(PLAN 39차, 17에 정한 행 단위, test 문항 수는 `select()`로 셈):**
+- 4B(17 뒤): 검색 test 3종(main 886 · 가림 보조 530 × 2 · 구어체 852 · 구어체 raw 852, CPU 질의 임베딩 약 0.5~1시간, 실측 전) + 정규화 사전 채움 약 0.5~0.9시간 + 4B 답변 3종 × main 986(약 3.9시간) · 거절 150(약 0.3시간) + graph 구어체 1,102 주장 · raw(각 약 1.4시간) + dev 다시 만들기 약 0.5시간 ≈ 8.5~9.4시간
+- 8B(18 뒤): main 986(약 3.9시간) + 거절 150(약 0.6시간, 상한) + 구어체 1,102(약 4.3시간) ≈ 8.8시간
+- 합계 약 17~18시간(38차 약 23시간). API 배치는 GPU와 따로 돈다.
+
+**12-04 재개:** PC를 다시 켜서 서버가 모두 내려가 있었다. Docker · Neo4j, 임베딩 서버(8083, `mfds-train`), 4B 서버(8082, `/props` 4B · `n_ctx` 8192 · 슬롯 1, `n_ctx_slot = 8192`)를 다시 띄웠다. 8082가 밤 마지막 상태(8B)로 남는 문제는 이것으로 없어졌다.
+
+**8B gguf 백업(12-04 결정):** 백업 3에 넣지 않는다. `Qwen3-8B-Q4_K_M.gguf`는 공식 파일 그대로(`Qwen/Qwen3-8B-GGUF` 리비전 `7c41481f57cb`, sha256 `d98cdcbd03e1` = HF LFS 해시, AMENDMENTS 11)라 같은 리비전을 다시 받아 해시를 대조하면 되고, 직접 만든 기준 4B Q4와 달리 다른 사본이 없는 파일이 아니다. 12-03에 만든 세트 `3` 목록(`backup3_d4.sha256`)과 어긋나지 않게 `backup_manifest.py`도 고치지 않는다. 12-04 로컬 파일 sha256 앞 12자 `d98cdcbd03e1`(기록값과 같음). 4B fp16(`8a5340078ec5`)도 같은 이유로 따로 백업하지 않는다(HF 원본 `models/qwen3-4b/hf` + 같은 빌드로 다시 변환).
