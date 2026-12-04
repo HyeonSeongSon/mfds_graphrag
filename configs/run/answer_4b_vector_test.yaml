@@ -1,0 +1,41 @@
+# 4B 답변 test, 검색 vector(2주차 D5 "검색 3종 × 4B 답변", AMENDMENTS 17 동결). 경로 분류 → 검색 → 서브그래프 → 답변 JSON.
+# 행: --set main · refusal. 정규화 위치는 configs/pipeline.yaml(before_route), 정규화는 캐시만 읽는다(사전 채움 --task answer).
+# 4B 서버(8082) · 임베딩 서버(8083) · Neo4j 필요.
+task: answer
+system: answer
+backend: local
+server: http://127.0.0.1:8082
+embed_server: http://127.0.0.1:8083
+model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
+prompt_file: configs/prompts/route.md
+answer_prompt_file: configs/prompts/answer.md
+cypher_prompt_file: configs/prompts/text2cypher.md
+retrieval: vector
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: true
+hash_files:
+  - configs/pipeline.yaml
+  - configs/prompts/answer.md
+  - configs/prompts/normalize.md
+  - configs/prompts/text2cypher.md
+  - data/aliases/ingredient_ko.tsv
+  - data/cache/embed/eval_index.json
+  - data/cache/embed/eval_index.npy
+  - mfds/pipeline/answer.py
+  - mfds/pipeline/embed_client.py
+  - mfds/pipeline/graph.py
+  - mfds/pipeline/llm.py
+  - mfds/pipeline/normalize.py
+  - mfds/pipeline/retrieve.py
+  - mfds/pipeline/route.py
+  - mfds/pipeline/subgraph.py
+  - mfds/pipeline/systems.py
+  - mfds/pipeline/vector.py
+  - mfds/refs.py
+  - scripts/embed_index.py
+  - scripts/embed_server.py
+  - scripts/prefill_normalize.py

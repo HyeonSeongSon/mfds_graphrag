@@ -1,0 +1,32 @@
+# 4B 답변 test 보조 행(2주차 D5, AMENDMENTS 17 동결): 정규화 없이 원래 구어체 입력, 검색 graph. 행: --set colloquial.
+# normalize_position: none은 pipeline.yaml의 before_route를 덮어쓴다(systems.check_normalization). 4B 서버 · 임베딩 서버 · Neo4j 필요.
+task: answer
+system: answer
+backend: local
+server: http://127.0.0.1:8082
+embed_server: http://127.0.0.1:8083
+model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
+prompt_file: configs/prompts/route.md
+answer_prompt_file: configs/prompts/answer.md
+cypher_prompt_file: configs/prompts/text2cypher.md
+retrieval: graph
+normalize_position: none
+hash_files:
+  - configs/pipeline.yaml
+  - configs/prompts/answer.md
+  - configs/prompts/text2cypher.md
+  - data/aliases/ingredient_ko.tsv
+  - data/cache/embed/eval_index.json
+  - data/cache/embed/eval_index.npy
+  - mfds/pipeline/answer.py
+  - mfds/pipeline/embed_client.py
+  - mfds/pipeline/graph.py
+  - mfds/pipeline/llm.py
+  - mfds/pipeline/retrieve.py
+  - mfds/pipeline/route.py
+  - mfds/pipeline/subgraph.py
+  - mfds/pipeline/systems.py
+  - mfds/pipeline/vector.py
+  - mfds/refs.py
+  - scripts/embed_index.py
+  - scripts/embed_server.py

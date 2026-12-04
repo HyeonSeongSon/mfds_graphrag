@@ -1,0 +1,28 @@
+# vector 검색 test(2주차 D5, AMENDMENTS 17 동결). Neo4j · 임베딩 서버(8083) 필요. 정규화는 구어체 문항(orig_id)에만 적용되고 캐시만 읽는다.
+# 행: --set main --input headline · unmasked · law_masked(뒤 둘은 T1 · T3, 가림 보조 행), --set colloquial(정규화 행, PREREG 299행).
+task: retrieval
+system: vector
+backend: local
+embed_server: http://127.0.0.1:8083
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: true
+hash_files:
+  - configs/pipeline.yaml
+  - configs/prompts/normalize.md
+  - data/aliases/ingredient_ko.tsv
+  - data/cache/embed/eval_index.json
+  - data/cache/embed/eval_index.npy
+  - mfds/pipeline/embed_client.py
+  - mfds/pipeline/graph.py
+  - mfds/pipeline/normalize.py
+  - mfds/pipeline/retrieve.py
+  - mfds/pipeline/systems.py
+  - mfds/pipeline/vector.py
+  - mfds/refs.py
+  - scripts/embed_index.py
+  - scripts/embed_server.py
+  - scripts/prefill_normalize.py

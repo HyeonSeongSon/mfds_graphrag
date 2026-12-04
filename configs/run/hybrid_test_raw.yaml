@@ -1,0 +1,19 @@
+# hybrid 검색 test 보조 행(2주차 D5, AMENDMENTS 17 동결): 정규화 없이 원래 구어체 입력(PREREG 299행 원래 입력 행 · 298행 말투 강건성의 구어체 쪽).
+# 행: --set colloquial. Neo4j · 임베딩 서버(8083) 필요.
+task: retrieval
+system: hybrid
+backend: local
+embed_server: http://127.0.0.1:8083
+hash_files:
+  - configs/pipeline.yaml
+  - data/aliases/ingredient_ko.tsv
+  - data/cache/embed/eval_index.json
+  - data/cache/embed/eval_index.npy
+  - mfds/pipeline/embed_client.py
+  - mfds/pipeline/graph.py
+  - mfds/pipeline/retrieve.py
+  - mfds/pipeline/systems.py
+  - mfds/pipeline/vector.py
+  - mfds/refs.py
+  - scripts/embed_index.py
+  - scripts/embed_server.py
