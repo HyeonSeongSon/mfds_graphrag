@@ -39,3 +39,4 @@ hash_files:
   - scripts/embed_index.py
   - scripts/embed_server.py
   - scripts/prefill_normalize.py
+frozen_amendment: 17

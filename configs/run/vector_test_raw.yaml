@@ -17,3 +17,4 @@ hash_files:
   - mfds/refs.py
   - scripts/embed_index.py
   - scripts/embed_server.py
+frozen_amendment: 17
