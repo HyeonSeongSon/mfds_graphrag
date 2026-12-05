@@ -289,3 +289,67 @@ main 합산 1위는 graph이고 현재 값(`vector`)보다 27건 높아 3건 이
 **12-04 재개:** PC를 다시 켜서 서버가 모두 내려가 있었다. Docker · Neo4j, 임베딩 서버(8083, `mfds-train`), 4B 서버(8082, `/props` 4B · `n_ctx` 8192 · 슬롯 1, `n_ctx_slot = 8192`)를 다시 띄웠다. 8082가 밤 마지막 상태(8B)로 남는 문제는 이것으로 없어졌다.
 
 **8B gguf 백업(12-04 결정):** 백업 3에 넣지 않는다. `Qwen3-8B-Q4_K_M.gguf`는 공식 파일 그대로(`Qwen/Qwen3-8B-GGUF` 리비전 `7c41481f57cb`, sha256 `d98cdcbd03e1` = HF LFS 해시, AMENDMENTS 11)라 같은 리비전을 다시 받아 해시를 대조하면 되고, 직접 만든 기준 4B Q4와 달리 다른 사본이 없는 파일이 아니다. 12-03에 만든 세트 `3` 목록(`backup3_d4.sha256`)과 어긋나지 않게 `backup_manifest.py`도 고치지 않는다. 12-04 로컬 파일 sha256 앞 12자 `d98cdcbd03e1`(기록값과 같음). 4B fp16(`8a5340078ec5`)도 같은 이유로 따로 백업하지 않는다(HF 원본 `models/qwen3-4b/hf` + 같은 빌드로 다시 변환).
+
+## 12-04 ~ 12-06 D5 test 실행 결과 (AMENDMENTS 17 · 18 뒤, 12-06 기록)
+저장소 밖 실행 메모 · 로그(scratchpad)와 각 기록의 `.meta.json`에서 옮겼다. 모든 행은 `git_dirty` 0 · `partial` False · 재시도 0 · 멈춤 없음이다. **점수는 아직 보지 않았다**(E-15 채점).
+
+**17 뒤 준비(12-04):** AMENDMENTS 17 기록 · test config 10개에 `frozen_amendment: 17`(커밋 `72619a5`). 정규화 사전 채움은 4B 서버로 했다.
+- `--task retrieval`(구어체 test 852): 서버 오류 0, 폴백 4(0.5%, 모두 정규화 출력 잘림): `test:t3:051:c` · `test:t3:133:c` · `test:t3:159:c` · `test:t7:116:c`
+- `--task answer`(구어체 test 1,102): 서버 오류 0, 폴백 5(위 4건 + `test:refusal:other_ministry_law:040:c`, 모두 잘림)
+- `--verify-config` CacheMiss 0 → `backup_manifest.py make norm --tag 1204`(`data/backups/backupnorm_1204.sha256`)
+
+**서버 조건(AMENDMENTS 16 (4) · 18 (2)가 요구한 기록):**
+- 4B(12-04 검색 · 답변 test, 12-05 dev 다시 만들기): `scripts/serve_llama.ps1 -Model 4b`(기본 `-ngl 99`), `/props` 모델 `qwen3-4b-Q4_K_M.gguf` · `n_ctx` 8192 · 슬롯 1, 로그 `n_ctx_slot = 8192`, VRAM 4,719 / 6,144 MiB(12-04). 실행 스크립트가 행마다 `/props`(4B)를 확인했다.
+- 8B(12-05 ~ 06 답변 test): `-Model 8b`(기본 `-ngl 24`, 나머지 층 CPU), `/props` 모델 `Qwen3-8B-Q4_K_M.gguf` · `n_ctx` 8192 · 슬롯 1, 로그 `n_ctx_slot = 8192`, 시작 때 VRAM 4,948 / 6,144 MiB. GPU에 올린 층 수는 로그(verbosity 3)에 따로 찍히지 않아 `-ngl 24`로 적는다. 실행 스크립트가 행마다 `/props`(8B)를 확인했다. 8B 행 전에 4B 서버와 임베딩 서버(파일 모드에서 쓰지 않음)를 내렸고, 진행 상황을 게임 프로세스를 확인한 시점(17:59 · 20:44 · 23:06 · 23:39 · 00:47)마다 게임 프로세스는 없었다(속도 기록 해석용 메모, 그 사이 시간은 확인하지 않음).
+- 임베딩 서버(8083, `mfds-train`)와 Neo4j는 검색 test · 4B 답변 test · dev 다시 만들기 동안 켜 두었다.
+
+**검색 test 15행(C-7, 12-04 16:30 ~ 16:50, HEAD `72619a5`, 문항당 평균 `t_sec`):**
+
+| 방식 | 행 | config(해시) | 기록 | 문항당 |
+|---|---|---|---|---|
+| graph | main headline · unmasked · law_masked · 구어체(정규화) | `graph_test.yaml` 408f4b7992e7 | 886 · 530 · 530 · 852 | 0.32 · 0.28 · 0.27 · 0.21초 |
+| graph | 구어체 raw | `graph_test_raw.yaml` d9d799b23a59 | 852 | 0.26초 |
+| vector | main headline · unmasked · law_masked · 구어체(정규화) | `vector_test.yaml` cadaf4f99fab | 886 · 530 · 530 · 852 | 0.02 · 0.01 · 0.01 · 0.02초 |
+| vector | 구어체 raw | `vector_test_raw.yaml` e5b48fe90fb3 | 852 | 0.02초 |
+| hybrid | main headline · unmasked · law_masked · 구어체(정규화) | `hybrid_test.yaml` b9b2b598a58a | 886 · 530 · 530 · 852 | 0.04초 |
+| hybrid | 구어체 raw | `hybrid_test_raw.yaml` 3ac2f54197fc | 852 | 0.04초 |
+
+**4B 답변 test 8행(C-8, 12-04 17:01 ~ 23:36, HEAD `72619a5`):**
+
+| 행 | config(해시) | 시간 | 기록 | 상태 | 문항당 |
+|---|---|---|---|---|---|
+| graph main | `answer_4b_graph_test.yaml` 2bc7b2dbbbb9 | 17:01 ~ 18:14 | 986 | ok 985 · truncated 1 | 4.44초 |
+| graph 거절 | 같음 | 18:14 ~ 18:20 | 150 | ok 150 | 2.61초 |
+| vector main | `answer_4b_vector_test.yaml` 65ff19bd15ee | 18:20 ~ 19:31 | 986 | ok 982 · truncated 4 | 4.27초 |
+| vector 거절 | 같음 | 19:31 ~ 19:37 | 150 | ok 150 | 2.44초 |
+| hybrid main | `answer_4b_hybrid_test.yaml` f51d063cbbff | 19:37 ~ 20:48 | 986 | ok 985 · truncated 1 | 4.32초 |
+| hybrid 거절 | 같음 | 20:48 ~ 20:54 | 150 | ok 150 | 2.54초 |
+| graph 구어체(주장 행) | `answer_4b_graph_test.yaml` 2bc7b2dbbbb9 | 20:54 ~ 22:17 | 1,102 | ok 1,098 · truncated 4 | 4.48초 |
+| graph 구어체 raw(보조 행) | `answer_4b_graph_test_raw.yaml` cb78b1304a02 | 22:17 ~ 23:36 | 1,102 | ok 1,099 · truncated 3 | 4.32초 |
+
+- `truncated` id: graph main `test:t7:129`, vector main `test:t3:052` · `test:t7:043` · `test:t7:129` · `test:t6_delegated_count:002`, hybrid main `test:t7:129`, graph 구어체 `test:m3_pair_and_age:005:c` · `test:m4_citing_articles:013:c` · `test:t1:000:c` · `test:t3:093:c`, graph 구어체 raw `test:t1:000:c` · `test:t3:060:c` · `test:t3:093:c`. PREREG 4-6대로 모델의 답(오답)이고 구성별 수로 보고한다.
+
+**4B graph dev 다시 만들기 3행(C-9, 12-05 13:38 ~ 14:04, `answer_4b_graph_dev.yaml` bfd6de29d163, HEAD `72619a5`):** main 165(12.3분, 4.46초) · 거절 20(0.8분, 2.37초) · 구어체 178(13.4분, 4.49초), 모두 ok.
+
+**서브그래프 파일(C-10, 12-05):** graph 4B 기록 6개(test 3 · dev 3)를 `subgraph_file.py export --amendment 17` → `verify` 모두 같음. 해시 · 줄 수 · 경로 분포는 AMENDMENTS 18 (1). 구어체는 refuse 경로가 많다(test 97 / 1,102, main 4 / 986). 8B · API가 이 4B 분류를 물려받는다.
+
+**AMENDMENTS 18(12-05):** G0 모두 통과(pytest 594 통과 · 1 건너뜀, `--files` 16개 누락 0, 서브그래프 verify 6개 같음) → 기록(id 18) → 두 config에 `frozen_amendment: 18`(config 해시 그대로) → 커밋 `b41e3a6`.
+
+**8B 답변 test 3행(D-14, 파일 모드, `answer_8b_file_test.yaml` ac9f9a07ac24, 모델 `d98cdcbd03e1`, HEAD `b41e3a6`):**
+
+| 행 | 시간 | 기록 | 상태 | 문항당 |
+|---|---|---|---|---|
+| main | 12-05 16:20 ~ 20:06(225.5분) | 986 | ok 986 | 13.72초 |
+| 거절 | 20:06 ~ 20:31(25.6분) | 150 | ok 150 | 10.22초 |
+| 구어체 | 20:31 ~ 12-06 00:56(264.7분) | 1,102 | ok 1,101 · truncated 1(`test:t3:080:c`) | 14.41초 |
+
+- 합계 515.8분(약 8.6시간). PLAN 39차 추정 약 8.8시간과 비슷하다.
+- main 유형별 문항당 시간: T3 19.1초 · M4 17.8초 · M2 처분 근거 17.0초 · T7 15.5초 · T1 14.0초 · T6 5.8 ~ 12.0초 · T2 병용금기 7.9초. 서브그래프가 긴 유형이 느리다.
+
+**API 답변 test 3배치(D-14, `answer_api_test.yaml` 52b3033c9dd1, `api_answer_batch.py` 509f5bd852ba, HEAD `b41e3a6`):**
+- 제출 직전 콘솔 남은 크레딧 43.06달러(사용자 확인). `prepare` requests sha256 `17e3a4b8d14e` · `e95560a1b84f` · `6102f9c0750f`(D-12 dry-run과 같음, test 가드 통과).
+- 12-05 16:23 KST 제출, 16:31 세 배치 모두 completed. main 986 · 거절 150 · 구어체 1,102 모두 ok(잘림 · 형식 오류 · 벤더 거절 · 최종 실패 0), 재시도 0. 그래서 민감도 행 S1 · S2에서 빼거나 다시 넣을 문항이 없다.
+- **응답 모델 이름 목록:** `gpt-6.1-sol` 하나(2,238건 모두, PREREG 379행 기록 대상).
+- 토큰: 입력 5,459,248(캐시 0) · 출력 319,738(생각 11,546 포함), 문항당 출력 최대 420. 배치 단가 계산 약 7.06달러(`docs/api-cost.md`).
+
+**GPU 실측 합계:** 4B 약 7.1시간(12-04 16:30 ~ 23:36) + dev 다시 만들기 0.44시간, 8B 8.6시간. API는 GPU와 따로 8분.
