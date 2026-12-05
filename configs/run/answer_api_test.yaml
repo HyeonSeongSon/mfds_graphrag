@@ -21,3 +21,4 @@ hash_files:
   - mfds/pipeline/llm.py
   - mfds/pipeline/systems.py
   - scripts/api_answer_batch.py
+frozen_amendment: 18
