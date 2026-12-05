@@ -1,0 +1,23 @@
+# API 답변 test(2주차 D5, AMENDMENTS 18 동결): scripts/api_answer_batch.py prepare --config 이 파일 --split test --set main · refusal · colloquial.
+# 파일 모드: 17 동결 코드로 만든 4B graph 기록의 서브그래프 파일(subgraph_file.py export --amendment 17)로 답만 만든다.
+# 정규화 · 경로 분류 · 검색을 하지 않는다. query_normalizer는 코드가 막고(systems.py), retrieval · embed_server 등은 무시되므로 넣지 않는다.
+# 서브그래프 파일은 data/runs/(gitignore)라 git이 변경을 못 본다: hash_files와 AMENDMENTS 18 --files가 유일한 보호다.
+# 모델 gpt-6.1-sol · 생각 수준 low · 최대 출력 16,000 · temperature 미지정은 api_answer_batch.py의 상수라 config 해시가 아니라 스크립트 해시로 묶인다.
+task: answer
+system: answer
+backend: api
+prompt_file: configs/prompts/answer.md
+answer_prompt_file: configs/prompts/answer.md
+subgraph_files:
+  test_main: data/runs/subgraph/answer_4b_graph/test_main.jsonl
+  test_refusal: data/runs/subgraph/answer_4b_graph/test_refusal.jsonl
+  test_colloquial: data/runs/subgraph/answer_4b_graph/test_colloquial.jsonl
+hash_files:
+  - configs/prompts/answer.md
+  - data/runs/subgraph/answer_4b_graph/test_colloquial.jsonl
+  - data/runs/subgraph/answer_4b_graph/test_main.jsonl
+  - data/runs/subgraph/answer_4b_graph/test_refusal.jsonl
+  - mfds/pipeline/answer.py
+  - mfds/pipeline/llm.py
+  - mfds/pipeline/systems.py
+  - scripts/api_answer_batch.py

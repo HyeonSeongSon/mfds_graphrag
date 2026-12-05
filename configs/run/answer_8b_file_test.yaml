@@ -1,0 +1,25 @@
+# 8B 답변 test(2주차 D5, AMENDMENTS 18 동결). 행: --set main · refusal · colloquial(구어체는 원래 질문을 답변 프롬프트에 넣는다).
+# 파일 모드: 17 동결 코드로 만든 4B graph 기록의 서브그래프 파일(subgraph_file.py export --amendment 17)로 답만 만든다.
+# 정규화 · 경로 분류 · 검색을 하지 않는다. query_normalizer는 코드가 막고(systems.py), retrieval · embed_server 등은 무시되므로 넣지 않는다.
+# 서브그래프 파일은 data/runs/(gitignore)라 git이 변경을 못 본다: hash_files와 AMENDMENTS 18 --files가 유일한 보호다.
+# 서버 8082가 8B인지 행마다 /props로 확인한다(run.py는 model_file 해시만 기록하고 서버가 올린 모델을 보지 않는다):
+#   model_path Qwen3-8B-Q4_K_M.gguf · n_ctx 8192 · total_slots 1, 서버 로그 n_ctx_slot 8192 · offloaded 층 수(serve_llama.ps1 -Model 8b 기본 -ngl 24).
+task: answer
+system: answer
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-8b/Qwen3-8B-Q4_K_M.gguf
+prompt_file: configs/prompts/answer.md
+answer_prompt_file: configs/prompts/answer.md
+subgraph_files:
+  test_main: data/runs/subgraph/answer_4b_graph/test_main.jsonl
+  test_refusal: data/runs/subgraph/answer_4b_graph/test_refusal.jsonl
+  test_colloquial: data/runs/subgraph/answer_4b_graph/test_colloquial.jsonl
+hash_files:
+  - configs/prompts/answer.md
+  - data/runs/subgraph/answer_4b_graph/test_colloquial.jsonl
+  - data/runs/subgraph/answer_4b_graph/test_main.jsonl
+  - data/runs/subgraph/answer_4b_graph/test_refusal.jsonl
+  - mfds/pipeline/answer.py
+  - mfds/pipeline/llm.py
+  - mfds/pipeline/systems.py
