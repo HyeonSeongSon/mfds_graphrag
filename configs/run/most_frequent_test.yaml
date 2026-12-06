@@ -3,3 +3,4 @@
 task: retrieval
 system: most_frequent
 backend: local
+frozen_amendment: 20
