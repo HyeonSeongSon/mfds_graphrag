@@ -1,0 +1,5 @@
+# 최빈 조문 기준선 test(PREREG 4-5 300 · 301행, AMENDMENTS 20 동결): T1 · T3 · T7, 평가용 그래프 근거 횟수 상위 5 고정 순위.
+# 키는 dev config(most_frequent.yaml)와 같다. 순위는 질문 문장과 무관해 가림 · 구어체 행도 값이 같으므로 --set main 1행만 돈다. Neo4j 필요.
+task: retrieval
+system: most_frequent
+backend: local
