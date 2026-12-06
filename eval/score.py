@@ -101,10 +101,16 @@ def article_unit(uid: str) -> str:
 def par_unit(uid: str, known: set[str] | None = None) -> str | None:
     """항 보조 지표 단위: 호 → 그 호의 항(항 자리 0, 곧 항 없는 조의 호면 조), 그래프에 없는 항 → 조
     (`mfds.load.graph.article_or_paragraph`, 라벨 검수 파일의 정답 단위와 같은 함수). 조 · 항이 아니면 None.
-    `known`(스냅숏의 조 · 항 uid)이 없으면 호 → 항만 한다(단위 테스트용)."""
+    `known`(스냅숏의 조 · 항 uid)이 없으면 호 → 항만 한다(단위 테스트용).
+    형식이 깨진 인용(모델 출력: `:` 없는 문자열, 항 번호 없는 `par:법령:조` 등, AMENDMENTS 19)은 주 지표와 같게
+    `article_unit`으로 읽어 그래프에 있는 조면 그 조, 아니면 None(자리만 차지하고 적중하지 않음)."""
     if known is not None:
         from mfds.load.graph import article_or_paragraph
-        return article_or_paragraph(uid, known)
+        try:
+            return article_or_paragraph(uid, known)
+        except ValueError:
+            a = article_unit(uid)
+            return a if a.startswith("art:") and a in known else None
     p = uid.split(":")
     if p[0] == "item" and len(p) >= 5:
         return f"art:{p[1]}:{p[2]}" if p[3] == "0" else f"par:{p[1]}:{p[2]}:{p[3]}"

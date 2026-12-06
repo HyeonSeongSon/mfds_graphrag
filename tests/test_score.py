@@ -226,6 +226,19 @@ def test_paragraph_missing_from_graph_lifts_to_article() -> None:
     assert S.par_hit([f"item:{L}:48:0:1"], units, known) == 1
 
 
+def test_malformed_citation_read_like_main_metric() -> None:
+    """AMENDMENTS 19: 형식이 깨진 인용은 멈추지 않고 주 지표(`article_unit`)와 같게 읽는다."""
+    known = {f"art:{L}:37", f"par:{L}:37:1", f"art:{L}:48"}
+    assert S.par_unit(f"par:{L}:48", known) == f"art:{L}:48"  # 항 번호 없는 par → 그 조
+    assert S.par_unit(f"par:{L}:99", known) is None  # 그래프에 없는 조
+    assert S.par_unit("1", known) is None and S.par_unit("질의 결과", known) is None  # ':' 없음
+    assert S.par_unit(f"item:{L}:48", known) == f"art:{L}:48"  # 호 자리 모자란 item도 주 지표와 같게
+    art_gold, par_gold = {f"art:{L}:48"}, {f"par:{L}:37:1"}
+    assert S.par_hit([f"par:{L}:48"], art_gold, known) == 1  # 조 정답 + 그 조로 읽힌 인용 → 적중
+    assert S.par_hit([f"par:{L}:37"], par_gold, known) == 0  # 항 정답 + 조로만 읽힌 인용 → 빗나감
+    assert S.par_hit(["1", "질의 결과", "2", "3", "4", f"par:{L}:37:1"], par_gold, known) == 0  # 자리 5개 차지
+
+
 # ---------------------------------------------------------------- 입력 검사 · M4 미확정 · 버전 · 비율 보강
 
 
