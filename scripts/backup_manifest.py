@@ -39,6 +39,10 @@ SETS = {
     # 구어체 세트는 `colloquial` · `r1` 세트에 이미 있어 "새로 생긴 것만" 규칙에 따라 중복하지 않는다.
     "3": ["data/neo4j/backups/d4freeze", "data/aliases/ingredient_ko.tsv", "data/aliases/ingredient_ko_dev.tsv",
           "data/runs/gold/t2c_gold_v1-r1.json", "models/qwen3-4b/qwen3-4b-Q4_K_M.gguf", "eval/AMENDMENTS.md"],
+    # PLAN 백업 표 4(12-07, 핵심 성과 2 동결 뒤): test 기준선 결과 · 문항별 서브그래프 파일(GPU 약 15시간). `data/runs` 전체
+    # (실행 기록 · 옆 meta · 채점 결과 `score_test/` · 서브그래프 파일 `subgraph/`, 모두 git 밖)와 동결 해시(AMENDMENTS 18 · 21 · 23)가
+    # 든 장부. 디렉터리 단위라 백업 3의 `data/runs/gold/t2c_gold_v1-r1.json` 한 파일이 겹친다.
+    "4": ["data/runs", "eval/AMENDMENTS.md"],
     # 질의 정규화 캐시(켬으로 결정, 2주차 D4): test 사전 채움 결과가 든다. 캐시 키에 모델 · 프롬프트 · 코드 해시가 있어 이 사본이
     # 밤 `cache_only` 실행의 입력 그대로다. test 채움 직후 · D5 retrieval · answer 채움 직후에 `--tag`로 따로 만든다.
     "norm": ["data/cache/normalize"],
