@@ -1223,4 +1223,6 @@ Streamlit 한 페이지: 질문 → 답변 · 인용 근거(클릭하면 원문)
   - 유의하지만 라벨 오류 상한 안인 비교가 11건이다(합산 graph − hybrid 등, 목록은 23).
   - 그래프 적중 귀속의 법령 0은 설정 구조(`expand_law_start: false`)에서 정해진 값이다.
   - API가 답변 천장 역할을 하지 못했다(오거절률이 높음, 핵심 성과 3 해석에도 적음).
-- **백업 4:** `scripts/backup_manifest.py` `SETS["4"]`(`data/runs` · `eval/AMENDMENTS.md`)를 더했다. 23 기록 뒤 만든다.
+- **백업 4:** `scripts/backup_manifest.py` `SETS["4"]`(`data/runs` · `eval/AMENDMENTS.md`)를 더했다. 23 기록 커밋(`54e6760`) 뒤 만들었다.
+  - `make 4 --tag 1207`: 파일 240(`data/runs` 239 + 장부), 151.2 MiB. 목록 `data/backups/backup4_1207.sha256` sha256 `46961f4d0bbbb40d0d366d07ce98e6f4cc73dae6b98f2dddc84061aa65c9ffac`(바이트 그대로 잰 값, 23의 LF 정규화 해시와 별개).
+  - 외장 `D:\mfds-backup4`에 저장소 기준 경로로 복사했다(목록 파일 포함). `verify 4 D:\mfds-backup4 --tag 1207`: 같음 240 · 다름 0 · 없음 0, 통과(2026-12-07). 백업 1 ~ 3 폴더(`D:\mfds_backup1`)와 따로 둔 것은, 그곳의 `eval/AMENDMENTS.md` 사본(이전 시점)을 덮어쓰지 않기 위해서다.
