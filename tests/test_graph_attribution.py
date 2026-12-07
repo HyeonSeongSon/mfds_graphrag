@@ -30,8 +30,30 @@ def test_category_mapping() -> None:
     assert GA.category("article", None) == "조문" and GA.category("law", None) == "법령"
     assert GA.category("ingredient", None) == "기타"
     assert GA.category("vector", "Disposition") == "처분 · 판례" and GA.category("vector", "Case") == "처분 · 판례"
-    assert GA.category("vector", "Paragraph") == "조문" and GA.category("vector", "Law") == "법령"
-    assert GA.category("vector", "Interpretation") == "기타"
+    assert GA.category("vector", "Paragraph") == "조문"
+    for lab in ("Annex", "AdminArticle", "DurRule", "AdminAppeal", "Interpretation"):
+        assert GA.category("vector", lab) == "기타"
+    assert GA.category("vector", "Law") == "기타"   # 법령은 질문의 법령명으로 잡힌 Law만(PREREG 306행)
+
+
+def test_law_start_weight_does_not_change_ranking() -> None:
+    c = ctx(LABELS, EDGES)
+    base = [("disp:1", "case_disposition", 1.0, "처분 · 판례", "Disposition")]
+    with_law = GA.graph_rank(base + [(f"law:{L}", "law", 0.5, "법령", None)], c)
+    law_off = GA.graph_rank(base + [(f"law:{L}", "law", 0.0, "법령", None)], c)
+    assert with_law == law_off == GA.graph_rank(base, c)   # expand_law_start false: 법령(가중 끔)은 구조상 0
+
+
+def test_summary_counts_hop_distance() -> None:
+    rows = [{"hit": True, "type": "T1", "cats": ["조문"], "detail": ["article"], "d": 0, "law_weight_drop": False},
+            {"hit": True, "type": "T3", "cats": ["처분 · 판례", "조문"], "detail": ["Case", "article"], "d": 1,
+             "law_weight_drop": False},
+            {"hit": True, "type": "T3", "cats": ["벡터 순위만"], "detail": ["vector_rank"], "d": None, "law_weight_drop": False},
+            {"hit": False, "type": "T1"}]
+    s = GA.summarize(rows)["T1+T3"]
+    assert s["hits"] == 3 and s["items"] == 4
+    assert s["홉 거리"] == {"0": 1, "1": 1, "2": 0, "닿지 않음": 1}
+    assert s["포함"]["조문"][0] == 2 and s["하나로만"]["조문"][0] == 1 and s["벡터 순위만"] == 1
 
 
 def test_minimum_hop_wins_and_paragraph_counts_for_its_article() -> None:

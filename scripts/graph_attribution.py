@@ -9,13 +9,19 @@
   순위와 문항마다 같아야 한다(다르면 멈춤, `--check-only`는 이 대조만 한다). 질의 벡터는 캐시만 읽는다(임베딩 서버를 부르지 않음).
 - 거리: 시작 노드마다 `expand`와 같은 규칙(2홉, 구법 엣지 없음, Law · AdminRule은 넓히지 않음)으로 너비 우선 거리를 재고, 근거 종류
   노드 중 조문 단위가 G인 노드까지의 최소 거리 d_s를 구한다. d* = min d_s. d_s = d*인 시작 노드의 분류를 **모두** 적는다(동률 복수 귀속).
-- 분류: 처분 · 판례 = 벡터로 잡힌 Case · Disposition. 조문 = 질문 속 조문(`article`) + 벡터로 잡힌 Article · Paragraph · Item.
-  법령 = 질문 속 법령명(`law`) + 벡터로 잡힌 Law. 기타 = 성분(`ingredient`) + 그 밖의 벡터 라벨(라벨별 수를 함께 적음).
-- 순위 가중 방식의 "법령"(308행): `law` 시작 노드 가중치를 0으로 두고 다시 순위를 매겼을 때 G가 앞 5개에서 빠지는 적중을 "법령(가중 끔)"
-  으로 따로 센다(경로 귀속에 더해 기록).
+- 분류: 처분 · 판례 = 벡터로 잡힌 Case · Disposition. 조문 = 질문 속 조문(`article`) + 벡터로 잡힌 Article · Paragraph(· Item).
+  법령 = 질문의 법령명으로 잡힌 Law 노드(`law`)만(PREREG 306행). 기타 = 성분(`ingredient`) + 그 밖의 벡터 라벨(벡터 색인 라벨 중
+  Annex 별표 · AdminArticle 고시 조문 · DurRule · AdminAppeal 심판 · Interpretation 해석례, 라벨별 수를 함께 적음).
+- 순위 가중 방식의 "법령"(308행): `law` 시작 노드 가중치를 0으로 두고 다시 순위를 매겼을 때 적중이 사라지는(앞 5개에 정답 조문이
+  하나도 남지 않는) 문항을 "법령(가중 끔)"으로 따로 센다(경로 귀속에 더해 기록).
+- 지금 설정(`expand_law_start: false`, Law는 근거 종류가 아님)에서는 Law 시작 노드가 넓혀지지도, 스스로 점수를 받지도 않으므로
+  가중치와 무관하게 순위에 기여하지 않는다. 그래서 법령 경로 귀속 · 법령(가중 끔)은 측정으로 얻는 값이 아니라 설정 구조에서
+  0으로 정해진다(그래도 정의대로 잰다). 법령명 단서의 이득은 가림 보조 행(헤드라인 vs 조문 + 법령명 가림)이 잰다.
 - hybrid: G가 그래프 확장으로 닿으면 위 경로 귀속, 닿지 않으면 "벡터 순위만". 가중 끔 재순위는 그래프 쪽만 다시 매겨 RRF로 다시 합친다.
 - 보고: 유형(T1 · T3)별 적중 수, 분류별 "그 분류를 포함한 적중" 수 · 비율(합이 100%를 넘을 수 있음), "그 분류 하나로만" 수 · 비율,
-  법령(가중 끔) 수 · 비율. 문항별 상세는 출력 JSON.
+  법령(가중 끔) 수 · 비율, 최소 홉 거리 d*(0 · 1 · 2 · 닿지 않음)별 수. d*=0(시작 노드가 곧 G의 조문 단위)이면 다른 경로가 1홉으로
+  닿아도 d*=0인 시작 노드만 센다. 문항별 상세는 출력 JSON.
+- 입력: test 검색 기록 외에 동결 그래프(Neo4j), 평가 세트 · 검수 판정, 벡터 색인, 질의 벡터 캐시를 읽는다.
 
     python scripts/graph_attribution.py --run graph=data/runs/graph/test.jsonl --run hybrid=data/runs/hybrid/test.jsonl \\
         --out data/runs/score_test/graph_attribution.json [--check-only]
@@ -71,9 +77,7 @@ def category(kind: str, label: str | None) -> str:
         return "처분 · 판례"
     if label in ARTICLE_LABELS:
         return "조문"
-    if label == "Law":
-        return "법령"
-    return "기타"
+    return "기타"   # 법령은 질문의 법령명(`law`)만(PREREG 306행). 벡터 색인에는 Law 라벨이 없다.
 
 
 def starts_for(text: str, ctx, law_weight: float | None = None) -> list[tuple[str, str, float, str, str | None]]:
@@ -153,11 +157,12 @@ def summarize(rows: list[dict]) -> dict:
         vec_only = sum(r["cats"] == ["벡터 순위만"] for r in rs)
         law_w = sum(r["law_weight_drop"] for r in rs)
         detail = Counter(x for r in rs for x in r["detail"])
+        hops = Counter("닿지 않음" if r["d"] is None else str(r["d"]) for r in rs)
         out[t] = {"hits": n, "items": sum(1 for r in rows if t == "T1+T3" or r["type"] == t),
                   "포함": {c: [inc[c], inc[c] / n if n else None] for c in (*CATS, "벡터 순위만")},
                   "하나로만": {c: [only[c], only[c] / n if n else None] for c in (*CATS, "벡터 순위만")},
                   "법령(가중 끔)": [law_w, law_w / n if n else None], "벡터 순위만": vec_only,
-                  "세부(종류 · 라벨)": dict(detail)}
+                  "세부(종류 · 라벨)": dict(detail), "홉 거리": {k: hops[k] for k in ("0", "1", "2", "닿지 않음")}}
     return out
 
 
@@ -210,7 +215,8 @@ def main() -> None:
                     cats, detail = ["벡터 순위만"], ["vector_rank"]
                 g0 = graph_rank(starts_for(text, ctx, law_weight=0.0), ctx)
                 r0 = g0 if name == "graph" else hybrid_rank(text, g0, ctx)
-                row.update({"d": d, "cats": cats, "detail": detail, "law_weight_drop": target not in SC.top_units(r0)})
+                row.update({"d": d, "cats": cats, "detail": detail,
+                            "law_weight_drop": first_gold(r0, gd.cur) is None})   # 적중이 사라짐(308행)
             rows.append(row)
         print(f"## {name}: 대조 문항 {compared:,}, 순위 재현 불일치 {len(mismatch)}"
               + (f" (예: {mismatch[:3]})" if mismatch else ""))
@@ -221,7 +227,8 @@ def main() -> None:
                                  "summary": summarize(rows), "items": rows}
             for t, s in res["runs"][name]["summary"].items():
                 inc = " · ".join(f"{c} {v[0]}" for c, v in s["포함"].items() if v[0])
-                print(f"  {t}: 적중 {s['hits']}/{s['items']} · 포함 {inc} · 법령(가중 끔) {s['법령(가중 끔)'][0]}")
+                print(f"  {t}: 적중 {s['hits']}/{s['items']} · 포함 {inc} · 법령(가중 끔) {s['법령(가중 끔)'][0]}"
+                      f" · 홉 거리 {s['홉 거리']}")
     if args.out and not args.check_only:
         Path(args.out).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"## 결과 {args.out}")

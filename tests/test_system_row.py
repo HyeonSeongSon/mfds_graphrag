@@ -1,4 +1,4 @@
-"""scripts/system_row.py: 파이프라인 검색 순위 재구성(AMENDMENTS 21)."""
+"""scripts/system_row.py: 기록된 파이프라인 검색 순위 · 재구성 대조(AMENDMENTS 21)."""
 
 import sys
 from pathlib import Path
@@ -40,3 +40,19 @@ def test_refuse_and_format_error_give_empty_list() -> None:
 def test_missing_answer_record_is_an_error() -> None:
     with pytest.raises(ValueError):
         S.build([], [{"id": "y", "ranked": []}])
+
+
+def test_build_uses_recorded_units_and_checks_rebuild() -> None:
+    a = {**ans("search"), "subgraph_doc": {"units": [f"art:{L}:44"]}}
+    out, routes = S.build([a], [{"id": "x", "ranked": [f"par:{L}:44:1"]}])
+    assert out[0]["ranked"] == [f"art:{L}:44"] and routes == {"search": 1}
+    fe = {**ans(None), "subgraph_doc": None}   # 경로 분류 형식 오류: 문서 없음
+    assert S.build([fe], [{"id": "x", "ranked": [f"art:{L}:44"]}])[0][0]["ranked"] == []
+
+
+def test_build_stops_when_recorded_units_differ_from_rebuild() -> None:
+    a = {**ans("search"), "subgraph_doc": {"units": [f"art:{L}:75"]}}
+    with pytest.raises(ValueError):
+        S.build([a], [{"id": "x", "ranked": [f"art:{L}:44"]}])
+    with pytest.raises(ValueError):   # subgraph_doc 칸 자체가 없는 기록(파일 읽기 실행)은 쓰지 않는다
+        S.build([ans("search")], [{"id": "x", "ranked": [f"art:{L}:44"]}])
