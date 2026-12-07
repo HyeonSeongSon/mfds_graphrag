@@ -289,6 +289,16 @@ def test_pending_m4_left_out_of_all_answer_counts() -> None:
     assert t["_status"]["ok"] == 2  # 미확정 문항은 상태 건수에도 없음
 
 
+def test_colloquial_m4_uses_original_item_answer() -> None:
+    m4 = {_m4(0)["id"]: [f"par:{L}:9:1"]}
+    c = {**_m4(0), "id": _m4(0)["id"] + ":c", "orig_id": _m4(0)["id"]}   # 구어체 짝: 정답은 원래 문항(4-2-1)
+    g = S.gold(c, m4)
+    assert g.status == "main" and g.cur == {f"art:{L}:9"}
+    assert S.gold({**_m4(1), "id": _m4(1)["id"] + ":c", "orig_id": _m4(1)["id"]}, m4).status == "pending"  # 미선정
+    with pytest.raises(SystemExit):   # 선정된 구어체 M4가 실행 기록에 없으면 멈춘다
+        S.check_runs([c], {"v": {}}, "검색", set(), m4)
+
+
 def test_label_dir_and_version_parse(tmp_path: Path) -> None:
     assert S.label_dir("v1") == "v1" and S.label_dir("재생성 3") == "v1-r3"
     for bad in ("v1-r1", "재생성 0", "재생성1", "v2"):

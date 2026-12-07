@@ -153,7 +153,7 @@ def gold(item: dict, m4: dict | None = None) -> Gold | None:
     if t in ("T4-M1", "T4-M2"):
         return Gold({article_unit(u) for u in a["uids"]})
     if t == "T4-M4":
-        got = (m4 or {}).get(item["id"])
+        got = (m4 or {}).get(item.get("orig_id") or item["id"])  # 구어체 짝(`:c`)은 원래 문항의 정답(4-2-1)
         return Gold({article_unit(u) for u in got}) if got else Gold(set(), status="pending")
     return None
 
