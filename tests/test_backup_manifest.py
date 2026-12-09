@@ -95,3 +95,30 @@ def test_norm_set_lists_cache_files_with_tag(monkeypatch, tmp_path: Path, capsys
     assert (out / "backupnorm_1203.sha256").is_file()
     with pytest.raises(SystemExit):                    # 같은 태그 두 번째는 덮어쓰지 않고 멈춤
         _main(monkeypatch, "make", "norm", "--tag", "1203")
+
+
+def test_ft_set_lists_data_ft_and_ledger_with_tag(monkeypatch, tmp_path: Path) -> None:
+    assert M.SETS["ft"] == ["data/ft", "eval/AMENDMENTS.md", "models/ft/smoke_b/smoke_report.json",
+                            "models/ft/smoke_b/render_compare.json"]
+    src, out = tmp_path / "repo", tmp_path / "repo" / "data" / "backups"
+    (src / "data" / "ft").mkdir(parents=True)
+    (src / "data" / "ft" / "base_paraphrase.jsonl").write_bytes(b"{}\n")
+    (src / "data" / "ft" / "trial_attempts.jsonl").write_bytes(b"{}\n")
+    (src / "eval").mkdir()
+    (src / "eval" / "AMENDMENTS.md").write_bytes(b"ledger")
+    (src / "models" / "ft" / "smoke_b").mkdir(parents=True)
+    for n in ("smoke_report.json", "render_compare.json"):
+        (src / "models" / "ft" / "smoke_b" / n).write_bytes(b"{}")
+    monkeypatch.setattr(M, "ROOT", src)
+    monkeypatch.setattr(M, "OUT", out)
+    _main(monkeypatch, "make", "ft", "--tag", "trial")
+    got = M.parse((out / "backupft_trial.sha256").read_text(encoding="utf-8"))
+    assert sorted(got) == ["data/ft/base_paraphrase.jsonl", "data/ft/trial_attempts.jsonl", "eval/AMENDMENTS.md",
+                           "models/ft/smoke_b/render_compare.json", "models/ft/smoke_b/smoke_report.json"]
+    with pytest.raises(SystemExit):                    # 같은 태그는 덮어쓰지 않음
+        _main(monkeypatch, "make", "ft", "--tag", "trial")
+    dst = tmp_path / "dst"
+    shutil.copytree(src / "data" / "ft", dst / "data" / "ft")
+    shutil.copytree(src / "eval", dst / "eval")
+    shutil.copytree(src / "models", dst / "models")
+    _main(monkeypatch, "verify", "ft", str(dst), "--tag", "trial")

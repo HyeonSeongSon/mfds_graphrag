@@ -46,6 +46,11 @@ SETS = {
     # 질의 정규화 캐시(켬으로 결정, 2주차 D4): test 사전 채움 결과가 든다. 캐시 키에 모델 · 프롬프트 · 코드 해시가 있어 이 사본이
     # 밤 `cache_only` 실행의 입력 그대로다. test 채움 직후 · D5 retrieval · answer 채움 직후에 `--tag`로 따로 만든다.
     "norm": ["data/cache/normalize"],
+    # 어댑터 B 학습 데이터(3주차 D1, AMENDMENTS 24): 시점마다 `--tag`로 만든다 — `trial`(교사 시험 직후) · `paraphrase`(전체 바꿔
+    # 쓰기 직후) · `template`(템플릿 경로 전환 시). 교사(DeepSeek) 출력은 다시 만들 수 없고, `data/ft`는 git 밖이라(처분 위반 문구가
+    # 든 판정 시트 · 원문 포함) 이 백업이 유일한 사본이다. 장부(AMENDMENTS 24 해시)를 같은 시점 사본으로 함께 둔다.
+    # 작은 시험 · 렌더 비교 결과(models/ft/smoke_b, git 밖)는 24가 해시하는 근거인데 다시 돌려도 같은 값이 나오지 않아(스텝 시간 등) 함께 둔다.
+    "ft": ["data/ft", "eval/AMENDMENTS.md", "models/ft/smoke_b/smoke_report.json", "models/ft/smoke_b/render_compare.json"],
 }
 
 

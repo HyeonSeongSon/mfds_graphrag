@@ -28,3 +28,6 @@ eval/exclusion_ids.json
 eval/label_audit.csv
 # evaluation run records & gold files (may contain question-derived text; hashes go to AMENDMENTS)
 data/runs/
+# adapter B training data (generated; contains disposition text). Only the data card is committed
+data/ft/*
+!data/ft/card.md
