@@ -888,7 +888,8 @@ def usage(rt="0", prompt=100, out=50):
 
 
 def test_reasoning_mode_requires_explicit_key() -> None:
-    assert D.reasoning_mode(D.teacher_cfg()) == "required"          # paraphrase.yaml에 직접 적힌 값
+    # paraphrase.yaml에 직접 적힌 값. 12-10 형식 확인 "판단 필요" 뒤 사용자 판단으로 absent_ok(AMENDMENTS 24 항목 5)
+    assert D.reasoning_mode(D.teacher_cfg()) == "absent_ok"
     for bad in ({}, {"reasoning_field": "maybe"}, {"reasoning_field": None}):
         with pytest.raises(SystemExit):
             D.reasoning_mode(bad)
@@ -936,6 +937,7 @@ def test_run_calls_halts_on_reasoning(tenv, monkeypatch, capsys) -> None:
 
 
 def test_run_calls_missing_field_by_mode(tenv, monkeypatch, capsys) -> None:
+    with_mode(monkeypatch, "required")                              # 실제 설정과 상관없이 두 모드를 모두 본다
     no_field = resp(FIVE, usage=usage("none"))
     no_usage = resp(FIVE)
     no_usage.pop("usage")
@@ -1005,8 +1007,8 @@ def test_format_check_stops_on_overlap(tenv, monkeypatch) -> None:
 
 
 def test_format_check_pass_line_and_body(tenv, monkeypatch, capsys) -> None:
+    cfg = with_mode(monkeypatch, "required")
     calls = fc(tenv, monkeypatch, lambda n: (200, resp(FIVE)))
-    cfg = D.teacher_cfg()
     assert len(calls) == 1 and all(calls[0][k] == v for k, v in cfg["request"].items())
     assert calls[0]["model"] == cfg["model"] and D.FORMAT_CHECK_Q in calls[0]["messages"][1]["content"]
     line = capsys.readouterr().out.strip().splitlines()[-1]
@@ -1036,12 +1038,14 @@ def _on(js):
     (lambda n: (402, {"error": {"message": "Insufficient Balance"}}), "상태 402"),
 ])
 def test_format_check_fails(tenv, monkeypatch, gen, word) -> None:
+    with_mode(monkeypatch, "required")
     with pytest.raises(SystemExit) as e:
         fc(tenv, monkeypatch, gen)
     assert word in str(e.value)
 
 
 def test_format_check_missing_field_prints_keys_and_absent_ok(tenv, monkeypatch, capsys) -> None:
+    with_mode(monkeypatch, "required")
     with pytest.raises(SystemExit):
         fc(tenv, monkeypatch, lambda n: (200, resp(FIVE, usage=usage("none"))))
     out = capsys.readouterr().out
