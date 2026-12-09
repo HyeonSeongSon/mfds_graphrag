@@ -123,7 +123,7 @@ def test_intents_cover_train_and_non_heldout_eval() -> None:
     want = {i["name"] for i in sch["intents"] if i["name"] not in held}
     assert {it["name"] for it in SPEC["intents"]} == want
     assert len(SPEC["intents"]) == 25
-    assert len(SPEC["no_query"]["sentences"]) == 105 and len(set(SPEC["no_query"]["sentences"])) == 105
+    assert len(SPEC["no_query"]["sentences"]) == 105 and len(set(SPEC["no_query"]["sentences"])) == 105  # 1-e(12-09) 12개 교체
     assert len(SPEC["no_query"]["frames"]) == 10 and len(set(SPEC["no_query"]["topics"])) == 50
 
 
@@ -229,6 +229,17 @@ def test_guard_resolves_alias_to_uid() -> None:
 def test_slot_excluded_skips_literal_target_kind() -> None:
     c = {"article": art(uid="art:001:1"), "target_kind": {"type": "literal", "value": "대통령령"}}
     assert D.slot_excluded(c, {"대통령령"}, fake_graph()) is None
+
+
+def test_spec_excluded_ingredient_uids() -> None:
+    bad = "ing:indium chloride(111in) + pentetreotide"
+    assert bad in SPEC["exclude_ingredient_uids"]
+    ing = lambda u: {"type": "ingredient", "uid": u, "name": u[4:]}  # noqa: E731
+    assert D.spec_excluded({"ingredient": ing(bad)}, SPEC) == "spec_excluded"
+    assert D.spec_excluded({"ingredient": ing("ing:indium chloride(111in)")}, SPEC) is None
+    assert D.spec_excluded({"ingredient": ing(bad)}, {}) is None
+    # 단일 성분은 올바른 한글명(111In)이 골라진다
+    assert D.ko_names().get("ing:indium chloride(111in)") == "염화인듐(111In)"
 
 
 # ---------------------------------------------------------------- 슬롯 보존 검사

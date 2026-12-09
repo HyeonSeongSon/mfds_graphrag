@@ -591,6 +591,15 @@ def slot_excluded(c: dict, taken: set[str], g: Graph) -> str | None:
     return None
 
 
+def spec_excluded(c: dict, spec: dict) -> str | None:
+    """train_intents.yaml `exclude_ingredient_uids`(원천 표기 오류 등)에 든 성분 슬롯이면 뺀다(1-e, 12-09)."""
+    bad = set(spec.get("exclude_ingredient_uids") or [])
+    for k, s in c.items():
+        if not k.startswith("_") and s.get("type") == "ingredient" and s["uid"] in bad:
+            return "spec_excluded"
+    return None
+
+
 def alias_uids(g: Graph, alias: str) -> list[str]:
     return sorted(u for u, v in g.ing.items() if alias in v["aliases"] or v["base"] == alias)
 
@@ -704,7 +713,7 @@ def cmd_slots(a) -> None:
         excl = Counter()
         cands = []
         for c in raw:
-            why = slot_excluded(c, taken, g)
+            why = slot_excluded(c, taken, g) or spec_excluded(c, spec)
             if why:
                 excl[why] += 1
             else:
