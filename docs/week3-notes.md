@@ -263,6 +263,50 @@ AMENDMENTS 24 (9) · (10)과 D1 · D2 플랜이 "week3-notes에 적는다"고 �
 
 - 12-11 다음 순서: 어댑터 B dev(Text2Cypher) → (여유 있을 때) `ft_val.py run --tag a --lora models/ft/adapter_b_a/lora-f16.gguf`(보고용). 양자화 dev 선별 · 속도 실행은 12-11 밤에 하고, 그 실행과 CPU 작업을 겹치지 않는다.
 
+### 4-2. 어댑터 B dev (12-11 01:50 ~ 02:03, 탐색 · 채택 판정 아님)
+
+- 설정(미커밋, git_dirty 2 = 이 두 파일)
+  - `configs/run/t2c_4b_lora.yaml` 9356b7b79fa4: 기준 Q4 + 런타임 LoRA (a), 시스템 프롬프트 = `text2cypher_head.md`(학습 형식 그대로, few-shot 없음, PREREG 4-6 378행). LoRA GGUF · 기동 스크립트 해시는 `hash_files`로 meta에 남김.
+  - `configs/run/t2c_4b_lora_norm.yaml` 9db30e4c5fa6: 위 + 질의 정규화(값은 `t2c_4b_test.yaml`과 같음). 정규화는 베이스 4B여야 하므로 `normalizer_cache_only: true`(LoRA 서버에 보내지 않음). dev 90 캐시 적중 90 · 미스 0.
+- 서버: exe 직접(`serve_llama_lora.ps1`과 같은 인자). 실행 전 `/lora-adapters` 1개 · scale 1.0, `/props` 모델 = 기준 Q4. 끝난 뒤 껐다.
+- 기록: `data/runs/t2c_4b_lora/` dev · dev_refusal · dev_colloquial_off · dev_colloquial_on(구어체 두 행 각각 truncated 1). 채점 `dev_score.json` · `dev_colloquial_score.json`.
+- 결과(T2 · T4 · T6 70문항 주 지표, 베이스는 2주차 dev 기록)
+
+| 행 | 베이스 4B few-shot | 어댑터 B (a) | 차이 [95%] · p |
+|---|---|---|---|
+| 공문서 | 54.3% (38/70) | 51.4% (36/70) | −2.9%p [−15.7, +10.0] · p=0.83 |
+| 구어체 정규화 켬(주장 행) | 41.4% | 41.4% | 0.0%p [−7.1, +8.6] · p=1.0 |
+| 구어체 정규화 끔(보조) | 17.1% | 21.4% | +4.3%p [−4.3, +12.9] · p=0.55 |
+| 거절 20(공문서 · 켬 · 끔) | 60 · 60 · 60% | 80 · 90 · 95% | 보조 |
+
+- 유형별(공문서): T2 66.7 → 53.3%, T4-M2 75 → 62.5%, T6 70 → 100%, T4-M1 같음(62.5%), held-out 의도 14문항은 둘 다 0.
+- 공문서 문항 짝: 베이스만 맞음 12(T2 9 · m1 1 · m2 2), 어댑터만 맞음 10(T2 5 · t6 3 · m1 1 · m2 1).
+- 관찰(탐색): T2에서 베이스만 맞은 문항의 어댑터 쿼리에 다음이 보였다.
+  - 다른 학습 의도(`combination_components`)의 `HAS_COMPONENT` 절이 섞임
+  - 이름 속 작은따옴표를 `''`로 이스케이프해 구문 오류(학습 정답에 작은따옴표 든 이름이 0건)
+  - 성분명 철자 한 글자 틀림
+- dev 수치로는 test 채택 기준(+10%p · p < 0.05)에 크게 못 미친다. 채택 판정은 PREREG 4-6대로 test 한 번으로만 한다.
+
+### 4-3. 어댑터 B test 준비 (12-11, 기록 전)
+
+- 초안: `docs/amend-draft-adapter-b-test-20261211.md`(AMENDMENTS 25, 사용자 확정 전)
+- test 설정(`frozen_amendment: 25`)
+  - `configs/run/t2c_4b_lora_test.yaml` 14f06b45bdf3(주장 행: 공문서 · 거절 · 구어체 + 정규화 입력). dev 설정 `t2c_4b_lora_norm.yaml`에 `scripts/prefill_normalize.py` 해시만 더함(베이스 `t2c_4b_test.yaml`과 같음).
+  - `configs/run/t2c_4b_lora_test_raw.yaml` da010f6f6cf8(구어체 보조 행, 값은 dev `t2c_4b_lora.yaml`과 같음)
+- 설정 테스트 `tests/test_adapter_configs.py`(8개)
+  - 프롬프트 `text2cypher_head.md`
+  - few-shot 해시 없음, LoRA · 기동 스크립트 해시 있음
+  - 정규화는 캐시만
+  - test ↔ dev 값 일치
+  - LoRA 기동 인자 = 4B 기동 인자 + `--lora`
+- **구어체 보조 행은 줄이지 않는다**(PREREG 369행 (2), 돌리기 전 결정). PLAN 246행 판단 시점에 해당하지 않는다(test 약 75분).
+- 준비 확인: pytest 801 통과 · 1 건너뜀, G0-3 missing 0, 그래프 결과 해시 e7e6810aa821, test 정규화 캐시 600 · 미스 0
+- 순서
+  1. 커밋 1(준비물)
+  2. 블록 확정 → G0 → 기록 → 커밋 2
+  3. test 네 행. 행 사이에 git 추적 파일을 고치지 않는다. 행별 서버 확인은 `data/runs/t2c_4b_lora/<행>.server_check.json`
+  4. 채점 → 기록 → 커밋 3
+
 ## 5. 한계 (카드에도 적음)
 
 - 코드 오타는 슬롯 밖에만 넣었다. PLAN C1 756행의 "정답 Cypher는 정규 슬롯 값을 그대로 둔다"는 슬롯 오타도 허용하는 문장이라 이와 다르다. 그래서 법령명 · 성분명 같은 슬롯 오타에는 강해지지 않는다.

@@ -1,0 +1,12 @@
+# 어댑터 B test 구어체 보조 행(AMENDMENTS 25 동결): 정규화 없이 원래 구어체 입력(PREREG 297행 "다른 입력 행", t2c_4b_test_raw.yaml과 같은 역할).
+# 값은 dev 설정 t2c_4b_lora.yaml과 같다. frozen_amendment 줄은 설정 해시에서 빠진다.
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
+prompt_file: configs/prompts/text2cypher_head.md
+hash_files:
+  - models/ft/adapter_b_a/lora-f16.gguf
+  - scripts/serve_llama_lora.ps1
+frozen_amendment: 25

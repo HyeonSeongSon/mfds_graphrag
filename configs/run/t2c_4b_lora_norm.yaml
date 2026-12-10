@@ -1,0 +1,21 @@
+# 어댑터 B dev 구어체 주장 행: t2c_4b_lora.yaml + 질의 정규화 켬(2주차 D4 동결의 주장 행 = 구어체 + 정규화 입력, PREREG 297행).
+# 정규화는 베이스 4B가 해야 하므로 LoRA 서버에 보내지 않는다: 사전 채움 캐시만 쓴다(normalizer_cache_only: true, 미스면 멈춤).
+# normalizer_* 값은 configs/run/t2c_4b_test.yaml(AMENDMENTS 16 동결)과 같다.
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
+prompt_file: configs/prompts/text2cypher_head.md
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: true
+hash_files:
+  - configs/prompts/normalize.md
+  - data/aliases/ingredient_ko.tsv
+  - mfds/pipeline/normalize.py
+  - models/ft/adapter_b_a/lora-f16.gguf
+  - scripts/serve_llama_lora.ps1

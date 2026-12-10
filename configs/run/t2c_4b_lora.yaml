@@ -1,0 +1,13 @@
+# 어댑터 B(Text2Cypher) dev 실행: 기준 4B Q4 + 런타임 LoRA(학습 설정 (a)) + 학습 형식 그대로(few-shot 없음, PREREG 4-6 378행).
+# 시스템 프롬프트 = text2cypher_head.md(ft_train.system_prompt()와 같은 바이트, read_text 그대로).
+# 서버는 scripts/serve_llama_lora.ps1 -Lora models\ft\adapter_b_a\lora-f16.gguf(8082)로 띄우고, 실행 직전 GET /lora-adapters로
+# 어댑터 1개 · 경로 · scale 1을 확인한다. LoRA GGUF와 기동 스크립트 해시는 hash_files로 meta에 남긴다.
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
+prompt_file: configs/prompts/text2cypher_head.md
+hash_files:
+  - models/ft/adapter_b_a/lora-f16.gguf
+  - scripts/serve_llama_lora.ps1

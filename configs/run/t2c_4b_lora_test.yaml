@@ -1,0 +1,26 @@
+# 어댑터 B test 주장 행(AMENDMENTS 25 동결): 기준 4B Q4 + 런타임 LoRA (a) + 학습 형식 그대로(few-shot 없음, PREREG 4-6 378행) + 질의 정규화 켬.
+# 공문서 450 · 거절 150 · 구어체 600 세 행에 이 설정 하나를 쓴다(베이스 t2c_4b_test.yaml과 같은 구성). 정규화 위치는 이 task(cypher)에 해당 없음.
+# 정규화는 베이스 4B가 만든 캐시만 읽는다(normalizer_cache_only: true, LoRA 서버에 보내지 않음). normalizer_* 값은 t2c_4b_test.yaml(16)과 같다.
+# dev 설정 t2c_4b_lora_norm.yaml과 다른 점: hash_files에 scripts/prefill_normalize.py(베이스 test 설정과 같음), frozen_amendment.
+# 서버는 scripts/serve_llama_lora.ps1 -Lora models\ft\adapter_b_a\lora-f16.gguf(8082). 행마다 시작 직전 /lora-adapters · /props 확인을
+# data/runs/t2c_4b_lora/<행>.server_check.json에 남긴다. frozen_amendment 줄은 설정 해시에서 빠진다.
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-Q4_K_M.gguf
+prompt_file: configs/prompts/text2cypher_head.md
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: true
+hash_files:
+  - configs/prompts/normalize.md
+  - data/aliases/ingredient_ko.tsv
+  - mfds/pipeline/normalize.py
+  - models/ft/adapter_b_a/lora-f16.gguf
+  - scripts/prefill_normalize.py
+  - scripts/serve_llama_lora.ps1
+frozen_amendment: 25
