@@ -239,6 +239,29 @@ AMENDMENTS 24 (9) · (10)과 D1 · D2 플랜이 "week3-notes에 적는다"고 �
   - 20스텝 기준 약 36초/스텝, VRAM 약 5,054MiB → 예상 약 6.6 ~ 6.8시간(12-11 03시 전후 종료)
   - 작은 시험의 보통 스텝 26초보다 느리다. 그래서 재추정(4.08 × 5,413 / 4,500 ≈ 4.9시간)보다 길다.
 - 24 (10) 조건 ①(실측 4시간 이하)을 넘을 것이 거의 확실해 (b)는 돌지 않을 공산이 크다. 판정은 `train_report.json`의 실측 `hours`로 한다.
+- 결과(12-11 01:14:30 종료, exit 0)
+  - `train_report.json`: hours **4.93**, train_loss 0.0251, n_train 5,413, data_sha256 51c2f727be5f(= `train_final.jsonl`), system_sha256 2bc353c6c0ac
+  - 뒤쪽 스텝이 빨라져(학습기 `train_runtime` 1.775e4초) 20스텝 기준 예상 6.6 ~ 6.8시간보다 짧았다. 재추정 4.9시간과는 거의 같다.
+- **(b) 판정: 돌리지 않음.** 24 (10)은 (b)를 "다음 두 조건을 모두 만족할 때만 (a) 뒤에" 돌리게 한다.
+  - ① (a)의 실측 학습 시간이 4시간 이하: 4.93시간 → **불충족**
+  - ② (a) 종료 시각 + (a) 소요 시간이 12-11 07:00 이내: 01:14 + 4.93시간 ≈ 06:10 → 충족
+  - ①이 불충족이라 (b)를 돌리지 않는다. 고를 설정이 (a) 하나라 설정 선택 규칙(4절)은 쓰지 않고, (a)의 `ft_val`은 보고용이다.
+- LoRA → GGUF(변환 예행과 같은 명령, `mfds-train`)
+  - `convert_lora_to_gguf.py models/ft/adapter_b_a/lora --base models/qwen3-4b/hf --outtype f16 --outfile models/ft/adapter_b_a/lora-f16.gguf`
+  - 텐서 504, 66,095,168바이트(학습 파라미터 33,030,144 × 2바이트와 맞음), sha256 ad2aaef5c248
+  - `adapter_model.safetensors` sha256 98500fc08be4
+  - 로드 확인: 기준 Q4 + `--lora`(`serve_llama_lora.ps1`과 같은 인자, 실행 정책 때문에 exe 직접)로 띄워 `GET /lora-adapters`가 어댑터 1개 · 경로 `models/ft/adapter_b_a/lora-f16.gguf` · scale 1.0을 돌려줬다. 확인 뒤 껐다.
+- 베이스 양자화(12-11 01:16 ~ 01:17, CPU, imatrix 없음)
+  - (b)를 돌리지 않아 3절 7번 규칙대로 (a) 종료 직후 만들었다. PLAN 일정표의 "학습 중 CPU로"와 다르다(조건 ① 실측을 부풀리지 않으려고).
+  - 도구 `llama-quantize.exe` sha256 3624e5efdb0a, 입력 `qwen3-4b-f16.gguf` sha256 8a5340078ec5. 둘 다 AMENDMENTS 11 값과 같다.
+
+| 파일 | 바이트 | BPW | sha256(앞 12자) |
+|---|---|---|---|
+| `qwen3-4b-Q8_0.gguf` | 4,280,405,376 | 8.50 | f2b584678d8a |
+| `qwen3-4b-Q5_K_M.gguf` | 2,889,513,856 | 5.73 | 28696206529a |
+| `qwen3-4b-Q3_K_M.gguf` | 2,075,618,176 | 4.12 | 65fd7b0d23cf |
+
+- 12-11 다음 순서: 어댑터 B dev(Text2Cypher) → (여유 있을 때) `ft_val.py run --tag a --lora models/ft/adapter_b_a/lora-f16.gguf`(보고용). 양자화 dev 선별 · 속도 실행은 12-11 밤에 하고, 그 실행과 CPU 작업을 겹치지 않는다.
 
 ## 5. 한계 (카드에도 적음)
 
