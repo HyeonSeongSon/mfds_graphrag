@@ -31,3 +31,5 @@ data/runs/
 # adapter B training data (generated; contains disposition text). Only the data card is committed
 data/ft/*
 !data/ft/card.md
+# domain imatrix calibration text (law · notice bodies) and imatrix files
+data/imatrix/

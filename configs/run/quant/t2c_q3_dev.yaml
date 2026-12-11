@@ -1,0 +1,12 @@
+# 양자화 dev 선별 Text2Cypher(3주차 D4 밤): 4B q3 + 베이스 few-shot(text2cypher.md, 어댑터 B 미채택이라 PREREG 346 · 354행).
+# 같은 종류 설정끼리 model_file만 다르다. 서버: scripts/serve_llama_quant.ps1 -Gguf models/qwen3-4b/qwen3-4b-Q3_K_M.gguf. dev 설정이라 frozen_amendment가 없다.
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-Q3_K_M.gguf
+prompt_file: configs/prompts/text2cypher.md
+hash_files:
+  - configs/prompts/fewshot_examples.yaml
+  - configs/prompts/text2cypher_head.md
+  - scripts/serve_llama_quant.ps1

@@ -87,7 +87,7 @@ AMENDMENTS 24 (9) · (10)과 D1 · D2 플랜이 "week3-notes에 적는다"고 �
     - 가린 문장이 바뀐다(오타가 가림 밖에 있다).
     - 슬롯 검사 결과가 그대로다.
   - 숫자 · 영문은 건드리지 않는다. 위치 · 원문자 · 새 글자 · 연산을 기록한다. 정답 Cypher는 그대로 두고, 다시 검사하지 않는다.
-  - 슬롯 밖에만 넣기로 한 것은 12-10 사용자 결정이다. 한계는 5절에 적었다.
+  - 슬롯 밖에만 넣기로 한 것은 12-10 사용자 결정이다. 한계는 6절에 적었다.
 - **근접 중복(PREREG 4-4)**
   - 학습 문장을 가린 뒤 5-gram Jaccard 0.8 이상이면 그 문장만 뺀다. PREREG 4-4(271행)의 "평가 문항과 근접 중복인 학습 문장은 버립니다"에 따라 문장 단위로 뺀다. 원문이 걸려도 그 원문의 바꿔 쓰기는 따로 판정한다.
   - **오타 전 문장과 오타 뒤 문장을 둘 다 비교한다.**
@@ -376,7 +376,44 @@ AMENDMENTS 24 (9) · (10)과 D1 · D2 플랜이 "week3-notes에 적는다"고 �
   - 나머지 20개 의도는 82 ~ 100%이고 no_query는 56/56이다.
 - 참고: 낮은 의도 세 개 가운데 둘(`articles_cited_by_article` · `m2_case_ref_delegated`)은 D2에서 방향 · 범위 규칙을 둔 의도다(3-2절). test 공문서 T4-M2(60%, 베이스 70%)와 함께 미채택 뒤 탐색 과제로만 남긴다. test는 다시 하지 않는다(PREREG 350행).
 
-## 5. 한계 (카드에도 적음)
+## 5. 양자화(imatrix · dev 선별) (12-11)
+
+어댑터 B 미채택(4-4)이라 양자화 운영점의 Text2Cypher는 베이스 4B few-shot으로 잰다(PREREG 346 · 354행). 플랜: 12-11 "imatrix + 밤 dev 선별"(사용자 승인).
+
+### 5-1. 도메인 imatrix 보정 텍스트 (`scripts/imatrix_calib.py`)
+
+- 규칙(PREREG 379행, PLAN C3 774행): 법령 · 고시 본문만, 평가 문항 문장 · 평가 원천 제외, 약 30만 자.
+  - 법령별 균등(12-11 사용자 결정): 법령 87개 묶음 + 근거 법령 없는 고시 1묶음을 라운드로빈으로 돈다. 고시는 BASED_ON_LAW(AdminRule → Article | Paragraph) 대상 uid의 law_id 가운데 링크가 가장 많은 법령(같으면 작은 law_id)에 묶고, 묶음 안에서 법령 조문과 번갈아 둔다.
+  - 행정규칙은 고시만(예규 · 훈령 제외). 법령 조문은 `effective_to IS NULL`. 이 DB에는 `effective_to` 속성이 아예 없어 3,745조문 모두 현행이다.
+  - 누수 검사(라운드로빈 전 전체 후보에 적용): 가리지 않은 평가 문항(exclusion_ids `questions`, v1 구어체 `strings.json`, v1-r1 dev · test · refusal · 구어체의 `question` · `question_unmasked`) 가운데 공백 뺀 20자 이상 문장에 대해 포함 계수(문자 5-gram) ≥ 0.8 또는 그대로 포함이면 뺀다. 범위 밖 법령명(`refusal.law_names`)이 든 조문도 뺀다. 판례 · 처분 노드는 읽지 않는다.
+  - 멈춤: 제외가 전체 후보의 1% 초과이거나 한 묶음 50% 이상이면 출력 없이 종료.
+- 결과(12-11 14:59): 후보 6,804조문(법령 3,745 · 고시 3,059) → 제외 58(모두 범위 밖 법령명, 0.85%, 평가 문항 포함 0) → 685조문(법령 493 · 고시 192), **299,996자**.
+  - 묶음 88개, 묶음별 828 ~ 21,412자(중앙값 2,880, 조문 4 ~ 9개). 제외가 가장 많은 묶음도 6/206.
+  - 독립 확인: 20자 이상 평가 문항 2,833개 각각의 보정 텍스트 전체 대비 포함 계수 최대 0.721(0.8 이상 0). 높은 값은 긴 법령명(예: 20자 넘는 법률 이름) 때문이다.
+  - `calib.txt` sha256 797b1d273745, `imatrix_calib.py` 46129793a74d(실행 때 HEAD 4288d0c · dirty 3, 커밋 전 실행). 그래프 결과 해시 e7e6810aa821. 파일은 `data/imatrix/`(git 밖, .gitignore에 추가).
+  - 테스트 `tests/test_imatrix_calib.py` 16개.
+
+### 5-2. imatrix · imatrix Q4
+
+- `llama-imatrix`(b11913, sha256 55dd724d8b72) `-m qwen3-4b-f16.gguf -c 512 -ngl 18 -fa on`: 418청크(약 21만 토큰), 14:59 ~ 15:07, Final PPL 5.1431 ± 0.0414. `imatrix-4b-domain.gguf` 7,752,832바이트 e756327cbeb6.
+- `llama-quantize --imatrix … Q4_K_M`(AMENDMENTS 11 도구 3624e5efdb0a, f16 8a5340078ec5): `qwen3-4b-imatrix-Q4_K_M.gguf` 2,497,281,120바이트 4052771bf7e2, 4.95 BPW, file_type 15, 텐서 398.
+  - GGUF 메타데이터: `quantize.imatrix.file` · `dataset` = `data/imatrix/calib.txt` · `entries_count` 252 · `chunks_count` 418. 기준 Q4에는 이 키가 없다.
+
+### 5-3. 밤 dev 선별 준비
+
+- 도구 `scripts/quant_dev.py`(warmup · vram · summary · select), 기동 `scripts/serve_llama_quant.ps1`(인자는 4B 기동과 같고 `-m` · `-ngl` · `-lv`만), 설정 `configs/run/quant/{answer,t2c}_{q8,q5,q4,iq4,q3}_dev.yaml`(같은 종류끼리 `model_file`만 다름, 답변은 2주차 dev 서브그래프 파일 파일 모드, Text2Cypher는 베이스 few-shot). 테스트 `tests/test_quant_dev.py` 21개.
+- 선별 규칙(PREREG 355 ~ 361행): 고정 순서 Q5 → Q4 → imatrix Q4 → Q3, 자격(전 층 적재 + 공유 메모리 증가 ≤ 허용 오차)이 있고 두 주 지표 각각 (후보 − Q8) ≥ −5%p인 후보 중 뒤쪽부터 최대 2개. 대체 구성 = 자격 있는 첫 후보.
+  - 답변 주 지표 "전체"는 `cite_hit` Σk/Σn(유형별 행 합산). API 대비 비율 "전체"(`score.py merged(types)`)와 같은 문항 단위 합산이며 T7을 포함한다. dev에서 T4-M4 6문항은 정답 미확정이라 빠진다(n 133).
+  - 답변 채점 인자 `--evalset eval/evalset/v1-r1 --m4-answers eval/evalset/v1-r1/m4_resolved_retrieval.json --judgments eval/label_audit_judgments.csv`: 2주차 4B test 답변을 다시 채점해 `answers_main_4b.json`의 `cite_hit` 유형별 값이 모두 같음을 확인(거절 기록을 넣지 않아 T5 행만 다름).
+- **CUDA 시스템 메모리 대체 정책: 기본값**(12-11 사용자 확인, 바꾸지 않음). 기본값에서는 대체가 켜져 있어 VRAM 넘침이 공유 메모리로 조용히 넘어간다. RTX 2060은 6,144MiB라 `memory.used`로는 넘침을 못 잡으므로 자격은 어댑터 공유 메모리 증가량으로 본다.
+- 낮 시험 기동(15:1x, 기준 Q4, 답변 dev 10문항)
+  - `-lv` 영향: 생성 속도 `-lv 3` 71.71 · 71.73, `-lv 4` 71.86 · 71.67 tok/s(3 → 4 → 3 → 4). 차이 0.2% 이내라 **밤 측정은 `-lv 4`**로 하고 층 수는 측정 서버의 시작 로그에서 읽는다. `-lv 3` 로그에는 층 수 줄이 없다(`offloaded 37/37 layers to GPU`는 `-lv 4`에서만). 로그 크기 11KB → 58KB.
+  - 공유 메모리 평소값(넘침 없는 기준 Q4): 어댑터 증가 112.6MiB, llama-server 프로세스 110.0MiB(CUDA_Host 버퍼 등). 플랜의 기본 허용 오차 64MiB로는 넘침 없는 구성도 탈락하므로 **`ADAPTER_SHARED_TOL_MIB` = 177**(올림 113 + 64), **`PROC_SHARED_NORMAL_MIB` = 110**으로 정했다.
+  - **Q8 `-ngl 99`**: 37/37층 적재, 어댑터 증가 111.2MiB(≤ 177), 프로세스 110.0MiB, VRAM 최대 5,577MiB → 넘침 없음. 밤에는 99로 띄운다. CPU 쪽 버퍼는 `CPU_Mapped` 394MiB(층 밖 텐서, mmap)뿐이고 CUDA_Host 가중치 버퍼는 없다(기준 Q4도 `CPU_Mapped` 304MiB).
+  - 공유 메모리 기록 간격: `Get-Counter`가 느려 표본 간격이 약 1.1 ~ 1.6초다(목표 1초).
+- **답변 dev 건수:** dev main은 165문항(`dev_main.jsonl` · 2주차 `dev.jsonl`)이다. PREREG 366행은 속도를 "dev 답변 실행(150문항)"에서 잰다고 적었다. 속도는 실제 165문항 실행에서 잰다(AMENDMENTS 26 목록에 적음).
+
+## 6. 한계 (카드에도 적음)
 
 - 코드 오타는 슬롯 밖에만 넣었다. PLAN C1 756행의 "정답 Cypher는 정규 슬롯 값을 그대로 둔다"는 슬롯 오타도 허용하는 문장이라 이와 다르다. 그래서 법령명 · 성분명 같은 슬롯 오타에는 강해지지 않는다.
 - 교사 요청 문구의 사소한 점 2가지는 고치려면 새 AMENDMENTS가 필요해 그대로 보냈다. 시험의 성분 표기 불일치는 0/30이었다.

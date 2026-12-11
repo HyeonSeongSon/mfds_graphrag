@@ -1,0 +1,19 @@
+# 양자화 dev 선별 답변(3주차 D4 밤, PREREG 4-5 양자화 운영점 · 보고 · 측정): 4B iq4 파일 모드, 2주차 dev 서브그래프 파일(AMENDMENTS 18 ce5b0747c943).
+# 정규화 · 경로 분류 · 검색을 하지 않는다(파일 모드). 같은 실행의 timings로 속도를 잰다. 같은 종류 설정끼리 model_file만 다르다.
+# 서버: scripts/serve_llama_quant.ps1 -Gguf models/qwen3-4b/qwen3-4b-imatrix-Q4_K_M.gguf. dev 설정이라 frozen_amendment가 없다.
+task: answer
+system: answer
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-imatrix-Q4_K_M.gguf
+prompt_file: configs/prompts/answer.md
+answer_prompt_file: configs/prompts/answer.md
+subgraph_files:
+  dev_main: data/runs/subgraph/answer_4b_graph/dev_main.jsonl
+hash_files:
+  - configs/prompts/answer.md
+  - data/runs/subgraph/answer_4b_graph/dev_main.jsonl
+  - mfds/pipeline/answer.py
+  - mfds/pipeline/llm.py
+  - mfds/pipeline/systems.py
+  - scripts/serve_llama_quant.ps1
