@@ -469,6 +469,7 @@ AMENDMENTS 24 (9) · (10)과 D1 · D2 플랜이 "week3-notes에 적는다"고 �
 - 구성별 행(`quant_dev.py TEST_ROWS`): Q8 · imatrix Q4는 답변 · Text2Cypher 세 행씩, 기준 Q4는 답변 세 행(Text2Cypher 재사용), Q5는 답변 · Text2Cypher main · refusal만. 구어체 행은 줄이지 않는다(PLAN 247행, 추정 약 9.5 ~ 10.5시간).
 - 판정 도구 `quant_dev.py`: `check`(기록 완전성 · meta · 커밋, 기대 id = `run.py select`), `noninf`(T7 제외 답변 · Text2Cypher 전체 하한, 고정 순서 q4 → iq4, 대체 q5), `table`(VRAM 세 칸). dev 기록으로 `noninf --split dev`를 시험 실행해 예외 없음 · 순서 · 짝 n 105를 확인했다(수치는 판정에 쓰지 않음).
 - 기록 경로 이름은 `data/runs/quant/<구성>/{answer,t2c}_test{,_refusal,_colloquial}.jsonl`이다(플랜의 `test{…}.jsonl`에서 종류 접두사를 붙임).
+- **AMENDMENTS 26 기록(2026-12-11 18:12 KST, 커밋 1 1421abc 뒤):** G0 0 ~ 5 통과(pytest 886 · 2 건너뜀, G0-3 누락 0, 그래프 e7e6810aa821, G0-4 파일 모두 블록 안, prereg check). 기록 뒤 확인: id 26, test 설정 7개의 freeze 해시 모두 항목 안 · 가드 통과, Text2Cypher 세 설정 정규화 CacheMiss 0. 다음: (사용자) 커밋 2 → 양자화 test.
 
 ## 6. 한계 (카드에도 적음)
 
