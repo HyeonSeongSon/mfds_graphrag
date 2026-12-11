@@ -1,0 +1,24 @@
+# 양자화 test 답변(3주차 D5, AMENDMENTS 26 동결): 4B iq4 파일 모드, answer_8b_file_test.yaml(18)과 같은 2주차 test 서브그래프 파일.
+# 행: --set main · refusal · colloquial(구성별 행은 scripts/quant_dev.py TEST_ROWS, q5는 main · refusal만). 같은 종류 설정끼리 model_file만 다르다.
+# 서버: scripts/serve_llama_quant.ps1 -Gguf models/qwen3-4b/qwen3-4b-imatrix-Q4_K_M.gguf -Ngl 99 -Lv 4. 행마다 /props 모델 · 37/37층 · n_ctx_slot 8192를 확인한다.
+task: answer
+system: answer
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-imatrix-Q4_K_M.gguf
+prompt_file: configs/prompts/answer.md
+answer_prompt_file: configs/prompts/answer.md
+subgraph_files:
+  test_main: data/runs/subgraph/answer_4b_graph/test_main.jsonl
+  test_refusal: data/runs/subgraph/answer_4b_graph/test_refusal.jsonl
+  test_colloquial: data/runs/subgraph/answer_4b_graph/test_colloquial.jsonl
+hash_files:
+  - configs/prompts/answer.md
+  - data/runs/subgraph/answer_4b_graph/test_colloquial.jsonl
+  - data/runs/subgraph/answer_4b_graph/test_main.jsonl
+  - data/runs/subgraph/answer_4b_graph/test_refusal.jsonl
+  - mfds/pipeline/answer.py
+  - mfds/pipeline/llm.py
+  - mfds/pipeline/systems.py
+  - scripts/serve_llama_quant.ps1
+frozen_amendment: 26

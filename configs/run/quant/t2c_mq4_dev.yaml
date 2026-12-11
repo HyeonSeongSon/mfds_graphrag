@@ -1,0 +1,14 @@
+# 병합 Q4 Text2Cypher dev(3주차 D5, 탐색 · dev만, AMENDMENTS 26): 어댑터 B (a)를 원본 bf16에 합친 가중치(scripts/merge_lora.py)
+# → convert_hf_to_gguf f16 → llama-quantize Q4_K_M(imatrix 없음, 기준 Q4와 같은 경로). 학습 형식 그대로(text2cypher_head.md, few-shot 없음).
+# 비교 대상: 런타임 LoRA dev(configs/run/t2c_4b_lora.yaml, data/runs/t2c_4b_lora/dev*.jsonl). 답변은 PREREG 354행대로 베이스라 돌리지 않는다.
+# 서버: scripts/serve_llama_quant.ps1 -Gguf models/ft/adapter_b_a/merged-Q4_K_M.gguf -Ngl 99 -Lv 4. 실행 전 /lora-adapters 빈 목록 · /props 모델 경로 확인.
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/ft/adapter_b_a/merged-Q4_K_M.gguf
+prompt_file: configs/prompts/text2cypher_head.md
+hash_files:
+  - models/ft/adapter_b_a/merged/merge_report.json
+  - scripts/merge_lora.py
+  - scripts/serve_llama_quant.ps1

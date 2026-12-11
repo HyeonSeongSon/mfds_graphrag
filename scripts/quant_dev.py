@@ -12,6 +12,14 @@
 
 경로(구성 q마다): data/runs/quant/<q>/{answer_dev.jsonl, t2c_dev.jsonl, vram.csv, server.log, summary.json}
   중단 뒤 다시 돌림: <q>/rerun/(품질 · 속도 모두 이것 기준), 재측정: <q>/remeasure/(자격 · 속도 · VRAM만).
+
+test 판정(3주차 D5, PREREG 360 · 361행, AMENDMENTS 26):
+- check: TEST_ROWS의 모든 기록이 다 있는지(기대 id = eval/run.py select와 같은 인자, 건수 상수로 한 번 더 대조), meta(split · set ·
+  input · task · system · 설정 경로 · 설정 해시 · partial · stopped · 커밋 · dirty)를 본다. 하나라도 다르면 멈춘다.
+  score.py는 기록이 없는 문항을 오류로 채점하므로(219 ~ 220행) 빠진 줄이 조용히 오답이 되는 것을 여기서 막는다.
+- noninf: check 뒤, (후보 − Q8) 짝 차이 95% 신뢰구간 하한. 답변 주 지표 = cite_hit를 T7(NO_TEST)을 뺀 유형에서 문항 단위로
+  합친 것(> −2%p), Text2Cypher 주 지표 = score_cypher "전체"(> −3%p). dev 선별 후보에만 고정 순서 앞부터 적용, 앞 후보가
+  통과해야 뒤 후보를 주장한다. 운영점 = 마지막으로 주장한 후보, 없으면 대체 구성. 대체 구성은 차이 · 구간만 보고한다.
 """
 from __future__ import annotations
 
@@ -23,12 +31,14 @@ import re
 import subprocess
 import sys
 import time
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "data" / "runs" / "quant"
 SELECTION = ROOT / "eval" / "quant_dev_selection.json"
+TEST_RESULT = ROOT / "eval" / "quant_test_result.json"
 
 REF = "q8"
 ORDER = ["q5", "q4", "iq4", "q3"]                 # PREREG 356행 고정 순서(앞 → 뒤)
@@ -40,6 +50,30 @@ PROC_SHARED_NORMAL_MIB = 110.0                    # 12-11 낮 시험: 넘침 없
 PROC_MARGIN_MIB = 16.0
 EPS = 1e-9
 WARMUP_TEXT = "다음 문장을 한 줄로 다시 써 주세요: 오늘 회의는 오후 세 시에 시작합니다."   # 평가 밖 고정 문장
+
+# ---- test 판정(AMENDMENTS 26)
+NONINF_ANSWER_LO = -0.02                          # PREREG 360행: 답변 주 지표 하한 > −2%p
+NONINF_T2C_LO = -0.03                             # PREREG 360행: Text2Cypher 주 지표 하한 > −3%p(score_cypher.NONINF_LO)
+ANSWER_EXCLUDE = ("T7",)                          # 사용자 결정(12-11): 답변 주 지표 전체에서 T7을 뺌(score.NO_TEST)
+EVALSET = "eval/evalset/v1-r1"
+M4_ANSWERS = "eval/evalset/v1-r1/m4_resolved_retrieval.json"
+JUDGMENTS = "eval/label_audit_judgments.csv"
+T2C_GOLD = "data/runs/gold/t2c_gold_v1-r1.json"
+ROW_SUFFIX = {"main": "", "refusal": "_refusal", "colloquial": "_colloquial"}
+TASK_PREFIX = {"answer": "answer", "cypher": "t2c"}
+EXPECTED_N = {("answer", "main"): 986, ("answer", "refusal"): 150, ("answer", "colloquial"): 1102,
+              ("cypher", "main"): 450, ("cypher", "refusal"): 150, ("cypher", "colloquial"): 600}
+# 구성별로 돌리는 행(PREREG 358 · 362행, 사용자 결정 2): 이 목록 밖 행은 돌리지 않는다. q4 Text2Cypher는 2주차 기록 재사용.
+TEST_ROWS = {
+    "q8": {"answer": ("main", "refusal", "colloquial"), "cypher": ("main", "refusal", "colloquial")},
+    "q4": {"answer": ("main", "refusal", "colloquial"), "cypher": ("main", "refusal", "colloquial")},
+    "iq4": {"answer": ("main", "refusal", "colloquial"), "cypher": ("main", "refusal", "colloquial")},
+    "q5": {"answer": ("main", "refusal"), "cypher": ("main", "refusal")},
+}
+REUSED = {("q4", "cypher")}                       # 2주차 기록 재사용(AMENDMENTS 23 동결 해시)
+REUSED_CONFIG = "configs/run/t2c_4b_test.yaml"
+REUSED_COMMIT = "1d616e0"
+REUSED_SHA = {"main": "eca711396884", "refusal": "080942a3ac3b", "colloquial": "855707d39544"}
 
 PS_LOOP = r"""
 $ErrorActionPreference = 'SilentlyContinue'
@@ -223,6 +257,211 @@ def select(scores: dict, summaries: dict, prior: dict | None = None, override: d
     return out
 
 
+# ---------------------------------------------------------------- test 판정
+
+def test_paths(q: str, task: str, row: str, base: Path = RUNS) -> tuple[Path, str]:
+    """(기록 경로, 설정 경로 문자열 = meta의 config_path와 같은 꼴)."""
+    if (q, task) in REUSED:
+        return ROOT / "data" / "runs" / "t2c_4b" / f"test{ROW_SUFFIX[row]}.jsonl", REUSED_CONFIG
+    p = TASK_PREFIX[task]
+    return base / q / f"{p}_test{ROW_SUFFIX[row]}.jsonl", f"configs/run/quant/{p}_{q}_test.yaml"
+
+
+def record_problems(recs: list[dict], meta: dict | None, *, row: str, task: str, system: str, config_path: str,
+                    config_sha: str, expected_ids: set[str], n_expected: int) -> list[str]:
+    """한 행 기록의 문제 목록(빈 목록이면 통과). 기대 id는 run.py select 결과."""
+    bad = []
+    if meta is None:
+        return ["meta 없음"]
+    want = {"split": "test", "set": row, "input": "headline", "task": task, "system": system,
+            "config_path": config_path, "config_sha256": config_sha}
+    for k, v in want.items():
+        if meta.get(k) != v:
+            bad.append(f"meta {k} 다름")
+    if meta.get("partial"):
+        bad.append("partial 실행")
+    if meta.get("stopped"):
+        bad.append("연속 오류로 멈춘 실행")
+    if len(expected_ids) != n_expected:
+        bad.append(f"select 결과 {len(expected_ids)} ≠ 건수 상수 {n_expected}")
+    ids = [r.get("id") for r in recs]
+    dup = sum(1 for n in Counter(ids).values() if n > 1)
+    if dup:
+        bad.append(f"중복 id {dup}개")
+    got = set(ids)
+    if expected_ids - got:
+        bad.append(f"빠진 id {len(expected_ids - got)}개")
+    if got - expected_ids:
+        bad.append(f"기대 밖 id {len(got - expected_ids)}개")
+    return bad
+
+
+def commit_problems(metas: dict[str, dict], reused: set[str], commit: str | None) -> list[str]:
+    """이번 기록은 모두 같은 커밋(주면 그 커밋) · dirty 0, 재사용 기록은 REUSED_COMMIT · dirty 0."""
+    bad, new = [], {}
+    for k, m in metas.items():
+        c, d = str(m.get("git_commit") or ""), m.get("git_dirty")
+        if d != 0:
+            bad.append(f"{k}: git_dirty {d}")
+        if k in reused:
+            if not c.startswith(REUSED_COMMIT):
+                bad.append(f"{k}: 재사용 기록 커밋 다름")
+        else:
+            new[k] = c
+            if commit and not c.startswith(commit):
+                bad.append(f"{k}: 커밋이 {commit}이 아님")
+    if len(set(new.values())) > 1:
+        bad.append(f"이번 기록의 커밋이 하나가 아님 {sorted(set(v[:12] for v in new.values()))}")
+    return bad
+
+
+def pooled_main(main: dict[str, dict[str, int]], exclude: tuple[str, ...] = ANSWER_EXCLUDE) -> dict[str, int]:
+    """유형 → id → 주 지표를 문항 단위로 합친다(exclude 유형은 뺌)."""
+    out: dict[str, int] = {}
+    for t, m in main.items():
+        if t in exclude:
+            continue
+        for i, v in m.items():
+            if i in out:
+                raise ValueError(f"같은 id가 두 유형에 있음: {t}")
+            out[i] = v
+    return out
+
+
+def test_order(selection: dict) -> tuple[list[str], str | None]:
+    """(dev 선별 후보를 고정 순서 앞 → 뒤로, 대체 구성). 선별이 확정되지 않았으면 멈춘다."""
+    if not selection.get("final"):
+        raise ValueError("dev 선별이 확정되지 않았다")
+    cands = selection.get("candidates") or []
+    return [q for q in ORDER if q in cands], selection.get("fallback")
+
+
+def decide(order: list[str], fallback: str | None, res: dict) -> dict:
+    """res = {q: {"answer": {"lo": ..}, "t2c": {"lo": ..}}}. 앞 후보가 통과해야 뒤 후보를 주장한다(PREREG 360 · 361행)."""
+    steps, claimed, chain = {}, [], True
+    for q in order:
+        ok_a = res[q]["answer"]["lo"] > NONINF_ANSWER_LO
+        ok_t = res[q]["t2c"]["lo"] > NONINF_T2C_LO
+        passed = bool(ok_a and ok_t)
+        claim = chain and passed
+        steps[q] = {"answer_pass": bool(ok_a), "t2c_pass": bool(ok_t), "passed": passed, "claimable": claim}
+        if claim:
+            claimed.append(q)
+        else:
+            chain = False
+    return {"order": order, "steps": steps, "claimed": claimed,
+            "operating_point": claimed[-1] if claimed else fallback, "by_fallback": not claimed,
+            "fallback": fallback, "fallback_descriptive_only": fallback not in order}
+
+
+def _eval_imports():
+    for p in (ROOT, ROOT / "eval"):
+        if str(p) not in sys.path:
+            sys.path.insert(0, str(p))
+    import prereg
+    import run as R
+    import score as S
+    import score_cypher as SC
+    return prereg, R, S, SC
+
+
+def check_all(commit: str | None = None, base: Path = RUNS) -> dict:
+    """TEST_ROWS의 모든 기록을 확인한다. 문제가 있으면 SystemExit."""
+    import yaml
+    _, R, S, _ = _eval_imports()
+    ev = ROOT / EVALSET
+    out, problems, metas, reused = {}, [], {}, set()
+    for q, tasks in TEST_ROWS.items():
+        for task, rows in tasks.items():
+            for row in rows:
+                path, cfg_rel = test_paths(q, task, row, base)
+                key = f"{q} {task} {row}"
+                if not path.exists():
+                    problems.append(f"{key}: 기록 없음")
+                    continue
+                cfg = yaml.safe_load((ROOT / cfg_rel).read_text(encoding="utf-8"))
+                mp = S.meta_path(path)
+                meta = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else None
+                items, _ = R.select(ev, "test", cfg["task"], row, "headline", R.SYSTEMS[cfg["system"]].types)
+                recs = read_jsonl(path)
+                bad = record_problems(recs, meta, row=row, task=cfg["task"], system=cfg["system"], config_path=cfg_rel,
+                                      config_sha=R.config_sha256(ROOT / cfg_rel), expected_ids={x["id"] for x in items},
+                                      n_expected=EXPECTED_N[(cfg["task"], row)])
+                if (q, task) in REUSED:
+                    reused.add(key)
+                    if not R.file_sha(path).startswith(REUSED_SHA[row]):
+                        bad.append("재사용 파일 해시가 AMENDMENTS 23 기록과 다름")
+                problems += [f"{key}: {b}" for b in bad]
+                if meta is not None:
+                    metas[key] = meta
+                out[key] = {"n": len(recs), "status": dict(Counter(str(r.get("status")) for r in recs)),
+                            "sha256": R.file_sha(path)[:12]}
+    problems += commit_problems(metas, reused, commit)
+    for k, v in out.items():
+        print(f"{k}\tn={v['n']}\t{v['status']}\t{v['sha256']}")
+    if problems:
+        raise SystemExit("기록 확인 실패:\n  " + "\n  ".join(problems))
+    print("기록 확인 통과")
+    return out
+
+
+def score_both(split: str, ans_specs: dict[str, str], t2c_specs: dict[str, str]) -> tuple[dict, dict, int, int]:
+    """(답변 문항별 주 지표 {q: {id: 0/1}}(T7 뺌), Text2Cypher 표 {q: table 결과}, seed, n_boot). score.py · score_cypher와 같은
+    입력 · 함수로 계산한다."""
+    prereg, _, S, SC = _eval_imports()
+    c = prereg.read_constants(ROOT)
+    seed, n_boot = c["BOOTSTRAP_SEED"], c["BOOTSTRAP_N"]
+    ev = ROOT / EVALSET
+    items = S.load_items(ev, split)
+    deleted, known = S.article_index(ROOT, c["SNAPSHOT"])
+    m4 = json.loads((ROOT / M4_ANSWERS).read_text(encoding="utf-8"))
+    ex = S.audit_exclusions(ev.parent, ROOT / JUDGMENTS, items)
+    excl = ex["ids"] | S.empty_answer_ids(items)
+    runs, covered = S.load_runs_meta([f"{q}={p}" for q, p in ans_specs.items()], split)
+    S.check_runs(items, runs, "답변", excl, m4, covered)
+    at = S.answer_table(items, runs, deleted, excl, m4, seed, n_boot, known)
+    ans = {q: pooled_main(v["main"]) for q, v in at.items()}
+    gold = json.loads((ROOT / T2C_GOLD).read_text(encoding="utf-8"))
+    if gold["evalset_test_sha256"] != SC.sha256(ev / "test.jsonl"):
+        raise SystemExit("정답 파일의 평가셋 해시가 채점 평가셋과 다름")
+    v1_refusal = {x["id"]: x for x in SC.refusal_items(ev, split)}
+    t_items = SC.t2c_items(ev, split) + list(v1_refusal.values())
+    t_runs, t_cov = S.load_runs_meta([f"{q}={p}" for q, p in t2c_specs.items()], split)
+    SC.check(t_items, t_runs, t_cov, set())
+    from mfds.refs import LawDict
+    lawdict = LawDict.from_snapshot(ROOT / "data" / "raw" / c["SNAPSHOT"])
+    held = SC.heldout_intents()
+    tabs = {q: SC.table(t_items, r, gold, v1_refusal, lawdict, held, set(), seed, n_boot) for q, r in t_runs.items()}
+    return ans, tabs, seed, n_boot
+
+
+def noninf(split: str, ans_specs: dict, t2c_specs: dict, order: list[str], fallback: str | None) -> dict:
+    _, _, S, SC = _eval_imports()
+    ans, tabs, seed, n_boot = score_both(split, ans_specs, t2c_specs)
+    res = {}
+    for q in [*order, *([fallback] if fallback and fallback not in order else [])]:
+        a = S.compare(ans[q], ans[REF], seed, n_boot)
+        t = SC.compare_rows(tabs[q], tabs[REF], seed, n_boot)["전체"]
+        res[q] = {"answer": {k: a[k] for k in ("n", "diff", "lo", "hi", "p", "b", "c")},
+                  "t2c": {k: t[k] for k in ("n", "diff", "lo", "hi", "p", "b", "c")},
+                  "n_answer_items": {"q": len(ans[q]), "ref": len(ans[REF])}}
+    dec = decide(order, fallback, res)
+    return {"split": split, "results": res, "decision": dec,
+            "answer_main_value": {q: (sum(v.values()) / len(v)) if v else None for q, v in ans.items()},
+            "t2c_main_value": {q: t["table"]["전체"]["main"]["value"] for q, t in tabs.items()},
+            "rules": {"answer_lo": NONINF_ANSWER_LO, "t2c_lo": NONINF_T2C_LO, "answer_exclude": list(ANSWER_EXCLUDE),
+                      "seed": seed, "n_boot": n_boot}}
+
+
+def vram_table(summaries: dict[str, dict]) -> list[str]:
+    """notes 5-4 표용 VRAM 세 칸(PREREG 365행: 기준값 · 최대 · 차이)."""
+    lines = ["| 구성 | VRAM 기준값(MiB) | VRAM 최대(MiB) | 차이(MiB) |", "|---|---|---|---|"]
+    for q in [REF, *ORDER]:
+        s = summaries[q]
+        lines.append(f"| {q} | {s['vram_base_mib']:,.1f} | {s['vram_max_mib']:,.0f} | {s['vram_delta_mib']:,.1f} |")
+    return lines
+
+
 # ---------------------------------------------------------------- 명령
 
 def cmd_warmup(a) -> int:
@@ -298,6 +537,40 @@ def cmd_select(a) -> int:
     return 0
 
 
+def cmd_check(a) -> int:
+    check_all(a.commit)
+    return 0
+
+
+def cmd_noninf(a) -> int:
+    order, fallback = test_order(json.loads(SELECTION.read_text(encoding="utf-8")))
+    names = [REF, *order, *([fallback] if fallback and fallback not in order else [])]
+    if a.split == "dev":   # 로직 시험(dev 기록): 기록 확인 없이, 결과는 eval/ 밖에만 쓴다
+        if not a.out or Path(a.out).resolve() == TEST_RESULT.resolve():
+            raise SystemExit("--split dev는 --out(eval/ 밖)이 필요하다")
+        ans = {q: str(RUNS / q / "answer_dev.jsonl") for q in names}
+        t2c = {q: str(RUNS / q / "t2c_dev.jsonl") for q in names}
+        checked = None
+    else:
+        checked = check_all(a.commit)
+        ans = {q: ",".join(str(test_paths(q, "answer", r)[0]) for r in ("main", "refusal")) for q in names}
+        t2c = {q: ",".join(str(test_paths(q, "cypher", r)[0]) for r in ("main", "refusal")) for q in names}
+    res = noninf(a.split, ans, t2c, order, fallback)
+    res.update({"records": checked, "at": datetime.now(timezone.utc).isoformat()})
+    out = Path(a.out) if a.out else TEST_RESULT
+    out.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    d = res["decision"]
+    print(json.dumps({"operating_point": d["operating_point"], "claimed": d["claimed"], "by_fallback": d["by_fallback"]},
+                     ensure_ascii=False))
+    return 0
+
+
+def cmd_table(a) -> int:
+    sums = {q: json.loads((paths_for(q)["memory"] / "summary.json").read_text(encoding="utf-8")) for q in [REF, *ORDER]}
+    print("\n".join(vram_table(sums)))
+    return 0
+
+
 def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
@@ -320,8 +593,16 @@ def main(argv=None) -> int:
     se.add_argument("--t2c-score", required=True)
     se.add_argument("--eligibility-override", nargs="*")
     se.add_argument("--note", default="")
+    ck = sub.add_parser("check")
+    ck.add_argument("--commit", help="이번 test 기록의 커밋(앞부분)")
+    ni = sub.add_parser("noninf")
+    ni.add_argument("--split", default="test", choices=["test", "dev"])
+    ni.add_argument("--commit")
+    ni.add_argument("--out")
+    sub.add_parser("table")
     a = ap.parse_args(argv)
-    return {"warmup": cmd_warmup, "vram": cmd_vram, "summary": cmd_summary, "select": cmd_select}[a.cmd](a)
+    return {"warmup": cmd_warmup, "vram": cmd_vram, "summary": cmd_summary, "select": cmd_select,
+            "check": cmd_check, "noninf": cmd_noninf, "table": cmd_table}[a.cmd](a)
 
 
 if __name__ == "__main__":

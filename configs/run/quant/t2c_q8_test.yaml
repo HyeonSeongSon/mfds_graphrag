@@ -1,0 +1,25 @@
+# 양자화 test Text2Cypher(3주차 D5, AMENDMENTS 26 동결): 4B q8 + 베이스 few-shot(text2cypher.md, 어댑터 B 미채택이라 PREREG 346 · 354행).
+# t2c_4b_test.yaml(16)과 model_file · 기동 스크립트만 다르다. 기준 Q4는 2주차 기록 재사용(설정 없음).
+# 구어체 정규화: normalizer_model은 기준 Q4 해시 그대로 두고 기준 Q4가 만든 캐시만 쓴다(세 구성 입력이 같아 Cypher 생성 차이만
+# 비교, 운영 구성과는 다름, AMENDMENTS 26). 서버: scripts/serve_llama_quant.ps1 -Gguf models/qwen3-4b/qwen3-4b-Q8_0.gguf -Ngl 99 -Lv 4.
+task: cypher
+system: text2cypher
+backend: local
+server: http://127.0.0.1:8082
+model_file: models/qwen3-4b/qwen3-4b-Q8_0.gguf
+prompt_file: configs/prompts/text2cypher.md
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: true
+hash_files:
+  - configs/prompts/fewshot_examples.yaml
+  - configs/prompts/normalize.md
+  - configs/prompts/text2cypher_head.md
+  - data/aliases/ingredient_ko.tsv
+  - mfds/pipeline/normalize.py
+  - scripts/prefill_normalize.py
+  - scripts/serve_llama_quant.ps1
+frozen_amendment: 26
