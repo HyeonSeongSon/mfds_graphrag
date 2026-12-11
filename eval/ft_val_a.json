@@ -1,0 +1,140 @@
+{
+ "adapter": {
+  "mode": "lora",
+  "path": "models/ft/adapter_b_a/lora-f16.gguf",
+  "scale": 1.0
+ },
+ "by_intent": {
+  "admin_rules_based_on_article": {
+   "match": 18,
+   "n": 23
+  },
+  "age_limit_of_ingredient": {
+   "match": 21,
+   "n": 23
+  },
+  "annex_of_law": {
+   "match": 24,
+   "n": 24
+  },
+  "article_text": {
+   "match": 23,
+   "n": 23
+  },
+  "articles_by_title_keyword": {
+   "match": 22,
+   "n": 23
+  },
+  "articles_cited_by_article": {
+   "match": 1,
+   "n": 20
+  },
+  "cases_referencing_article": {
+   "match": 7,
+   "n": 24
+  },
+  "combination_components": {
+   "match": 22,
+   "n": 22
+  },
+  "dispositions_by_article_list": {
+   "match": 18,
+   "n": 18
+  },
+  "dispositions_count_by_industry": {
+   "match": 24,
+   "n": 24
+  },
+  "dur_rules_of_ingredient": {
+   "match": 21,
+   "n": 21
+  },
+  "ingredient_by_alias": {
+   "match": 23,
+   "n": 23
+  },
+  "law_decree_and_rule": {
+   "match": 9,
+   "n": 11
+  },
+  "m1_delegated_articles": {
+   "match": 22,
+   "n": 22
+  },
+  "m2_case_ref_delegated": {
+   "match": 8,
+   "n": 23
+  },
+  "m2_disposition_basis_delegated": {
+   "match": 24,
+   "n": 24
+  },
+  "no_query": {
+   "match": 56,
+   "n": 56
+  },
+  "paragraph_text": {
+   "match": 23,
+   "n": 23
+  },
+  "parent_act_article": {
+   "match": 21,
+   "n": 23
+  },
+  "pregnancy_grade_of_ingredient": {
+   "match": 21,
+   "n": 22
+  },
+  "t2_pair_contraindication": {
+   "match": 54,
+   "n": 62
+  },
+  "t6_delegated_count": {
+   "match": 22,
+   "n": 24
+  },
+  "t6_pair_rules_by_ingredient": {
+   "match": 19,
+   "n": 21
+  }
+ },
+ "by_source": {
+  "original": {
+   "match": 76,
+   "n": 83
+  },
+  "paraphrase": {
+   "match": 352,
+   "n": 406
+  },
+  "typo": {
+   "match": 75,
+   "n": 90
+  }
+ },
+ "data": "data\\ft\\train_final.jsonl",
+ "exact_match": 0.8687,
+ "graph_hash": "e7e6810aa821b59f735078ede1e7e2447b03d88a46c1353470e39a66d20d8b2e",
+ "hashes": {
+  "ft_val": "b2a1137c5be2a8e915f4f83548628ae9ebdd976a4b7f8300a693a030c0cd9ae7",
+  "lora": "ad2aaef5c2483f542308bb4da0fd0cef10f58fd888229e38f2a0af7358bc871e",
+  "train_final": "51c2f727be5f0663cfa240327c86fea9165928a22f5c7b6e8d64db99f3e3d3bc"
+ },
+ "limit": null,
+ "limits": {
+  "max_tokens": 2048,
+  "retries": 2,
+  "timeout_s": 300
+ },
+ "lora": "models\\ft\\adapter_b_a\\lora-f16.gguf",
+ "match": 503,
+ "n": 579,
+ "over_limit": 0,
+ "reasons": {
+  "exec_syntax_error": 1,
+  "match": 503,
+  "wrong_result": 75
+ },
+ "server_model": "models/qwen3-4b/qwen3-4b-Q4_K_M.gguf",
+ "tag": "a"
+}

@@ -355,6 +355,27 @@ AMENDMENTS 24 (9) · (10)과 D1 · D2 플랜이 "week3-notes에 적는다"고 �
 - heldout_law(5문항)와 held-out 의도(80문항)는 155개 미만이라 기술 통계로만 보고한다.
 - dev(탐색)는 −2.9%p였지만 test는 +7.8%p였다. dev 70문항의 95% 구간이 [−15.7, +10.0]으로 넓어 서로 어긋나지 않는다.
 
+### 4-5. 내부 검증 `ft_val --tag a` (12-11 12:57 ~ 13:07, 보고용)
+
+- (b)를 돌리지 않아 설정 선택에 쓰지 않는다(AMENDMENTS 25 (7)). 요약은 `eval/ft_val_a.json`(문장 없음), 행별 기록은 `data/ft/val_a.jsonl`(git 밖)이다.
+- 실행 전 사고: PC가 잠든 사이 Docker Desktop이 내려가 Neo4j 연결이 거부됐다. 첫 실행은 첫 행의 정답 실행 전에 멈춰 기록 0행이다.
+  - Docker Desktop과 `mfds-neo4j`를 다시 띄우고 그래프 결과 해시 e7e6810aa821(동결 값)을 확인한 뒤 다시 돌렸다.
+  - test 네 행은 그 전(03:32)에 끝났고 모두 ok라 영향이 없다.
+- 서버: 기준 Q4 + LoRA (a), `/lora-adapters` 1개 · scale 1.0. 요약의 해시
+  - `ft_val.py` b2a1137c5be2(25와 같음)
+  - LoRA ad2aaef5c248
+  - `train_final` 51c2f727be5f
+  - 그래프 e7e6810aa821
+- **정확 일치 503/579 = 86.9%.** 이유: 일치 503 · 결과 다름 75 · 구문 오류 1, 200행 초과 0
+  - 출처별: 원문 76/83(91.6%) · 바꿔 쓰기 352/406(86.7%) · 오타 든 문장 75/90(83.3%)
+  - 낮은 의도
+    - `articles_cited_by_article` 1/20
+    - `cases_referencing_article` 7/24
+    - `m2_case_ref_delegated` 8/23
+    - `admin_rules_based_on_article` 18/23
+  - 나머지 20개 의도는 82 ~ 100%이고 no_query는 56/56이다.
+- 참고: 낮은 의도 세 개 가운데 둘(`articles_cited_by_article` · `m2_case_ref_delegated`)은 D2에서 방향 · 범위 규칙을 둔 의도다(3-2절). test 공문서 T4-M2(60%, 베이스 70%)와 함께 미채택 뒤 탐색 과제로만 남긴다. test는 다시 하지 않는다(PREREG 350행).
+
 ## 5. 한계 (카드에도 적음)
 
 - 코드 오타는 슬롯 밖에만 넣었다. PLAN C1 756행의 "정답 Cypher는 정규 슬롯 값을 그대로 둔다"는 슬롯 오타도 허용하는 문장이라 이와 다르다. 그래서 법령명 · 성분명 같은 슬롯 오타에는 강해지지 않는다.
