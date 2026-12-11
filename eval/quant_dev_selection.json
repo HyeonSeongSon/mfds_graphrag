@@ -1,0 +1,180 @@
+{
+ "status": {
+  "q5": "eligible",
+  "q4": "eligible",
+  "iq4": "eligible",
+  "q3": "eligible"
+ },
+ "overrides": {},
+ "final": true,
+ "diffs": {
+  "q5": {
+   "answer": -0.007518796992481203,
+   "t2c": 0.014285714285714235
+  },
+  "q4": {
+   "answer": -0.007518796992481203,
+   "t2c": 0.014285714285714235
+  },
+  "iq4": {
+   "answer": -0.015037593984962405,
+   "t2c": 0.014285714285714235
+  },
+  "q3": {
+   "answer": -0.06766917293233082,
+   "t2c": -0.12857142857142856
+  }
+ },
+ "passed": [
+  "q5",
+  "q4",
+  "iq4"
+ ],
+ "candidates": [
+  "iq4",
+  "q4"
+ ],
+ "fallback": "q5",
+ "no_full_gpu_operating_point": false,
+ "paths": {
+  "q8": {
+   "quality": "C:\\Users\\kikki\\Documents\\GitHub\\mfds_graphrag\\data\\runs\\quant\\q8",
+   "memory": "C:\\Users\\kikki\\Documents\\GitHub\\mfds_graphrag\\data\\runs\\quant\\q8",
+   "remeasured": "False"
+  },
+  "q5": {
+   "quality": "C:\\Users\\kikki\\Documents\\GitHub\\mfds_graphrag\\data\\runs\\quant\\q5",
+   "memory": "C:\\Users\\kikki\\Documents\\GitHub\\mfds_graphrag\\data\\runs\\quant\\q5",
+   "remeasured": "False"
+  },
+  "q4": {
+   "quality": "C:\\Users\\kikki\\Documents\\GitHub\\mfds_graphrag\\data\\runs\\quant\\q4",
+   "memory": "C:\\Users\\kikki\\Documents\\GitHub\\mfds_graphrag\\data\\runs\\quant\\q4",
+   "remeasured": "False"
+  },
+  "iq4": {
+   "quality": "C:\\Users\\kikki\\Documents\\GitHub\\mfds_graphrag\\data\\runs\\quant\\iq4",
+   "memory": "C:\\Users\\kikki\\Documents\\GitHub\\mfds_graphrag\\data\\runs\\quant\\iq4",
+   "remeasured": "False"
+  },
+  "q3": {
+   "quality": "C:\\Users\\kikki\\Documents\\GitHub\\mfds_graphrag\\data\\runs\\quant\\q3",
+   "memory": "C:\\Users\\kikki\\Documents\\GitHub\\mfds_graphrag\\data\\runs\\quant\\q3",
+   "remeasured": "False"
+  }
+ },
+ "speed": {
+  "q8": {
+   "gen_tok_s": 50.87603793660015,
+   "prompt_tok_s": 2119.0471234509264,
+   "cache_n": 123255,
+   "n_timed": 165
+  },
+  "q5": {
+   "gen_tok_s": 65.06254933467815,
+   "prompt_tok_s": 1948.4334512487637,
+   "cache_n": 123278,
+   "n_timed": 165
+  },
+  "q4": {
+   "gen_tok_s": 71.05065866592088,
+   "prompt_tok_s": 2003.3507666474786,
+   "cache_n": 123278,
+   "n_timed": 165
+  },
+  "iq4": {
+   "gen_tok_s": 71.34730614299812,
+   "prompt_tok_s": 1999.221317436606,
+   "cache_n": 123278,
+   "n_timed": 165
+  },
+  "q3": {
+   "gen_tok_s": 64.94878217498415,
+   "prompt_tok_s": 1795.8786638515737,
+   "cache_n": 123320,
+   "n_timed": 165
+  }
+ },
+ "memory_all": {
+  "q8": {
+   "layers_gpu": 37,
+   "layers_total": 37,
+   "vram_base_mib": 701.8,
+   "vram_max_mib": 5596.0,
+   "adapter_shared_delta_mib": 111.56700000000001,
+   "proc_shared_max_mib": 110.0,
+   "ngl": 99
+  },
+  "q5": {
+   "layers_gpu": 37,
+   "layers_total": 37,
+   "vram_base_mib": 690.0,
+   "vram_max_mib": 4738.0,
+   "adapter_shared_delta_mib": 165.434,
+   "proc_shared_max_mib": 110.0,
+   "ngl": 99
+  },
+  "q4": {
+   "layers_gpu": 37,
+   "layers_total": 37,
+   "vram_base_mib": 919.0,
+   "vram_max_mib": 4224.0,
+   "adapter_shared_delta_mib": 139.2956,
+   "proc_shared_max_mib": 110.0,
+   "ngl": 99
+  },
+  "iq4": {
+   "layers_gpu": 37,
+   "layers_total": 37,
+   "vram_base_mib": 822.0,
+   "vram_max_mib": 4049.0,
+   "adapter_shared_delta_mib": 137.012,
+   "proc_shared_max_mib": 110.0,
+   "ngl": 99
+  },
+  "q3": {
+   "layers_gpu": 37,
+   "layers_total": 37,
+   "vram_base_mib": 862.0,
+   "vram_max_mib": 3651.0,
+   "adapter_shared_delta_mib": 109.99999999999999,
+   "proc_shared_max_mib": 110.0,
+   "ngl": 99
+  }
+ },
+ "rules": {
+  "order": [
+   "q5",
+   "q4",
+   "iq4",
+   "q3"
+  ],
+  "diff_min": -0.05,
+  "max_pick": 2,
+  "adapter_tol_mib": 177.0,
+  "proc_normal_mib": 110.0,
+  "proc_margin_mib": 16.0
+ },
+ "scores": {
+  "q8": {
+   "answer": 0.48872180451127817,
+   "t2c": 0.5285714285714286
+  },
+  "q5": {
+   "answer": 0.48120300751879697,
+   "t2c": 0.5428571428571428
+  },
+  "q4": {
+   "answer": 0.48120300751879697,
+   "t2c": 0.5428571428571428
+  },
+  "iq4": {
+   "answer": 0.47368421052631576,
+   "t2c": 0.5428571428571428
+  },
+  "q3": {
+   "answer": 0.42105263157894735,
+   "t2c": 0.4
+  }
+ }
+}
