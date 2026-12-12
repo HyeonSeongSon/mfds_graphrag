@@ -1,0 +1,280 @@
+{
+ "rows": {
+  "q8": {
+   "layers": "37/37",
+   "vram_base_mib": 701.8,
+   "vram_max_mib": 5596.0,
+   "vram_delta_mib": 4894.2,
+   "adapter_shared_delta_mib": 111.6,
+   "gen_tok_s": 50.9,
+   "prompt_tok_s": 2119,
+   "n_timed": 165,
+   "eligibility": "ref",
+   "dev_diff": null,
+   "test": {
+    "answer": 0.5055096418732782,
+    "t2c": 0.5355555555555556,
+    "vs_q8": null,
+    "step": null
+   },
+   "refusal": {
+    "answer_refuse_ok": 0.66,
+    "t2c": 0.6866666666666666
+   },
+   "colloquial": {
+    "answer": {
+     "k": 352,
+     "n": 723,
+     "value": 0.48686030428769017
+    },
+    "answer_vs_q8": null,
+    "t2c": 0.42,
+    "t2c_vs_q8": null
+   }
+  },
+  "q5": {
+   "layers": "37/37",
+   "vram_base_mib": 690.0,
+   "vram_max_mib": 4738.0,
+   "vram_delta_mib": 4048.0,
+   "adapter_shared_delta_mib": 165.4,
+   "gen_tok_s": 65.1,
+   "prompt_tok_s": 1948,
+   "n_timed": 165,
+   "eligibility": "eligible",
+   "dev_diff": {
+    "answer": -0.007518796992481203,
+    "t2c": 0.014285714285714235
+   },
+   "test": {
+    "answer": 0.4986225895316804,
+    "t2c": 0.5755555555555556,
+    "vs_q8": {
+     "answer": {
+      "n": 726,
+      "diff": -0.006887052341597755,
+      "lo": -0.026170798898071612,
+      "hi": 0.012396694214876047,
+      "p": 0.5758493477318467,
+      "b": 23,
+      "c": 28
+     },
+     "t2c": {
+      "n": 450,
+      "diff": 0.040000000000000036,
+      "lo": 0.022222222222222254,
+      "hi": 0.06,
+      "p": 4.00543212890625e-05,
+      "b": 19,
+      "c": 1
+     },
+     "n_answer_items": {
+      "q": 726,
+      "ref": 726
+     }
+    },
+    "step": null
+   },
+   "refusal": {
+    "answer_refuse_ok": 0.68,
+    "t2c": 0.6666666666666666
+   }
+  },
+  "q4": {
+   "layers": "37/37",
+   "vram_base_mib": 919.0,
+   "vram_max_mib": 4224.0,
+   "vram_delta_mib": 3305.0,
+   "adapter_shared_delta_mib": 139.3,
+   "gen_tok_s": 71.1,
+   "prompt_tok_s": 2003,
+   "n_timed": 165,
+   "eligibility": "eligible",
+   "dev_diff": {
+    "answer": -0.007518796992481203,
+    "t2c": 0.014285714285714235
+   },
+   "test": {
+    "answer": 0.4724517906336088,
+    "t2c": 0.5266666666666666,
+    "vs_q8": {
+     "answer": {
+      "n": 726,
+      "diff": -0.03305785123966937,
+      "lo": -0.0537190082644628,
+      "hi": -0.012396694214876047,
+      "p": 0.0018415547884925443,
+      "b": 16,
+      "c": 40
+     },
+     "t2c": {
+      "n": 450,
+      "diff": -0.008888888888888946,
+      "lo": -0.03333333333333344,
+      "hi": 0.01777777777777778,
+      "p": 0.617719317029696,
+      "b": 16,
+      "c": 20
+     },
+     "n_answer_items": {
+      "q": 726,
+      "ref": 726
+     }
+    },
+    "step": {
+     "answer_pass": false,
+     "t2c_pass": false,
+     "passed": false,
+     "claimable": false
+    }
+   },
+   "refusal": {
+    "answer_refuse_ok": 0.64,
+    "t2c": 0.72
+   },
+   "colloquial": {
+    "answer": {
+     "k": 330,
+     "n": 723,
+     "value": 0.45643153526970953
+    },
+    "answer_vs_q8": {
+     "n": 723,
+     "diff": -0.03042876901798064,
+     "lo": -0.05394190871369292,
+     "hi": -0.006915629322268357,
+     "b": 23,
+     "c": 45,
+     "p": 0.01033766119369546
+    },
+    "t2c": 0.4066666666666667,
+    "t2c_vs_q8": {
+     "n": 450,
+     "diff": -0.013333333333333308,
+     "lo": -0.031111111111111145,
+     "hi": 0.0044444444444444176,
+     "b": 6,
+     "c": 12,
+     "p": 0.237884521484375,
+     "adopt_rule": false,
+     "noninf_rule": false
+    }
+   }
+  },
+  "iq4": {
+   "layers": "37/37",
+   "vram_base_mib": 822.0,
+   "vram_max_mib": 4049.0,
+   "vram_delta_mib": 3227.0,
+   "adapter_shared_delta_mib": 137.0,
+   "gen_tok_s": 71.3,
+   "prompt_tok_s": 1999,
+   "n_timed": 165,
+   "eligibility": "eligible",
+   "dev_diff": {
+    "answer": -0.015037593984962405,
+    "t2c": 0.014285714285714235
+   },
+   "test": {
+    "answer": 0.465564738292011,
+    "t2c": 0.5711111111111111,
+    "vs_q8": {
+     "answer": {
+      "n": 726,
+      "diff": -0.03994490358126718,
+      "lo": -0.06060606060606055,
+      "hi": -0.02066115702479332,
+      "p": 0.00011361060320691507,
+      "b": 13,
+      "c": 42
+     },
+     "t2c": {
+      "n": 450,
+      "diff": 0.03555555555555556,
+      "lo": 0.015555555555555545,
+      "hi": 0.05555555555555558,
+      "p": 0.0008554458618164062,
+      "b": 19,
+      "c": 3
+     },
+     "n_answer_items": {
+      "q": 726,
+      "ref": 726
+     }
+    },
+    "step": {
+     "answer_pass": false,
+     "t2c_pass": true,
+     "passed": false,
+     "claimable": false
+    }
+   },
+   "refusal": {
+    "answer_refuse_ok": 0.6133333333333333,
+    "t2c": 0.7
+   },
+   "colloquial": {
+    "answer": {
+     "k": 321,
+     "n": 723,
+     "value": 0.44398340248962653
+    },
+    "answer_vs_q8": {
+     "n": 723,
+     "diff": -0.04287690179806364,
+     "lo": -0.06639004149377592,
+     "hi": -0.02074688796680496,
+     "b": 20,
+     "c": 51,
+     "p": 0.00030316341355849296
+    },
+    "t2c": 0.4111111111111111,
+    "t2c_vs_q8": {
+     "n": 450,
+     "diff": -0.00888888888888889,
+     "lo": -0.024444444444444435,
+     "hi": 0.006666666666666654,
+     "b": 4,
+     "c": 8,
+     "p": 0.3876953125,
+     "adopt_rule": false,
+     "noninf_rule": true
+    }
+   }
+  },
+  "q3": {
+   "layers": "37/37",
+   "vram_base_mib": 862.0,
+   "vram_max_mib": 3651.0,
+   "vram_delta_mib": 2789.0,
+   "adapter_shared_delta_mib": 110.0,
+   "gen_tok_s": 64.9,
+   "prompt_tok_s": 1796,
+   "n_timed": 165,
+   "eligibility": "eligible",
+   "dev_diff": {
+    "answer": -0.06766917293233082,
+    "t2c": -0.12857142857142856
+   }
+  }
+ },
+ "operating_point": "q5",
+ "by_fallback": true,
+ "claimed": [],
+ "order": [
+  "q4",
+  "iq4"
+ ],
+ "fallback": "q5",
+ "inputs": {
+  "eval/quant_dev_selection.json": "d9eb25fca989",
+  "eval/quant_test_result.json": "9d5b49668d80",
+  "data/runs/quant/answers_test_score.json": "c2348e3ea119",
+  "data/runs/quant/answers_test_colloquial_score.json": "01e2e8f2e1b3",
+  "data/runs/quant/t2c_test_score.json": "204e0827a8e7",
+  "data/runs/quant/t2c_test_colloquial_score.json": "98c9227bad97"
+ },
+ "seed": 20261031,
+ "n_boot": 10000,
+ "at": "2026-12-12T04:46:30.194495+00:00"
+}

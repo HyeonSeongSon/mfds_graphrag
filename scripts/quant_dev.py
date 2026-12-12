@@ -39,6 +39,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "data" / "runs" / "quant"
 SELECTION = ROOT / "eval" / "quant_dev_selection.json"
 TEST_RESULT = ROOT / "eval" / "quant_test_result.json"
+TABLE = ROOT / "eval" / "quant_test_table.json"     # 양자화 표(report, 3주차 D5 결과 동결용)
+TEST_SCORES = ("answers_test_score", "answers_test_colloquial_score", "t2c_test_score", "t2c_test_colloquial_score")
+COLLOQUIAL_JUDGMENTS = "eval/colloquial_judgments.csv"
 
 REF = "q8"
 ORDER = ["q5", "q4", "iq4", "q3"]                 # PREREG 356행 고정 순서(앞 → 뒤)
@@ -453,6 +456,58 @@ def noninf(split: str, ans_specs: dict, t2c_specs: dict, order: list[str], fallb
                       "seed": seed, "n_boot": n_boot}}
 
 
+def colloquial_answers(ans_specs: dict[str, str]) -> tuple[dict, dict, int, int]:
+    """구어체 답변 행(PREREG 362행, 기술 통계)의 (문항별 주 지표 {q: {id: 0/1}}(T7 뺌), 유형별 cite_hit {q: {t: (k, n)}}, seed, n_boot).
+    score.py --colloquial --colloquial-judgments와 같은 입력 · 제외 규칙으로 계산한다."""
+    prereg, _, S, _ = _eval_imports()
+    c = prereg.read_constants(ROOT)
+    seed, n_boot = c["BOOTSTRAP_SEED"], c["BOOTSTRAP_N"]
+    ev = ROOT / EVALSET
+    main_items = S.load_items(ev, "test")
+    items = S.load_colloquial(ev, "test")
+    deleted, known = S.article_index(ROOT, c["SNAPSHOT"])
+    m4 = json.loads((ROOT / M4_ANSWERS).read_text(encoding="utf-8"))
+    ex = S.audit_exclusions(ev.parent, ROOT / JUDGMENTS, main_items)
+    cx = S.colloquial_exclusions(ev.parent, ROOT / COLLOQUIAL_JUDGMENTS, items)
+    excl = ex["ids"] | S.empty_answer_ids(main_items) | cx["ids"]
+    runs, covered = S.load_runs_meta([f"{q}={p}" for q, p in ans_specs.items()], "test")
+    S.check_runs(items, runs, "답변", excl, m4, covered)
+    at = S.answer_table(items, runs, deleted, excl, m4, seed, n_boot, known)
+    kn = {q: {t: (v["cite_hit"]["k"], v["cite_hit"]["n"]) for t, v in at[q]["table"].items()
+              if isinstance(v, dict) and "cite_hit" in v} for q in at}
+    return {q: pooled_main(v["main"]) for q, v in at.items()}, kn, seed, n_boot
+
+
+def build_table(selection: dict, result: dict, ans_s: dict, t2c_s: dict, ans_col: dict, t2c_col: dict,
+                col_cmp: dict) -> dict:
+    """양자화 표(PREREG 363 ~ 368행): 구성마다 적재 · VRAM(기준값 · 최대 · 차이) · 속도(dev 165) · dev 차이 · test 주 지표와
+    (− Q8) 차이 · 구간 · 판정, 거절 세트, 구어체 행(기술 통계). 값은 모두 이미 만든 결과 파일에서 옮기거나(col_cmp만 계산값) 합친다.
+    ans_s · t2c_s · t2c_col = score.py · score_cypher 결과 JSON, ans_col = 같은 꼴의 구어체 답변 JSON, col_cmp = {q: compare 결과}."""
+    dec = result["decision"]
+    rows = {}
+    for q in [REF, *ORDER]:
+        m, sp = selection["memory_all"][q], selection["speed"][q]
+        r = {"layers": f"{m['layers_gpu']}/{m['layers_total']}", "vram_base_mib": m["vram_base_mib"],
+             "vram_max_mib": m["vram_max_mib"], "vram_delta_mib": round(m["vram_max_mib"] - m["vram_base_mib"], 1),
+             "adapter_shared_delta_mib": round(m["adapter_shared_delta_mib"], 1), "gen_tok_s": round(sp["gen_tok_s"], 1),
+             "prompt_tok_s": round(sp["prompt_tok_s"]), "n_timed": sp["n_timed"], "eligibility": selection["status"].get(q, "ref"),
+             "dev_diff": selection["diffs"].get(q) if q != REF else None}
+        if q in result["answer_main_value"]:
+            r["test"] = {"answer": result["answer_main_value"][q], "t2c": result["t2c_main_value"][q],
+                         "vs_q8": result["results"].get(q), "step": dec["steps"].get(q)}
+            r["refusal"] = {"answer_refuse_ok": ans_s["answers"][q]["T5"]["refuse_ok"]["value"],
+                            "t2c": t2c_s["runs"][q]["거절 전체"]["main"]["value"]}
+        if q in ans_col["answers"]:
+            k = sum(x[0] for t, x in ans_col["answers"][q].items() if t not in ANSWER_EXCLUDE)
+            n = sum(x[1] for t, x in ans_col["answers"][q].items() if t not in ANSWER_EXCLUDE)
+            r["colloquial"] = {"answer": {"k": k, "n": n, "value": k / n}, "answer_vs_q8": col_cmp.get(q),
+                               "t2c": t2c_col["runs"][q]["전체"]["main"]["value"],
+                               "t2c_vs_q8": (t2c_col["compare"].get(f"{q}:{REF}") or {}).get("전체")}
+        rows[q] = r
+    return {"rows": rows, "operating_point": dec["operating_point"], "by_fallback": dec["by_fallback"],
+            "claimed": dec["claimed"], "order": dec["order"], "fallback": dec["fallback"]}
+
+
 def vram_table(summaries: dict[str, dict]) -> list[str]:
     """notes 5-4 표용 VRAM 세 칸(PREREG 365행: 기준값 · 최대 · 차이)."""
     lines = ["| 구성 | VRAM 기준값(MiB) | VRAM 최대(MiB) | 차이(MiB) |", "|---|---|---|---|"]
@@ -571,6 +626,39 @@ def cmd_table(a) -> int:
     return 0
 
 
+def cmd_report(a) -> int:
+    """양자화 표 JSON(eval/quant_test_table.json, 문장 없음). check를 다시 돌린 뒤 결과 파일에서 옮기고 구어체 답변 짝 구간만 계산한다."""
+    _, R, S, _ = _eval_imports()
+    check_all(a.commit)
+    read = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))
+    selection, result = read(SELECTION.relative_to(ROOT)), read(TEST_RESULT.relative_to(ROOT))
+    inputs = {SELECTION.relative_to(ROOT).as_posix(): None, TEST_RESULT.relative_to(ROOT).as_posix(): None,
+              **{f"data/runs/quant/{n}.json": None for n in TEST_SCORES}}
+    ans_s, t2c_s, t2c_col = (read(f"data/runs/quant/{n}.json") for n in
+                             ("answers_test_score", "t2c_test_score", "t2c_test_colloquial_score"))
+    col_names = [q for q in TEST_ROWS if "colloquial" in TEST_ROWS[q]["answer"]]
+    col, kn, seed, n_boot = colloquial_answers({q: str(test_paths(q, "answer", "colloquial")[0]) for q in col_names})
+    ref_json = read("data/runs/quant/answers_test_colloquial_score.json")["answers"]
+    for q in col_names:   # 같은 입력으로 만든 score.py 결과와 유형별 k · n이 같아야 한다
+        want = {t: (v["cite_hit"]["k"], v["cite_hit"]["n"]) for t, v in ref_json[q].items() if isinstance(v, dict) and "cite_hit" in v}
+        if want != kn[q]:
+            raise SystemExit(f"{q}: 구어체 답변 재계산이 answers_test_colloquial_score.json과 다름")
+    col_cmp = {q: {k: v for k, v in S.compare(col[q], col[REF], seed, n_boot).items() if k in ("n", "diff", "lo", "hi", "p", "b", "c")}
+               for q in col_names if q != REF}
+    out = build_table(selection, result, ans_s, t2c_s, {"answers": kn}, t2c_col, col_cmp)
+    out.update({"inputs": {p: R.file_sha(ROOT / p)[:12] for p in inputs}, "seed": seed, "n_boot": n_boot,
+                "at": datetime.now(timezone.utc).isoformat()})
+    TABLE.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    for q, r in out["rows"].items():
+        c = r.get("colloquial")
+        if c and c["answer_vs_q8"]:
+            v = c["answer_vs_q8"]
+            print(f"{q} 구어체 답변 {c['answer']['value']:.3f} ({c['answer']['k']}/{c['answer']['n']}) "
+                  f"{v['diff']:+.3f} [{v['lo']:+.3f}, {v['hi']:+.3f}] p={v['p']:.4f}")
+    print(f"운영점 {out['operating_point']} → {TABLE.relative_to(ROOT).as_posix()}")
+    return 0
+
+
 def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
@@ -600,9 +688,11 @@ def main(argv=None) -> int:
     ni.add_argument("--commit")
     ni.add_argument("--out")
     sub.add_parser("table")
+    rp = sub.add_parser("report")
+    rp.add_argument("--commit", help="이번 test 기록의 커밋(앞부분)")
     a = ap.parse_args(argv)
     return {"warmup": cmd_warmup, "vram": cmd_vram, "summary": cmd_summary, "select": cmd_select,
-            "check": cmd_check, "noninf": cmd_noninf, "table": cmd_table}[a.cmd](a)
+            "check": cmd_check, "noninf": cmd_noninf, "table": cmd_table, "report": cmd_report}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -427,3 +427,28 @@ def test_no_q4_t2c_test_config_and_paths_match_test_rows() -> None:
         for task, rows in tasks.items():
             for row in rows:
                 assert (ROOT / Q.test_paths(q, task, row)[1]).exists()
+
+
+def test_build_table_rows_and_colloquial_pool_exclude_t7() -> None:
+    names = [Q.REF, *Q.ORDER]
+    mem = {q: {"layers_gpu": 37, "layers_total": 37, "vram_base_mib": 700.0, "vram_max_mib": 4700.0,
+               "adapter_shared_delta_mib": 111.56} for q in names}
+    sel = {"memory_all": mem, "speed": {q: {"gen_tok_s": 50.04, "prompt_tok_s": 2000.4, "n_timed": 165} for q in names},
+           "status": {q: "eligible" for q in Q.ORDER}, "diffs": {q: {"answer": 0.0, "t2c": 0.0} for q in Q.ORDER}}
+    tested = ["q8", "q4", "iq4", "q5"]
+    res = {"answer_main_value": {q: 0.5 for q in tested}, "t2c_main_value": {q: 0.5 for q in tested},
+           "results": {q: {"answer": {"lo": -0.05}} for q in tested if q != "q8"},
+           "decision": {"order": ["q4", "iq4"], "steps": {"q4": {"passed": False}}, "claimed": [], "operating_point": "q5",
+                        "by_fallback": True, "fallback": "q5"}}
+    ans_s = {"answers": {q: {"T5": {"refuse_ok": {"value": 0.6}}} for q in tested}}
+    t2c_s = {"runs": {q: {"거절 전체": {"main": {"value": 0.7}}} for q in tested}}
+    col = ["q8", "q4", "iq4"]
+    ans_col = {"answers": {q: {"T1": (3, 10), "T7": (10, 10)} for q in col}}
+    t2c_col = {"runs": {q: {"전체": {"main": {"value": 0.4}}} for q in col}, "compare": {"q4:q8": {"전체": {"lo": -0.03}}}}
+    out = Q.build_table(sel, res, ans_s, t2c_s, ans_col, t2c_col, {"q4": {"diff": 0.0}})
+    r = out["rows"]
+    assert set(r) == set(names) and out["operating_point"] == "q5" and out["by_fallback"]
+    assert r["q8"]["vram_delta_mib"] == 4000.0 and r["q8"]["gen_tok_s"] == 50.0 and r["q8"]["eligibility"] == "ref"
+    assert "test" not in r["q3"] and "colloquial" not in r["q5"] and r["q5"]["refusal"]["t2c"] == 0.7
+    assert r["q4"]["colloquial"]["answer"] == {"k": 3, "n": 10, "value": 0.3}          # T7 뺌
+    assert r["q4"]["colloquial"]["t2c_vs_q8"] == {"lo": -0.03} and r["iq4"]["colloquial"]["t2c_vs_q8"] is None
