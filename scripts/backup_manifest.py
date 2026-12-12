@@ -51,6 +51,16 @@ SETS = {
     # 든 판정 시트 · 원문 포함) 이 백업이 유일한 사본이다. 장부(AMENDMENTS 24 해시)를 같은 시점 사본으로 함께 둔다.
     # 작은 시험 · 렌더 비교 결과(models/ft/smoke_b, git 밖)는 24가 해시하는 근거인데 다시 돌려도 같은 값이 나오지 않아(스텝 시간 등) 함께 둔다.
     "ft": ["data/ft", "eval/AMENDMENTS.md", "models/ft/smoke_b/smoke_report.json", "models/ft/smoke_b/render_compare.json"],
+    # PLAN 백업 표 5(3주차 주말, 양자화 test 뒤): LoRA 어댑터(safetensors · GGUF) · 양자화본 · 판정 · 양자화 표 결과(학습 4 ~ 8시간).
+    # 어댑터 B (a)의 lora 폴더 · LoRA GGUF · train_report, 렌더 재확인(recheck_a), 베이스 Q8 · Q5 · Q3 · imatrix Q4와 병합 Q4 GGUF
+    # (AMENDMENTS 11 · 26 해시), imatrix 보정 텍스트 · imatrix(data/imatrix), 백업 4 뒤 새로 생긴 실행 기록(data/runs/quant ·
+    # t2c_4b_lora, 나머지 data/runs는 백업 4와 같음을 대조함)과 장부. fp16 GGUF · 병합 bf16 safetensors는 넣지 않는다
+    # (HF 원본 + 같은 빌드 · merge_lora.py로 다시 만듦, week2-notes 8B gguf 백업 결정과 같은 이유). 기준 Q4는 세트 3에 있다.
+    "5": ["models/ft/adapter_b_a/lora", "models/ft/adapter_b_a/lora-f16.gguf", "models/ft/adapter_b_a/train_report.json",
+          "models/ft/recheck_a", "models/qwen3-4b/qwen3-4b-Q8_0.gguf", "models/qwen3-4b/qwen3-4b-Q5_K_M.gguf",
+          "models/qwen3-4b/qwen3-4b-Q3_K_M.gguf", "models/qwen3-4b/qwen3-4b-imatrix-Q4_K_M.gguf",
+          "models/ft/adapter_b_a/merged-Q4_K_M.gguf", "models/ft/adapter_b_a/merged/merge_report.json", "data/imatrix",
+          "data/runs/quant", "data/runs/t2c_4b_lora", "eval/AMENDMENTS.md"],
 }
 
 

@@ -122,3 +122,13 @@ def test_ft_set_lists_data_ft_and_ledger_with_tag(monkeypatch, tmp_path: Path) -
     shutil.copytree(src / "eval", dst / "eval")
     shutil.copytree(src / "models", dst / "models")
     _main(monkeypatch, "verify", "ft", str(dst), "--tag", "trial")
+
+
+def test_set5_lists_adapter_quants_and_new_runs(tmp_path: Path) -> None:
+    s5 = M.SETS["5"]
+    assert {"models/ft/adapter_b_a/lora", "models/ft/adapter_b_a/lora-f16.gguf", "models/qwen3-4b/qwen3-4b-Q8_0.gguf",
+            "models/qwen3-4b/qwen3-4b-imatrix-Q4_K_M.gguf", "data/runs/quant", "data/imatrix"} <= set(s5)
+    assert not any(x.endswith("f16.gguf") and "lora" not in x for x in s5)   # fp16 GGUF는 넣지 않음
+    assert "models/qwen3-4b/qwen3-4b-Q4_K_M.gguf" not in s5                    # 기준 Q4는 세트 3
+    with pytest.raises(SystemExit):
+        M.files_of(tmp_path, s5)

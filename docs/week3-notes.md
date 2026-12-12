@@ -498,6 +498,18 @@ AMENDMENTS 24 (9) · (10)과 D1 · D2 플랜이 "week3-notes에 적는다"고 �
   - 답변(T7 제외 합산 n 723): Q8 48.7% (352) · Q4 45.6% (330) · imatrix Q4 44.4% (321). 짝 구간은 계산하지 않았다(보고서 작성 때 같은 도구로 계산).
   - Text2Cypher(n 450): Q8 42.0% (189) · Q4 40.7% (183), −1.3%p [−3.1, +0.4] · imatrix Q4 41.1% (185), −0.9%p [−2.4, +0.7]. 정규화는 세 구성 모두 기준 Q4 캐시(26 (7)).
 
+### 5-8. 백업 5 · 백업 3 보충 (12-12)
+
+- **기존 외장 대조(D:, 12-12):** `mfds_backup1`(세트 1 · 2 · r1 · colloquial · norm), `mfds-backup4`(4), `mfds-backup-ft`(ft)를 각 목록으로 verify했다.
+  - 통과: 1 · r1 · colloquial review · norm 1203 · norm 1204 · 4 · ft paraphrase
+  - "다름"은 모두 뒤 백업이 같은 경로에 덮어쓴 것이다(사본이 뒤 목록 · 지금 로컬과 같음): 세트 2의 `results_resolved.jsonl`(r1이 덮음), colloquial ood의 3개(review가 덮음), ft trial의 판정 시트 1개(paraphrase가 덮음). 이전 시점 판본은 외장에 남아 있지 않다.
+  - **세트 3(d4)은 외장에 없다(없음 6).** 12-03에 목록만 만들고 복사 · verify 기록이 없다. 로컬 원본의 git 밖 5개(Neo4j dump · 기준 Q4 GGUF · 성분 사전 2 · 정답 Cypher 결과)는 d4 목록 해시와 같다(장부는 이후 항목이 더해져 다르고, git 기록에 있다).
+- **세트 5(`backup_manifest.py` `SETS["5"]`, 테스트 1개 추가):** LoRA 폴더 · LoRA GGUF · train_report · recheck_a, 베이스 Q8 · Q5 · Q3 · imatrix Q4, 병합 Q4 GGUF · merge_report, `data/imatrix`, 백업 4 뒤 새 실행 기록(`data/runs/quant` · `t2c_4b_lora`; 나머지 `data/runs`는 백업 4 목록과 대조해 다름 0 · 없음 0), 장부. fp16 GGUF와 병합 bf16 safetensors는 넣지 않는다(다시 만듦).
+  - `make 5 --tag 1212`: 파일 157, 14,560,484,616바이트, 목록 sha256 `cb72e23af051`.
+  - `make 3 --tag 1212`(세트 3 보충, d4 목록은 그대로 둠): 파일 6, 2,627,905,938바이트, 목록 sha256 `6f13b70eb715`.
+- **올리는 곳: Google Drive(사용자 결정 12-12).** 업로드용 폴더 `C:\Users\kikki\Documents\mfds-backup-gdrive`(저장소 기준 경로, 하드 링크라 디스크를 더 쓰지 않음, `data/backups/` 목록 13개 포함)에서 verify 3 · 5 `--tag 1212` 통과. 업로드와 업로드 뒤 대조는 아래에 이어 적는다.
+- **업로드 뒤 대조(12-12, 사용자 업로드):** Drive 폴더 `mfds-backup-gdrive`를 Drive 연결로 읽기만 해서 대조했다. 파일 175개(목록 13 포함) · 폴더 25개, 경로와 바이트 크기가 로컬 업로드용 폴더와 모두 같다(Drive에만 · 로컬에만 있는 파일 0, 크기 다름 0, 합계 17,189,064,019바이트). **내용 해시는 대조하지 못했다.** Drive 연결이 md5를 돌려주지 않아서다. 미리 계산한 md5 목록은 scratch에만 있다. 해시까지 확인하려면 Drive에서 내려받아 `verify 3 · 5 --tag 1212`를 돌린다.
+
 ## 6. 한계 (카드에도 적음)
 
 - **보고서 반영 목록(양자화, AMENDMENTS 26 (4)):**
