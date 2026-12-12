@@ -1,0 +1,287 @@
+{
+ "split": "test",
+ "results": {
+  "q4": {
+   "answer": {
+    "n": 726,
+    "diff": -0.03305785123966937,
+    "lo": -0.0537190082644628,
+    "hi": -0.012396694214876047,
+    "p": 0.0018415547884925443,
+    "b": 16,
+    "c": 40
+   },
+   "t2c": {
+    "n": 450,
+    "diff": -0.008888888888888946,
+    "lo": -0.03333333333333344,
+    "hi": 0.01777777777777778,
+    "p": 0.617719317029696,
+    "b": 16,
+    "c": 20
+   },
+   "n_answer_items": {
+    "q": 726,
+    "ref": 726
+   }
+  },
+  "iq4": {
+   "answer": {
+    "n": 726,
+    "diff": -0.03994490358126718,
+    "lo": -0.06060606060606055,
+    "hi": -0.02066115702479332,
+    "p": 0.00011361060320691507,
+    "b": 13,
+    "c": 42
+   },
+   "t2c": {
+    "n": 450,
+    "diff": 0.03555555555555556,
+    "lo": 0.015555555555555545,
+    "hi": 0.05555555555555558,
+    "p": 0.0008554458618164062,
+    "b": 19,
+    "c": 3
+   },
+   "n_answer_items": {
+    "q": 726,
+    "ref": 726
+   }
+  },
+  "q5": {
+   "answer": {
+    "n": 726,
+    "diff": -0.006887052341597755,
+    "lo": -0.026170798898071612,
+    "hi": 0.012396694214876047,
+    "p": 0.5758493477318467,
+    "b": 23,
+    "c": 28
+   },
+   "t2c": {
+    "n": 450,
+    "diff": 0.040000000000000036,
+    "lo": 0.022222222222222254,
+    "hi": 0.06,
+    "p": 4.00543212890625e-05,
+    "b": 19,
+    "c": 1
+   },
+   "n_answer_items": {
+    "q": 726,
+    "ref": 726
+   }
+  }
+ },
+ "decision": {
+  "order": [
+   "q4",
+   "iq4"
+  ],
+  "steps": {
+   "q4": {
+    "answer_pass": false,
+    "t2c_pass": false,
+    "passed": false,
+    "claimable": false
+   },
+   "iq4": {
+    "answer_pass": false,
+    "t2c_pass": true,
+    "passed": false,
+    "claimable": false
+   }
+  },
+  "claimed": [],
+  "operating_point": "q5",
+  "by_fallback": true,
+  "fallback": "q5",
+  "fallback_descriptive_only": true
+ },
+ "answer_main_value": {
+  "q8": 0.5055096418732782,
+  "q4": 0.4724517906336088,
+  "iq4": 0.465564738292011,
+  "q5": 0.4986225895316804
+ },
+ "t2c_main_value": {
+  "q8": 0.5355555555555556,
+  "q4": 0.5266666666666666,
+  "iq4": 0.5711111111111111,
+  "q5": 0.5755555555555556
+ },
+ "rules": {
+  "answer_lo": -0.02,
+  "t2c_lo": -0.03,
+  "answer_exclude": [
+   "T7"
+  ],
+  "seed": 20261031,
+  "n_boot": 10000
+ },
+ "records": {
+  "q8 answer main": {
+   "n": 986,
+   "status": {
+    "ok": 985,
+    "truncated": 1
+   },
+   "sha256": "87c2f0b76dfb"
+  },
+  "q8 answer refusal": {
+   "n": 150,
+   "status": {
+    "ok": 149,
+    "truncated": 1
+   },
+   "sha256": "94bc0783d062"
+  },
+  "q8 answer colloquial": {
+   "n": 1102,
+   "status": {
+    "ok": 1102
+   },
+   "sha256": "3e150f2028e6"
+  },
+  "q8 cypher main": {
+   "n": 450,
+   "status": {
+    "ok": 450
+   },
+   "sha256": "b48d5fc84894"
+  },
+  "q8 cypher refusal": {
+   "n": 150,
+   "status": {
+    "ok": 150
+   },
+   "sha256": "785df863bb99"
+  },
+  "q8 cypher colloquial": {
+   "n": 600,
+   "status": {
+    "ok": 599,
+    "truncated": 1
+   },
+   "sha256": "b73f9af79bcf"
+  },
+  "q4 answer main": {
+   "n": 986,
+   "status": {
+    "ok": 986
+   },
+   "sha256": "0478285af229"
+  },
+  "q4 answer refusal": {
+   "n": 150,
+   "status": {
+    "ok": 150
+   },
+   "sha256": "d67f2193ecbe"
+  },
+  "q4 answer colloquial": {
+   "n": 1102,
+   "status": {
+    "ok": 1100,
+    "truncated": 2
+   },
+   "sha256": "53f9a250472f"
+  },
+  "q4 cypher main": {
+   "n": 450,
+   "status": {
+    "ok": 450
+   },
+   "sha256": "eca711396884"
+  },
+  "q4 cypher refusal": {
+   "n": 150,
+   "status": {
+    "ok": 150
+   },
+   "sha256": "080942a3ac3b"
+  },
+  "q4 cypher colloquial": {
+   "n": 600,
+   "status": {
+    "ok": 600
+   },
+   "sha256": "855707d39544"
+  },
+  "iq4 answer main": {
+   "n": 986,
+   "status": {
+    "ok": 985,
+    "truncated": 1
+   },
+   "sha256": "19836e23d4f4"
+  },
+  "iq4 answer refusal": {
+   "n": 150,
+   "status": {
+    "ok": 149,
+    "truncated": 1
+   },
+   "sha256": "6a4ff4b92167"
+  },
+  "iq4 answer colloquial": {
+   "n": 1102,
+   "status": {
+    "ok": 1095,
+    "truncated": 7
+   },
+   "sha256": "993de660111d"
+  },
+  "iq4 cypher main": {
+   "n": 450,
+   "status": {
+    "ok": 450
+   },
+   "sha256": "6935f5587e64"
+  },
+  "iq4 cypher refusal": {
+   "n": 150,
+   "status": {
+    "ok": 150
+   },
+   "sha256": "3f142afcacd8"
+  },
+  "iq4 cypher colloquial": {
+   "n": 600,
+   "status": {
+    "ok": 600
+   },
+   "sha256": "4b21536f1bd4"
+  },
+  "q5 answer main": {
+   "n": 986,
+   "status": {
+    "ok": 986
+   },
+   "sha256": "e2c53ca9b453"
+  },
+  "q5 answer refusal": {
+   "n": 150,
+   "status": {
+    "ok": 150
+   },
+   "sha256": "3aacb4415f80"
+  },
+  "q5 cypher main": {
+   "n": 450,
+   "status": {
+    "ok": 450
+   },
+   "sha256": "f7c9f5185faf"
+  },
+  "q5 cypher refusal": {
+   "n": 150,
+   "status": {
+    "ok": 150
+   },
+   "sha256": "ccd05683f1ae"
+  }
+ },
+ "at": "2026-12-11T18:18:05.372858+00:00"
+}
