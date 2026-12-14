@@ -8,6 +8,71 @@ PLAN "4주차 실행 플랜 (일자별, 43차)"과 AMENDMENTS 28 ~ 30이 "week4-
 
 ## 1. 최종 로컬 실행 (AMENDMENTS 28)
 
+**기록 전 확인(12-14):**
+- pytest(Neo4j 켬): 890 통과 · 2 건너뜀
+- G0
+  - 1: porcelain 0줄
+  - 2: AMENDMENTS 27항목
+  - 3: 빠진 파일 0
+  - 4: 평가용 그래프 노드 46,975 · 엣지 89,292, 결과 해시 `e7e6810aa821`
+  - 5: prereg check 통과
+  - 6: 정규화 `--report` 1,102 중 캐시 0
+- 기록: AMENDMENTS 28(kind rule, `at` 2026-12-14T06:46:04Z, `new_hashes` 30개)
+- 커밋: 초안 커밋 `a3b7203`, 기록 커밋 `0be716f`
+- 기록 뒤 test 가드 통과, check 통과
+
+**서버(시간은 KST):**
+- llama-server
+  - 모델: Q5_K_M(`qwen3-4b-Q5_K_M.gguf` sha `28696206529a`), b11913
+  - 인자: `-c 8192 -fa on -ctk q8_0 -ctv q8_0 -np 1 -ngl 99 -lv 4`, 8082번 포트
+  - 로그: utf-8 `server.log`
+  - 상태: 37/37층, `server_starts` 1(세 행 끝난 뒤에도 1)
+- 임베딩 서버: `embed_server.py` 8083(mfds-train, CPU)
+- GPU: 기동 전 다른 앱이 1,437MiB를 쓰고 있었다. 기동 뒤 4,994 / 6,144MiB
+- 두 서버는 세 행이 끝난 뒤(19:15쯤) 내렸다.
+
+**정규화 사전 채움(Q5, R1):** 15:51 ~ 16:08(17분, 캐시 파일 시각 기준)
+- 채움 1,102, 서버 오류 0
+- `--report`: 캐시 1,102 · 없음 0 · 폴백 0(0.0%)
+- `--verify-config`: 1,102 성공, CacheMiss 0
+- week2-notes의 추정치는 0.5 ~ 0.9시간이었다.
+
+**세 행(`answer_q5_final_test.yaml` 807021466cf9, 커밋 `0be716f` · 미커밋 0, 시간은 KST, 문항당 평균 `t_sec`):**
+
+| 행 | 시간 | 기록 | 상태 | 문항당 | 경로 search · cypher · refuse |
+|---|---|---|---|---|---|
+| main | 16:08 ~ 17:32 | 986 | ok 985 · truncated 1 | 5.10초 | 561 · 420 · 5 |
+| 거절 | 17:32 ~ 17:40 | 150 | ok 149 · truncated 1 | 3.06초 | 62 · 14 · 74 |
+| 구어체 | 17:40 ~ 19:15 | 1,102 | ok 1,100 · truncated 2 | 5.15초 | 634 · 374 · 94 |
+
+- **세 행 공통**
+  - 재시도 0, partial · stopped 없음, error 0이라 `--redo-errors`가 필요 없다.
+  - meta: 모델 sha `28696206529a`, config sha `807021466cf9`, git_dirty 0
+- **행별 서버 확인 json** `test_<행>.server_check.json`
+  - 세 행 모두 `ok`: Q5 경로, n_ctx 8192, 슬롯 1, 37/37층, LoRA 없음, `server_starts` 1
+  - `at`은 UTC로 적었고 세 행 모두 meta `started`보다 앞선다([Z6]).
+  - `model_path`는 상대 경로(`models\qwen3-4b\qwen3-4b-Q5_K_M.gguf`)로 남았다. 3주차는 절대 경로였다. 판정은 `resolve()` 비교라 영향이 없다.
+- **`truncated` id:** PREREG 4-6대로 모델의 답(오답)이다.
+  - main `test:t3:052`
+  - 거절 `test:refusal:out_of_scope:043`
+  - 구어체 `test:m3_pair_and_age:005:c` · `test:t3:093:c`
+- **GPU 실측 합계:** 사전 채움 0.28시간 + 세 행 3.12시간 = 약 3.4시간
+  - 2주차 Q4 세 행은 2.7시간이었다.
+  - 문항당 시간은 Q4 대비 약 1.15배(main 4.44 → 5.10초)로, 플랜의 ×1.1 보정과 비슷하다.
+- **경로 분포가 2주차 Q4 기록과 다르다.** Q4 기록은 18 서브그래프 파일(main 614 · 368 · 4, 거절 80 · 0 · 70, 구어체 670 · 335 · 97)이다.
+  - Q5는 Cypher로 보내는 문항이 main +52, 구어체 +39 늘었다.
+  - 거절 세트에서도 14문항이 Cypher로 갔다(Q4는 0).
+  - API는 이 분류를 그대로 물려받는다(17 (5) 한계와 같음). 29 초안과 핵심 성과 3 해석에 적는다.
+
+**서브그래프 export · verify(`--amendment 28`, `data/runs/subgraph/answer_q5_final/`):**
+- 세 파일 모두 verify 같음, doc_status ok가 전체 건수와 같음
+
+| 파일 | 줄 | sha256 |
+|---|---|---|
+| `test_main.jsonl` | 986 | `da83da840dad45b8e3410bacfff5412a4c6abeb6c915b1b9170e3fb6a6e7f099` |
+| `test_refusal.jsonl` | 150 | `2a1b7f8b8e769d442c78d950a3f8a5531ec42d2b78189a416ec745e4763e9286` |
+| `test_colloquial.jsonl` | 1,102 | `ab811bbb027ee1649b341004da0e4181b8d850c3ca1607448331fabcdac1cda0` |
+
 ## 2. 핵심 성과 3 (AMENDMENTS 29 · 30)
 
 ## 3. 시연용 그래프 재적재 · full 색인
