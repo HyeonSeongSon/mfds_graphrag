@@ -26,37 +26,37 @@ PLAN "4주차 실행 플랜 (일자별, 43차)"이 계획대로 구현 · 실행
 ## 1. 12-14 낮: 문서화 · AMENDMENTS 28
 
 **문서화 (커밋 1 전)**
-- [ ] [P1] PLAN 변경이 허용 범위 안 — `git diff -U0 f44c7db -- docs/PLAN.md`의 hunk가 다음 7개뿐: ① 일정표 12-14 ~ 12-21 행 6줄 교체 ② 4주차 표 D1 행(42차) ③ "4주차 실행 플랜" 새 절 추가(약 55줄) ④ 부록 D1 "구성"(42차) ⑤ 부록 D2 compose · 번들 두 줄(43차 embed) ⑥ 41차 "여유일 12-21" 줄 ⑦ 끝에 42 · 43차 추가 — diff 출력 — 나
-- [ ] [P2] 정정 표시는 원문을 지우지 않음 — ⑥은 옛 줄 전체가 새 줄 안에 그대로 있음: `python -c "import subprocess,re; d=subprocess.run(['git','diff','-U0','f44c7db','--','docs/PLAN.md'],capture_output=True,text=True,encoding='utf-8').stdout; [print(o[:40], o in n) for h in re.split(r'^@@.*\n',d,flags=re.M)[1:] for o,n in zip([l[1:].rstrip(chr(13)) for l in h.splitlines() if l.startswith('-')],[l[1:].rstrip(chr(13)) for l in h.splitlines() if l.startswith('+')]) if '주말까지 써서' in o]"`가 `True` 한 줄을 냄(일정표 12-21 행은 ①에 든 정상 교체라 대상 아님). 42차 "미정" 줄은 `Select-String -Path docs/PLAN.md -Pattern '43차에서 정함'` 줄에 "미정(D1 작업 전" 원문이 함께 있음 — 명령 출력 — 나
-- [ ] [P3] 저장소 새 문서가 있음 — `docs/week4-notes.md` · `docs/week4-checks.md` · `docs/amend-draft-final-pipeline-20261214.md` — `ls` — 나
-- [ ] [P4] vault 문서가 있음 — `wiki/dev-tasks/mfds-graphrag-week4-schedule-20261214.md` · `wiki/decisions/mfds-graphrag-w4d1-adapter-swap-demo-20261214.md`, index.md에 두 링크 — vault `ls` · `Select-String` — 나
-- [ ] [P5] vault log 형식 — 이번 작업 항목이 모두 `## [2026-12-14] save | …` 형식 — `Select-String -Path log.md -Pattern '^## \[2026-12-14\]'` — 나
+- [x] [P1] PLAN 변경이 허용 범위 안 — `git diff -U0 f44c7db -- docs/PLAN.md`의 hunk가 다음 7개뿐: ① 일정표 12-14 ~ 12-21 행 6줄 교체 ② 4주차 표 D1 행(42차) ③ "4주차 실행 플랜" 새 절 추가(약 55줄) ④ 부록 D1 "구성"(42차) ⑤ 부록 D2 compose · 번들 두 줄(43차 embed) ⑥ 41차 "여유일 12-21" 줄 ⑦ 끝에 42 · 43차 추가 — diff 출력 — 나
+- [x] [P2] 정정 표시는 원문을 지우지 않음 — ⑥은 옛 줄 전체가 새 줄 안에 그대로 있음: `python -c "import subprocess,re; d=subprocess.run(['git','diff','-U0','f44c7db','--','docs/PLAN.md'],capture_output=True,text=True,encoding='utf-8').stdout; [print(o[:40], o in n) for h in re.split(r'^@@.*\n',d,flags=re.M)[1:] for o,n in zip([l[1:].rstrip(chr(13)) for l in h.splitlines() if l.startswith('-')],[l[1:].rstrip(chr(13)) for l in h.splitlines() if l.startswith('+')]) if '주말까지 써서' in o]"`가 `True` 한 줄을 냄(일정표 12-21 행은 ①에 든 정상 교체라 대상 아님). 42차 "미정" 줄은 `Select-String -Path docs/PLAN.md -Pattern '43차에서 정함'` 줄에 "미정(D1 작업 전" 원문이 함께 있음 — 명령 출력 — 나
+- [x] [P3] 저장소 새 문서가 있음 — `docs/week4-notes.md` · `docs/week4-checks.md` · `docs/amend-draft-final-pipeline-20261214.md` — `ls` — 나
+- [x] [P4] vault 문서가 있음 — `wiki/dev-tasks/mfds-graphrag-week4-schedule-20261214.md` · `wiki/decisions/mfds-graphrag-w4d1-adapter-swap-demo-20261214.md`, index.md에 두 링크 — vault `ls` · `Select-String` — 나
+- [x] [P5] vault log 형식 — 이번 작업 항목이 모두 `## [2026-12-14] save | …` 형식 — `Select-String -Path log.md -Pattern '^## \[2026-12-14\]'` — 나
 
 **설정 · 테스트**
-- [ ] [P6] 최종 설정이 17과 세 값만 다름 — 머리 주석 3줄 외에 `model_file`(Q5) · `normalizer_model`(`28696206529a…`) · `frozen_amendment`(28)만 다름(6줄 바뀜) — `git diff --no-index configs/run/answer_4b_graph_test.yaml configs/run/answer_q5_final_test.yaml` — 나
-- [ ] [P7] API 설정이 18과 경로 · 번호만 다름 — 머리 주석 외에 서브그래프 경로 6줄(`answer_q5_final/`)과 `frozen_amendment`(29)만 다름 — `git diff --no-index configs/run/answer_api_test.yaml configs/run/answer_api_final_test.yaml` — 나
-- [ ] [P8] 정규화 모델이 Q5 (R1, PREREG 299행) — `True` — `python -c "import yaml,sys,pathlib; sys.path.insert(0,'eval'); import prereg; c=yaml.safe_load(open('configs/run/answer_q5_final_test.yaml',encoding='utf-8')); print(c['normalizer_model']==prereg.sha256(pathlib.Path(c['model_file'])))"` — 나
-- [ ] [P9] 정규화 설정 테스트 — 전부 통과(12-14: 15) — `python -m pytest tests/test_normalization_config.py -q` — 나
-- [ ] [P10] 넓힌 규칙이 실제로 잡아냄 — scratch 사본에서 `normalizer_model`을 Q8 sha로 바꾸면 `problems()`가 그 파일을 보고함(저장소에 파일을 남기지 않음) — 명령 출력 — 나
+- [x] [P6] 최종 설정이 17과 세 값만 다름 — 머리 주석 3줄 외에 `model_file`(Q5) · `normalizer_model`(`28696206529a…`) · `frozen_amendment`(28)만 다름(6줄 바뀜) — `git diff --no-index configs/run/answer_4b_graph_test.yaml configs/run/answer_q5_final_test.yaml` — 나
+- [x] [P7] API 설정이 18과 경로 · 번호만 다름 — 머리 주석 외에 서브그래프 경로 6줄(`answer_q5_final/`)과 `frozen_amendment`(29)만 다름 — `git diff --no-index configs/run/answer_api_test.yaml configs/run/answer_api_final_test.yaml` — 나
+- [x] [P8] 정규화 모델이 Q5 (R1, PREREG 299행) — `True` — `python -c "import yaml,sys,pathlib; sys.path.insert(0,'eval'); import prereg; c=yaml.safe_load(open('configs/run/answer_q5_final_test.yaml',encoding='utf-8')); print(c['normalizer_model']==prereg.sha256(pathlib.Path(c['model_file'])))"` — 나
+- [x] [P9] 정규화 설정 테스트 — 전부 통과(12-14: 15) — `python -m pytest tests/test_normalization_config.py -q` — 나
+- [x] [P10] 넓힌 규칙이 실제로 잡아냄 — scratch 사본에서 `normalizer_model`을 Q8 sha로 바꾸면 `problems()`가 그 파일을 보고함(저장소에 파일을 남기지 않음) — 명령 출력 — 나
 
 **28 기록**
-- [ ] [P11] 커밋 1 — 준비물 7개(PLAN · notes · checks · 초안 · 설정 두 개 · 테스트)가 커밋됨 — `git log -1 --stat` — 사용자
-- [ ] [P12] G0 0 ~ 6 — pytest 890 통과 · 2 건너뜀(Neo4j 켬), clean, 항목 수 27, G0-3 missing 0, 그래프 결과 해시 `e7e6810aa821` · G0-4 파일 모두 블록에 있음, check 통과, prefill `--report` 없음 1,102 — 28 초안 명령 출력 — 나
-- [ ] [P13] 블록 확정 — 사용자가 28 블록 문구를 확정함 — 대화 기록 — 사용자
-- [ ] [P14] 28 기록 — id 28, [Z2] 최종 설정 `ok`, `prereg check` 통과 — `amend` 출력 · [Z2] — 나
-- [ ] [P15] 커밋 2 뒤 clean — 출력 없음 — `git status --porcelain` — 사용자 · 나
+- [x] [P11] 커밋 1 — 준비물 7개(PLAN · notes · checks · 초안 · 설정 두 개 · 테스트)가 커밋됨 — `git log -1 --stat` — 사용자
+- [x] [P12] G0 0 ~ 6 — pytest 890 통과 · 2 건너뜀(Neo4j 켬), clean, 항목 수 27, G0-3 missing 0, 그래프 결과 해시 `e7e6810aa821` · G0-4 파일 모두 블록에 있음, check 통과, prefill `--report` 없음 1,102 — 28 초안 명령 출력 — 나
+- [x] [P13] 블록 확정 — 사용자가 28 블록 문구를 확정함 — 대화 기록 — 사용자
+- [x] [P14] 28 기록 — id 28, [Z2] 최종 설정 `ok`, `prereg check` 통과 — `amend` 출력 · [Z2] — 나
+- [x] [P15] 커밋 2 뒤 clean — 출력 없음 — `git status --porcelain` — 사용자 · 나
 
 ## 2. 12-14 밤: 최종 로컬 실행
 
-- [ ] [L1] 서버 로그가 utf-8 — `True`(UTF-16 BOM 아님) — `python -c "b=open('data/runs/answer_q5_final/server.log','rb').read(2); print(b not in (b'\xff\xfe', b'\xfe\xff'))"` — 나
-- [ ] [L2] 정규화 채움 — 서버 모델 sha 대조로 멈추지 않음, 서버 오류 0 — 채움 명령 출력 — 나
-- [ ] [L3] 정규화 캐시 미스 0 — 성공 1,102 · CacheMiss 0 — `python scripts/prefill_normalize.py --verify-config configs/run/answer_q5_final_test.yaml --split test` — 나
-- [ ] [L4] 폴백 보고 — 폴백 건수 · 비율을 notes 1절에 적음(판정 아님) — `… --task answer --split test --report` · notes — 나
-- [ ] [L5] 행별 서버 확인 세 파일 — 모두 `ok: true`, `layers` ["37","37"], `server_starts` 1, `n_ctx` 8192, `total_slots` 1, `lora_adapters` [] — `data/runs/answer_q5_final/test_{main,refusal,colloquial}.server_check.json` — 나
-- [ ] [L6] 행 건수 · meta — 986 · 150 · 1,102, `partial` · `stopped` 거짓, `git_commit` = 커밋 2, `model_file_sha256` `28696206529a`, `config_sha256` `807021466cf9`, `split` test, `set` 맞음 — 아래 L-meta 출력 — 나
-- [ ] [L7] **실행 상태 분포 기록** — 행마다 `status_counts`(ok · truncated · format_error · error)와 `git_dirty` 0을 notes 1절에 적음. error 0이 재적재 시작 조건([G1]). `truncated` · `format_error`는 실행 오류가 아니라 오답이라 다시 돌리지 않음(PREREG 4-5, 2주차 4B는 main truncated 1 · 구어체 4) — L-meta 출력 · notes — 나
-- [ ] [L8] error가 있으면 — `--redo-errors`(최대 2회) 여부를 사용자와 정하고 재시도 수를 보고 — meta `redo` · `retries_total` · notes — 사용자 · 나
-- [ ] [L9] 소요 시간 — `started` · `finished`를 notes 1절에 적고 추정 약 3.5 ~ 4시간과 비교 — L-meta 출력 — 나
+- [x] [L1] 서버 로그가 utf-8 — `True`(UTF-16 BOM 아님) — `python -c "b=open('data/runs/answer_q5_final/server.log','rb').read(2); print(b not in (b'\xff\xfe', b'\xfe\xff'))"` — 나
+- [x] [L2] 정규화 채움 — 서버 모델 sha 대조로 멈추지 않음, 서버 오류 0 — 채움 명령 출력 — 나
+- [x] [L3] 정규화 캐시 미스 0 — 성공 1,102 · CacheMiss 0 — `python scripts/prefill_normalize.py --verify-config configs/run/answer_q5_final_test.yaml --split test` — 나
+- [x] [L4] 폴백 보고 — 폴백 건수 · 비율을 notes 1절에 적음(판정 아님) — `… --task answer --split test --report` · notes — 나
+- [x] [L5] 행별 서버 확인 세 파일 — 모두 `ok: true`, `layers` ["37","37"], `server_starts` 1, `n_ctx` 8192, `total_slots` 1, `lora_adapters` [] — `data/runs/answer_q5_final/test_{main,refusal,colloquial}.server_check.json` — 나
+- [x] [L6] 행 건수 · meta — 986 · 150 · 1,102, `partial` · `stopped` 거짓, `git_commit` = 커밋 2, `model_file_sha256` `28696206529a`, `config_sha256` `807021466cf9`, `split` test, `set` 맞음 — 아래 L-meta 출력 — 나
+- [x] [L7] **실행 상태 분포 기록** — 행마다 `status_counts`(ok · truncated · format_error · error)와 `git_dirty` 0을 notes 1절에 적음. error 0이 재적재 시작 조건([G1]). `truncated` · `format_error`는 실행 오류가 아니라 오답이라 다시 돌리지 않음(PREREG 4-5, 2주차 4B는 main truncated 1 · 구어체 4) — L-meta 출력 · notes — 나
+- [x] [L8] error가 있으면 — `--redo-errors`(최대 2회) 여부를 사용자와 정하고 재시도 수를 보고 — meta `redo` · `retries_total` · notes — 사용자 · 나
+- [x] [L9] 소요 시간 — `started` · `finished`를 notes 1절에 적고 추정 약 3.5 ~ 4시간과 비교 — L-meta 출력 — 나
 
 L-meta 명령(2주차 기록 `answer_4b_graph`에 대어 형식을 확인함):
 ```
@@ -69,9 +69,9 @@ python -c "import json; [print(r, (m:=json.load(open(f'data/runs/answer_q5_final
 
 ## 4. 12-15 오전: 서브그래프 · AMENDMENTS 29 · API 배치
 
-- [ ] [A1] 서브그래프 내보내기 — 세 파일, 건수 = 986 · 150 · 1,102, **`doc_status` ok 수 = 전체 건수**(경로 분류 형식 오류로 문서가 없는 문항 0. 있으면 그 수를 29에 적음, 18과 같은 기준) — `subgraph_file.py export … --amendment 28` 출력 — 나
-- [ ] [A2] 서브그래프 검증 — 세 번 모두 통과 — `subgraph_file.py verify --file … --run … --amendment 28` — 나
-- [ ] [A3] 경로 일치 — [A1] 출력 경로 = `answer_api_final_test.yaml`의 `subgraph_files` · `hash_files` 세 경로 — 두 출력 비교 — 나
+- [x] [A1] 서브그래프 내보내기 — 세 파일, 건수 = 986 · 150 · 1,102, **`doc_status` ok 수 = 전체 건수**(경로 분류 형식 오류로 문서가 없는 문항 0. 있으면 그 수를 29에 적음, 18과 같은 기준) — `subgraph_file.py export … --amendment 28` 출력 — 나
+- [x] [A2] 서브그래프 검증 — 세 번 모두 통과 — `subgraph_file.py verify --file … --run … --amendment 28` — 나
+- [x] [A3] 경로 일치 — [A1] 출력 경로 = `answer_api_final_test.yaml`의 `subgraph_files` · `hash_files` 세 경로 — 두 출력 비교 — 나
 - [ ] [A4] 29 블록 내용 — 서브그래프 sha256 · 건수 · doc_status 분포, API 설정 `--freeze-hashes` 전부(앞 12자), `--files`에 서브그래프 세 파일 · `scripts/subgraph_file.py` · `scripts/api_answer_batch.py`, **채점 명령 전문**(공문서 · 구어체, `--evalset eval/evalset/v1-r1 --m4-answers … --judgments … --ratio local:api`, 구어체 `--colloquial --colloquial-judgments eval/colloquial_judgments.csv`)이 API 결과를 보기 전에 들어 있음 — 29 초안 — 나
 - [ ] [A5] 29 기록 — G0 통과, id 29, [Z2] 두 설정 `ok`, `prereg check` 통과, 커밋 뒤 clean — `amend` 출력 · [Z2] — 나 · 사용자
 - [ ] [A6] **한도 확인** — 콘솔 남은 크레딧 ≥ 추정치 × 2(추정치는 2주차 실측 2,238건 약 7.06달러를 기준으로 계산), 콘솔 값 · 추정치 · 판단을 `docs/api-cost.md` "지출 기록"에 한 줄로 적음 — 콘솔(사용자) · api-cost.md — 사용자 · 나
