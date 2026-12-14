@@ -1,0 +1,24 @@
+# 최종 파이프라인 API 답변 test(핵심 성과 3, PLAN 4주차 D3 · 43차, AMENDMENTS 29 동결): scripts/api_answer_batch.py prepare --config 이 파일 --split test --set main · refusal · colloquial.
+# 파일 모드: 28 동결 설정(answer_q5_final_test.yaml)으로 만든 Q5 기록의 서브그래프 파일(subgraph_file.py export --amendment 28)로 답만 만든다.
+# answer_api_test.yaml(18)과 다른 값은 서브그래프 경로(subgraph_files · hash_files)와 frozen_amendment뿐이다. 서브그래프 파일은 로컬 실행 뒤에 생기므로 해시는 29에 적는다(2주차 17 → 실행 → export → 18과 같은 순서).
+# 정규화 · 경로 분류 · 검색을 하지 않는다. 서브그래프 파일은 data/runs/(gitignore)라 git이 변경을 못 본다: hash_files와 AMENDMENTS 29 --files가 유일한 보호다.
+# 모델 gpt-6.1-sol · 생각 수준 low · 최대 출력 16,000 · temperature 미지정은 api_answer_batch.py의 상수라 config 해시가 아니라 스크립트 해시로 묶인다(18과 같음).
+task: answer
+system: answer
+backend: api
+prompt_file: configs/prompts/answer.md
+answer_prompt_file: configs/prompts/answer.md
+subgraph_files:
+  test_main: data/runs/subgraph/answer_q5_final/test_main.jsonl
+  test_refusal: data/runs/subgraph/answer_q5_final/test_refusal.jsonl
+  test_colloquial: data/runs/subgraph/answer_q5_final/test_colloquial.jsonl
+hash_files:
+  - configs/prompts/answer.md
+  - data/runs/subgraph/answer_q5_final/test_colloquial.jsonl
+  - data/runs/subgraph/answer_q5_final/test_main.jsonl
+  - data/runs/subgraph/answer_q5_final/test_refusal.jsonl
+  - mfds/pipeline/answer.py
+  - mfds/pipeline/llm.py
+  - mfds/pipeline/systems.py
+  - scripts/api_answer_batch.py
+frozen_amendment: 29

@@ -1,0 +1,42 @@
+# 최종 파이프라인 test(핵심 성과 3, PLAN 4주차 D3 · 43차, AMENDMENTS 28 동결). 운영점 Q5_K_M(AMENDMENTS 27) + 베이스 4B few-shot Cypher(PREREG 349행 미채택 경로).
+# answer_4b_graph_test.yaml(17)과 다른 값은 model_file · normalizer_model · frozen_amendment 셋뿐이다. 정규화도 Q5(PREREG 299행 "질의 경로 분류와 같은 모델 · 양자화", 43차 R1)라 밤 실행 전에 Q5 서버로 prefill_normalize.py를 돌려 캐시를 채운다.
+# 행: --set main · refusal · colloquial(주장 행, 정규화 입력). 이 행의 기록에서 서브그래프 파일을 내보낸다(subgraph_file.py export --amendment 28). Q5 서버(8082) · 임베딩 서버(8083) · Neo4j(평가용 그래프) 필요.
+task: answer
+system: answer
+backend: local
+server: http://127.0.0.1:8082
+embed_server: http://127.0.0.1:8083
+model_file: models/qwen3-4b/qwen3-4b-Q5_K_M.gguf
+prompt_file: configs/prompts/route.md
+answer_prompt_file: configs/prompts/answer.md
+cypher_prompt_file: configs/prompts/text2cypher.md
+retrieval: graph
+query_normalizer: true
+normalizer_server: http://127.0.0.1:8082
+normalizer_model: 28696206529a21e4d6f4fd21d273c3aea679552a1f41b8fb07634b40e74cb768
+normalizer_temperature: 0
+normalizer_max_tokens: 512
+normalizer_cache_only: true
+hash_files:
+  - configs/pipeline.yaml
+  - configs/prompts/answer.md
+  - configs/prompts/normalize.md
+  - configs/prompts/text2cypher.md
+  - data/aliases/ingredient_ko.tsv
+  - data/cache/embed/eval_index.json
+  - data/cache/embed/eval_index.npy
+  - mfds/pipeline/answer.py
+  - mfds/pipeline/embed_client.py
+  - mfds/pipeline/graph.py
+  - mfds/pipeline/llm.py
+  - mfds/pipeline/normalize.py
+  - mfds/pipeline/retrieve.py
+  - mfds/pipeline/route.py
+  - mfds/pipeline/subgraph.py
+  - mfds/pipeline/systems.py
+  - mfds/pipeline/vector.py
+  - mfds/refs.py
+  - scripts/embed_index.py
+  - scripts/embed_server.py
+  - scripts/prefill_normalize.py
+frozen_amendment: 28

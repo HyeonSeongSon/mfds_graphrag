@@ -49,25 +49,70 @@ def test_answer_system_refuses_inconsistent_config_before_touching_resources() -
         systems.answer({"id": "x", "orig_id": "o"}, "질문", Ctx(), "answer")
 
 
-def problems(paths: list[Path]) -> list[str]:
-    """`*test*.yaml` 규칙: ① query_normalizer가 있는 config의 normalizer_*(서버 제외)는 모두 같다 ② normalize_position은 있다면 none이고
-    그때 query_normalizer가 없다."""
+# 기준 4B Q4_K_M(imatrix 없음) 파일 sha256. AMENDMENTS 11 본문에만 있고 new_hashes에는 없다(아래 테스트가 11 본문과 대조).
+BASE_Q4_SHA = "6c80e5d6c69239bc5208893489ac2ca62001356a5f5cb8e47a78b9b492f99bee"
+
+
+def recorded_hashes() -> dict[str, str]:
+    """AMENDMENTS new_hashes에서 파일마다 마지막으로 기록된 sha256(GGUF를 다시 해시하지 않음)."""
+    sys.path.insert(0, str(ROOT / "eval"))
+    import prereg  # noqa: E402
+    out: dict[str, str] = {}
+    for e in prereg.amendments_entries(ROOT):
+        out.update({k: v for k, v in (e.get("new_hashes") or {}).items() if v})
+    return out
+
+
+def problems(paths: list[Path], base_model: str = BASE_Q4_SHA, recorded: dict[str, str] | None = None) -> list[str]:
+    """`*test*.yaml` 규칙: ① query_normalizer가 있는 config의 normalizer_*(서버 · model 제외)는 모두 같고, normalizer_model은
+    기준 Q4 sha(비교 구성: 비교 실행끼리 정규화 입력을 같게) 또는 그 config `model_file`의 기록된 sha(운영 구성: PREREG 299행
+    "질의 경로 분류와 같은 모델 · 양자화", PLAN 43차 R1 · AMENDMENTS 28)다. model_file 기록이 없으면 두 번째 조건 불충족으로 본다
+    ② normalize_position은 있다면 none이고 그때 query_normalizer가 없다."""
+    recorded = recorded_hashes() if recorded is None else recorded
     out, ref = [], None
     for p in paths:
         cfg = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
         if "normalize_position" in cfg and (cfg["normalize_position"] != "none" or cfg.get("query_normalizer")):
             out.append(f"{p.name}: *test*.yaml의 normalize_position은 none(정규화 없음)만 허용")
         if cfg.get("query_normalizer"):
-            keys = {k: v for k, v in cfg.items() if k.startswith("normalizer_") and k != "normalizer_server"}
+            keys = {k: v for k, v in cfg.items()
+                    if k.startswith("normalizer_") and k not in ("normalizer_server", "normalizer_model")}
             if ref is None:
                 ref = (p.name, keys)
             elif keys != ref[1]:
                 out.append(f"{p.name}: normalizer_*가 {ref[0]}와 다르다")
+            model = cfg.get("normalizer_model")
+            own = recorded.get(str(cfg.get("model_file") or ""))
+            if model != base_model and not (own and model == own):
+                out.append(f"{p.name}: normalizer_model이 기준 Q4 sha도, model_file의 기록된 sha도 아니다")
     return out
 
 
 def test_real_test_configs_follow_the_rules() -> None:
     assert problems(sorted((ROOT / "configs" / "run").glob("*test*.yaml"))) == []
+
+
+def test_base_q4_sha_is_the_one_in_amendment_11() -> None:
+    sys.path.insert(0, str(ROOT / "eval"))
+    import prereg  # noqa: E402
+    e11 = [e for e in prereg.amendments_entries(ROOT) if e.get("id") == 11]
+    assert len(e11) == 1 and BASE_Q4_SHA in e11[0]["content"]
+
+
+def test_normalizer_model_rule(tmp_path) -> None:
+    q5, q8 = "5" * 64, "8" * 64
+    rec = {"models/q5.gguf": q5, "models/q8.gguf": q8}
+    base = write(tmp_path, "a_test.yaml", **{**NORM, "normalizer_model": BASE_Q4_SHA, "model_file": "models/q4.gguf"})
+    ok_base = write(tmp_path, "b_test.yaml", **{**NORM, "normalizer_model": BASE_Q4_SHA, "model_file": "models/8b.gguf"})  # 기록 없음 · 기준 sha: 통과
+    ok_own = write(tmp_path, "c_test.yaml", **{**NORM, "normalizer_model": q5, "model_file": "models/q5.gguf"})           # 운영 구성: 통과
+    other = write(tmp_path, "d_test.yaml", **{**NORM, "normalizer_model": q8, "model_file": "models/q5.gguf"})            # 다른 모델 sha
+    unrec = write(tmp_path, "e_test.yaml", **{**NORM, "normalizer_model": q5, "model_file": "models/none.gguf"})          # 기록 없음 · 기준 아님
+    other_key = write(tmp_path, "f_test.yaml", **{**NORM, "normalizer_model": q5, "model_file": "models/q5.gguf",
+                                                  "normalizer_max_tokens": 999})                                         # 다른 normalizer_* 값
+    assert problems([base, ok_base, ok_own], recorded=rec) == []
+    assert any("d_test.yaml" in x for x in problems([base, other], recorded=rec))
+    assert any("e_test.yaml" in x for x in problems([base, unrec], recorded=rec))
+    assert any("f_test.yaml" in x for x in problems([base, other_key], recorded=rec))
 
 
 def write(tmp_path: Path, name: str, **kw) -> Path:
@@ -77,14 +122,15 @@ def write(tmp_path: Path, name: str, **kw) -> Path:
 
 
 def test_problems_detects_mismatch_and_bad_position(tmp_path) -> None:
+    P = {"base_model": NORM["normalizer_model"], "recorded": {}}   # NORM의 가짜 sha를 기준 sha로 봄
     a = write(tmp_path, "t2c_4b_test.yaml", **NORM)
     b = write(tmp_path, "t2c_8b_test.yaml", **{**NORM, "normalizer_server": "http://other"})        # 서버만 다름: 통과
-    assert problems([a, b]) == []
+    assert problems([a, b], **P) == []
     c = write(tmp_path, "vector_test.yaml", **{**NORM, "normalizer_model": "n" * 64})
-    assert any("vector_test.yaml" in x for x in problems([a, c]))
+    assert any("vector_test.yaml" in x for x in problems([a, c], **P))
     d = write(tmp_path, "answer_raw_test.yaml", normalize_position="none")                         # 보조 raw 행
-    assert problems([a, d]) == []
+    assert problems([a, d], **P) == []
     e = write(tmp_path, "answer_x_test.yaml", normalize_position="before_route")
-    assert any("answer_x_test.yaml" in x for x in problems([a, e]))
+    assert any("answer_x_test.yaml" in x for x in problems([a, e], **P))
     f = write(tmp_path, "answer_y_test.yaml", normalize_position="none", **NORM)                    # none인데 정규화 있음
-    assert any("answer_y_test.yaml" in x for x in problems([a, f]))
+    assert any("answer_y_test.yaml" in x for x in problems([a, f], **P))
