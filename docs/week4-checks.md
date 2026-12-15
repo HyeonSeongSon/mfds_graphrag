@@ -20,8 +20,8 @@ PLAN "4주차 실행 플랜 (일자별, 43차)"이 계획대로 구현 · 실행
 - [ ] **[Z4] 해시 대상 파일을 고친 커밋 없음 (R2)** — 30 기록 전까지 `changed: 0`. 대상은 손으로 적지 않고 AMENDMENTS 17 · 18 · 28 · 29의 `new_hashes` 키와 네 설정 파일 · 그 `hash_files`에서 뽑는다(12-14 기준 43개, `scripts/subgraph_file.py` 포함) — `python -c "import sys,yaml,subprocess; sys.path.insert(0,'eval'); import prereg; E={e['id']:e for e in prereg.amendments_entries()}; ks=set(); [ks.update((E[i].get('new_hashes') or {}).keys()) for i in (17,18,28,29) if i in E]; cs=['configs/run/answer_4b_graph_test.yaml','configs/run/answer_api_test.yaml','configs/run/answer_q5_final_test.yaml','configs/run/answer_api_final_test.yaml']; [ks.update([c,*(yaml.safe_load(open(c,encoding='utf-8')).get('hash_files') or [])]) for c in cs]; r=subprocess.run(['git','diff','--name-only',sys.argv[1],'HEAD','--',*sorted(ks)],capture_output=True,text=True).stdout; print(len(ks), 'changed:', r.split() or 0)" <28 기록 커밋>` — 나
 - [ ] **[Z5] 잠금 파일 그대로** — `python eval/prereg.py check` 종료 코드 0, "기록 없는 변경" 0줄. **이 명령은 잠금 대상(PREREG · 평가셋 생성 코드 · refs · ingredients · disposition · collect/dur · schema)과 `prereg.py`만 본다.** 파이프라인 · 설정 · 색인은 [Z2] · [Z4]가 본다 — 명령 출력 — 나
 - [ ] **[Z6] 서버 확인 ok 전에는 행을 돌리지 않음** — 행마다 `test_<행>.server_check.json`이 `ok: true`이고 그 `at`이 그 행 meta `started`보다 앞섬. 글자로 비교하지 않고 시각으로 바꿔 비교한다: 28 초안은 `at`을 UTC(`+00:00`)로 쓰고 meta `started`도 UTC다. 시간대 없는 `at`(3주차 형식)은 KST(+09:00)로 읽는다 — `python -c "import json,datetime as d; K=d.timezone(d.timedelta(hours=9)); t=lambda s: (lambda x: x if x.tzinfo else x.replace(tzinfo=K))(d.datetime.fromisoformat(s)); [print(r, (c:=json.load(open(f'data/runs/answer_q5_final/test_{r}.server_check.json',encoding='utf-8')))['ok'], t(c['at']) < t(json.load(open(f'data/runs/answer_q5_final/{m}.meta.json',encoding='utf-8'))['started'])) for r,m in [('main','test'),('refusal','test_refusal'),('colloquial','test_colloquial')]]"`가 세 줄 모두 `True True` — 나
-- [ ] **[Z7] 29 명령 = 실제 명령** — [K1] — 나
-- [ ] **[Z8] 재적재 전 평가용 그래프 보존** — `--wipe` 전에 [G2] · [G3] · [G4] 통과 — 나
+- [x] **[Z7] 29 명령 = 실제 명령** — [K1] — 나
+- [ ] **[Z8] 재적재 전 평가용 그래프 보존** — `--wipe` 전에 [G1] · [G2] · [G3] · [G8] 통과 — 나
 
 ## 1. 12-14 낮: 문서화 · AMENDMENTS 28
 
@@ -89,19 +89,19 @@ python -c "import json; [print(r, (m:=json.load(open(f'data/runs/answer_q5_final
 - [x] [K6] 구어체 해석 — 운영 구성(정규화 Q5) 수치이고, 2주차 · 양자화 구어체 행과는 정규화 입력이 다르다고 적음(28 (2)) — notes 2절 — 나
 - [x] [K7] 인용 정밀도 — 비율과 함께 보고 — 채점 JSON · notes — 나
 - [x] [K8] API 오거절 해석 — week2-notes 540행 내용을 함께 적음 — notes 2절 — 나
-- [ ] [K9] 30 기록 — id 30 · kind output, 결과 파일 해시, `prereg check` 통과 — `amend` 출력 — 나 · 사용자
+- [x] [K9] 30 기록 — id 30 · kind output, 결과 파일 해시, `prereg check` 통과 — `amend` 출력 — 나 · 사용자
 
 ## 6. 12-15 밤: 재적재 · full 색인 · 백업 6
 
-- [ ] [DQ] **데모 질문 3개를 먼저 정함** — 부록 D4대로 소비자 질문 2개(병용금기 · 건강기능식품 표시 · 광고) + 다단계 질문 1개(위임 추적)를 재적재 전에 notes 3절에 적음. **평가셋(dev · test · 거절 · 구어체) 문장이 아닌 새 문장.** 재적재 확인 · 오프라인 증거 · 영상에 같은 질문을 씀 — notes — 나 · 사용자
-- [ ] [G1] 시작 조건 — 로컬 세 행 error 0, 또는 다시 돌릴지 결정 끝([L7] · [L8]) — notes — 나
-- [ ] [G2] dump 전 그래프 — 결과 해시 `e7e6810aa821`, 노드 46,975 · 엣지 89,292(AMENDMENTS 13 · 16), 두 번 같음 — `python scripts/graph_hash.py --evalset eval/evalset/v1-r1 --content` 두 번(`--evalset` 기본값이 v1이라 꼭 붙임) — 나
-- [ ] [G3] dump — 파일 경로 · 크기 · sha256을 notes 3절과 PLAN 백업 표에 적음 — `docs/neo4j-dump.md` 절차 — 나
+- [x] [DQ] **데모 질문 3개를 먼저 정함**(다단계는 재적재 전에 세 번 불합격해 바꿈, notes 3절 · `configs/demo_questions.yaml`) — 부록 D4대로 소비자 질문 2개(병용금기 · 건강기능식품 표시 · 광고) + 다단계 질문 1개(위임 추적)를 재적재 전에 notes 3절에 적음. **평가셋(dev · test · 거절 · 구어체) 문장이 아닌 새 문장.** 재적재 확인 · 오프라인 증거 · 영상에 같은 질문을 씀 — notes — 나 · 사용자
+- [x] [G1] 시작 조건 — 로컬 세 행 error 0, 또는 다시 돌릴지 결정 끝([L7] · [L8]) — notes — 나
+- [x] [G2] dump 전 그래프 — 결과 해시 `e7e6810aa821`, 노드 46,975 · 엣지 89,292(AMENDMENTS 13 · 16), 두 번 같음 — `python scripts/graph_hash.py --evalset eval/evalset/v1-r1 --content` 두 번(`--evalset` 기본값이 v1이라 꼭 붙임) — 나
+- [x] [G3] dump — 파일 경로 · 크기 · sha256을 notes 3절과 PLAN 백업 표에 적음 — `docs/neo4j-dump.md` 절차 — 나
 - [ ] [G4] full 적재 — full 그래프의 노드 · 엣지 수 · 결과 해시 · 내용 해시를 notes 3절에 적음, 노드 > 46,975 · 엣지 > 89,292 — `graph_hash.py --evalset eval/evalset/v1-r1 --content` — 나
 - [ ] [G5] full 텍스트 · 색인 — `full_texts.jsonl` → `full_index.{npy,json}`, 색인 행 수(`uids` 길이) = 텍스트 줄 수(청크 포함)이고 평가용 47,005와 다름, sha256을 notes에 적음. `embed_texts`는 mfds-graphrag, `embed_index`는 mfds-train — `python -c "import json; print({n: len(json.load(open(f'data/cache/embed/{n}_index.json',encoding='utf-8'))['uids']) for n in ['eval','full']})"` — 나
 - [ ] [G6] eval_* 보존 — [Z3] 다시 — 명령 출력 — 나
-- [ ] [G7] 데모 질문 동작 — 세 질문 모두 답변 · 인용 근거가 나옴 — 출력(문장은 notes에 남기지 않고 건수 · 근거 ID만) — 나
-- [ ] [G8] 백업 6 — `backup_manifest.py`에 세트 "6"(최종 실행 · 서브그래프 · API 결과 · dump) 추가 → `python scripts/backup_manifest.py make 6 --tag <날짜>` → 외장 또는 Drive 복사 → `verify 6 <폴더> --tag <날짜>` 통과, 목록 파일 sha256을 PLAN 백업 표에 기록 — 명령 출력 · PLAN — 나 · 사용자
+- [ ] [G7] 데모 질문 동작 — notes 3절에 적은 질문별 합격 조건(기대 근거 인용 포함)과 공통 조건을 만족. 못 미친 질문은 재적재 전 결과와 함께 적고 사용자가 정함 — 출력(문장은 notes에 남기지 않고 건수 · 근거 ID만) — 나
+- [x] [G8] 백업 6 — `backup_manifest.py`에 세트 "6"(최종 실행 · 서브그래프 · API 결과(`answer_api_final/*.batch/` 포함) · 채점 결과 2개 · dump) 추가 → `python scripts/backup_manifest.py make 6 --tag <날짜>` → 외장 또는 Drive 복사 → `verify 6 <폴더> --tag <날짜>` 통과, 목록 파일 sha256을 PLAN 백업 표에 기록 — 명령 출력 · PLAN — 나 · 사용자
 
 ## 7. 12-15 ~ 16: 서빙 구현 · 측정
 

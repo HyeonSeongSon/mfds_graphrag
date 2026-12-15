@@ -61,6 +61,14 @@ SETS = {
           "models/qwen3-4b/qwen3-4b-Q3_K_M.gguf", "models/qwen3-4b/qwen3-4b-imatrix-Q4_K_M.gguf",
           "models/ft/adapter_b_a/merged-Q4_K_M.gguf", "models/ft/adapter_b_a/merged/merge_report.json", "data/imatrix",
           "data/runs/quant", "data/runs/t2c_4b_lora", "eval/AMENDMENTS.md"],
+    # PLAN 백업 표 6(12-15, 핵심 성과 3 동결 뒤 · 전체 그래프 재적재 전): 최종 로컬 실행 · 문항별 서브그래프 · API 답변(배치 폴더
+    # `*.batch/` 포함: 비용의 근거인 캐시 쓰기 토큰이 state.json에만 있음) · 채점 결과 2개(AMENDMENTS 28 ~ 30), 지우기 직전 평가용
+    # 그래프 dump(w4d3)와 장부. 정규화 캐시(Q5)는 `norm` 세트를 같은 태그로 따로 만든다.
+    "6": ["data/runs/answer_q5_final", "data/runs/answer_api_final", "data/runs/subgraph/answer_q5_final",
+          "data/runs/score_test/answers_main_final.json", "data/runs/score_test/answers_colloquial_final.json",
+          "data/neo4j/backups/w4d3", "eval/AMENDMENTS.md"],
+    # 데모 질문 기록(4주차 [DQ] · [G7]) · 답변 실패 진단. 재적재 전 값은 평가용 그래프를 복원해야 다시 잴 수 있다. `--tag`로 시점마다 만든다.
+    "demo": ["data/runs/demo", "data/runs/diag_answer"],
 }
 
 

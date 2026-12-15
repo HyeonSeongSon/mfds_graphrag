@@ -132,3 +132,16 @@ def test_set5_lists_adapter_quants_and_new_runs(tmp_path: Path) -> None:
     assert "models/qwen3-4b/qwen3-4b-Q4_K_M.gguf" not in s5                    # 기준 Q4는 세트 3
     with pytest.raises(SystemExit):
         M.files_of(tmp_path, s5)
+
+
+def test_set6_lists_final_runs_batches_and_dump(tmp_path: Path) -> None:
+    s6 = M.SETS["6"]
+    assert {"data/runs/answer_q5_final", "data/runs/subgraph/answer_q5_final", "data/neo4j/backups/w4d3",
+            "data/runs/score_test/answers_main_final.json", "data/runs/score_test/answers_colloquial_final.json"} <= set(s6)
+    with pytest.raises(SystemExit):
+        M.files_of(tmp_path, s6)
+    state = tmp_path / "data/runs/answer_api_final/test.jsonl.batch/state.json"   # 배치 폴더까지 목록에 든다
+    state.parent.mkdir(parents=True)
+    state.write_text("{}", encoding="utf-8")
+    assert M.SETS["demo"] == ["data/runs/demo", "data/runs/diag_answer"]
+    assert M.files_of(tmp_path, ["data/runs/answer_api_final"]) == ["data/runs/answer_api_final/test.jsonl.batch/state.json"]
