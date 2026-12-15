@@ -21,7 +21,7 @@ PLAN "4주차 실행 플랜 (일자별, 43차)"이 계획대로 구현 · 실행
 - [ ] **[Z5] 잠금 파일 그대로** — `python eval/prereg.py check` 종료 코드 0, "기록 없는 변경" 0줄. **이 명령은 잠금 대상(PREREG · 평가셋 생성 코드 · refs · ingredients · disposition · collect/dur · schema)과 `prereg.py`만 본다.** 파이프라인 · 설정 · 색인은 [Z2] · [Z4]가 본다 — 명령 출력 — 나
 - [ ] **[Z6] 서버 확인 ok 전에는 행을 돌리지 않음** — 행마다 `test_<행>.server_check.json`이 `ok: true`이고 그 `at`이 그 행 meta `started`보다 앞섬. 글자로 비교하지 않고 시각으로 바꿔 비교한다: 28 초안은 `at`을 UTC(`+00:00`)로 쓰고 meta `started`도 UTC다. 시간대 없는 `at`(3주차 형식)은 KST(+09:00)로 읽는다 — `python -c "import json,datetime as d; K=d.timezone(d.timedelta(hours=9)); t=lambda s: (lambda x: x if x.tzinfo else x.replace(tzinfo=K))(d.datetime.fromisoformat(s)); [print(r, (c:=json.load(open(f'data/runs/answer_q5_final/test_{r}.server_check.json',encoding='utf-8')))['ok'], t(c['at']) < t(json.load(open(f'data/runs/answer_q5_final/{m}.meta.json',encoding='utf-8'))['started'])) for r,m in [('main','test'),('refusal','test_refusal'),('colloquial','test_colloquial')]]"`가 세 줄 모두 `True True` — 나
 - [x] **[Z7] 29 명령 = 실제 명령** — [K1] — 나
-- [ ] **[Z8] 재적재 전 평가용 그래프 보존** — `--wipe` 전에 [G1] · [G2] · [G3] · [G8] 통과 — 나
+- [x] **[Z8] 재적재 전 평가용 그래프 보존** — `--wipe` 전에 [G1] · [G2] · [G3] · [G8] 통과 — 나
 
 ## 1. 12-14 낮: 문서화 · AMENDMENTS 28
 
@@ -97,10 +97,10 @@ python -c "import json; [print(r, (m:=json.load(open(f'data/runs/answer_q5_final
 - [x] [G1] 시작 조건 — 로컬 세 행 error 0, 또는 다시 돌릴지 결정 끝([L7] · [L8]) — notes — 나
 - [x] [G2] dump 전 그래프 — 결과 해시 `e7e6810aa821`, 노드 46,975 · 엣지 89,292(AMENDMENTS 13 · 16), 두 번 같음 — `python scripts/graph_hash.py --evalset eval/evalset/v1-r1 --content` 두 번(`--evalset` 기본값이 v1이라 꼭 붙임) — 나
 - [x] [G3] dump — 파일 경로 · 크기 · sha256을 notes 3절과 PLAN 백업 표에 적음 — `docs/neo4j-dump.md` 절차 — 나
-- [ ] [G4] full 적재 — full 그래프의 노드 · 엣지 수 · 결과 해시 · 내용 해시를 notes 3절에 적음, 노드 > 46,975 · 엣지 > 89,292 — `graph_hash.py --evalset eval/evalset/v1-r1 --content` — 나
-- [ ] [G5] full 텍스트 · 색인 — `full_texts.jsonl` → `full_index.{npy,json}`, 색인 행 수(`uids` 길이) = 텍스트 줄 수(청크 포함)이고 평가용 47,005와 다름, sha256을 notes에 적음. `embed_texts`는 mfds-graphrag, `embed_index`는 mfds-train — `python -c "import json; print({n: len(json.load(open(f'data/cache/embed/{n}_index.json',encoding='utf-8'))['uids']) for n in ['eval','full']})"` — 나
-- [ ] [G6] eval_* 보존 — [Z3] 다시 — 명령 출력 — 나
-- [ ] [G7] 데모 질문 동작 — notes 3절에 적은 질문별 합격 조건(기대 근거 인용 포함)과 공통 조건을 만족. 못 미친 질문은 재적재 전 결과와 함께 적고 사용자가 정함 — 출력(문장은 notes에 남기지 않고 건수 · 근거 ID만) — 나
+- [x] [G4] full 적재 — full 그래프의 노드 · 엣지 수 · 결과 해시 · 내용 해시를 notes 3절에 적음, 노드 > 46,975 · 엣지 > 89,292 — `graph_hash.py --evalset eval/evalset/v1-r1 --content` — 나
+- [x] [G5] full 텍스트 · 색인 — `full_texts.jsonl` → `full_index.{npy,json}`, 색인 행 수(`uids` 길이) = 텍스트 줄 수(청크 포함)이고 평가용 47,005와 다름, sha256을 notes에 적음. `embed_texts`는 mfds-graphrag, `embed_index`는 mfds-train — `python -c "import json; print({n: len(json.load(open(f'data/cache/embed/{n}_index.json',encoding='utf-8'))['uids']) for n in ['eval','full']})"` — 나
+- [x] [G6] eval_* 보존 — [Z3] 다시 — 명령 출력 — 나
+- [x] [G7] 데모 질문 동작 — notes 3절에 적은 질문별 합격 조건(기대 근거 인용 포함)과 공통 조건을 만족. 못 미친 질문은 재적재 전 결과와 함께 적고 사용자가 정함 — 출력(문장은 notes에 남기지 않고 건수 · 근거 ID만) — 나
 - [x] [G8] 백업 6 — `backup_manifest.py`에 세트 "6"(최종 실행 · 서브그래프 · API 결과(`answer_api_final/*.batch/` 포함) · 채점 결과 2개 · dump) 추가 → `python scripts/backup_manifest.py make 6 --tag <날짜>` → 외장 또는 Drive 복사 → `verify 6 <폴더> --tag <날짜>` 통과, 목록 파일 sha256을 PLAN 백업 표에 기록 — 명령 출력 · PLAN — 나 · 사용자
 
 ## 7. 12-15 ~ 16: 서빙 구현 · 측정
