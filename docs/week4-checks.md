@@ -65,7 +65,7 @@ python -c "import json; [print(r, (m:=json.load(open(f'data/runs/answer_q5_final
 
 ## 3. 12-15 아침: 판단 시점
 
-- [ ] [J1] 판단 기록 — 로컬 실행 종료 시각, API 배치를 그날 안에 끝낼 수 있는지 판단, 표준 요금으로 바꿨는지(PLAN 95행, Sol 약 +8달러), 재적재를 미뤘는지를 notes 2절에 적음 — notes — 나
+- [x] [J1] 판단 기록 — 로컬 실행 종료 시각, API 배치를 그날 안에 끝낼 수 있는지 판단, 표준 요금으로 바꿨는지(PLAN 93행, Sol 약 +8달러), 재적재를 미뤘는지를 notes 2절에 적음 — notes — 나
 
 ## 4. 12-15 오전: 서브그래프 · AMENDMENTS 29 · API 배치
 
