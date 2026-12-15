@@ -72,23 +72,23 @@ python -c "import json; [print(r, (m:=json.load(open(f'data/runs/answer_q5_final
 - [x] [A1] 서브그래프 내보내기 — 세 파일, 건수 = 986 · 150 · 1,102, **`doc_status` ok 수 = 전체 건수**(경로 분류 형식 오류로 문서가 없는 문항 0. 있으면 그 수를 29에 적음, 18과 같은 기준) — `subgraph_file.py export … --amendment 28` 출력 — 나
 - [x] [A2] 서브그래프 검증 — 세 번 모두 통과 — `subgraph_file.py verify --file … --run … --amendment 28` — 나
 - [x] [A3] 경로 일치 — [A1] 출력 경로 = `answer_api_final_test.yaml`의 `subgraph_files` · `hash_files` 세 경로 — 두 출력 비교 — 나
-- [ ] [A4] 29 블록 내용 — 서브그래프 sha256 · 건수 · doc_status 분포, API 설정 `--freeze-hashes` 전부(앞 12자), `--files`에 서브그래프 세 파일 · `scripts/subgraph_file.py` · `scripts/api_answer_batch.py`, **채점 명령 전문**(공문서 · 구어체, `--evalset eval/evalset/v1-r1 --m4-answers … --judgments … --ratio local:api`, 구어체 `--colloquial --colloquial-judgments eval/colloquial_judgments.csv`)이 API 결과를 보기 전에 들어 있음 — 29 초안 — 나
-- [ ] [A5] 29 기록 — G0 통과, id 29, [Z2] 두 설정 `ok`, `prereg check` 통과, 커밋 뒤 clean — `amend` 출력 · [Z2] — 나 · 사용자
-- [ ] [A6] **한도 확인** — 콘솔 남은 크레딧 ≥ 추정치 × 2(추정치는 2주차 실측 2,238건 약 7.06달러를 기준으로 계산), 콘솔 값 · 추정치 · 판단을 `docs/api-cost.md` "지출 기록"에 한 줄로 적음 — 콘솔(사용자) · api-cost.md — 사용자 · 나
-- [ ] [A7] prepare 가드 통과 — 세 행 모두 test 가드로 멈추지 않음(가드가 해시 · clean을 함께 봄), `requests.jsonl` sha256을 api-cost · notes에 적음. `api/` · `ui/` 새 파일을 prepare 전에 만들었다면 이 가드가 dirty로 막았을 것이므로, 이 항목이 R4("prepare 뒤에 서빙 작업")의 증거다 — prepare 출력 — 나
-- [ ] [A8] 지출 기록 — 금액(토큰 × 단가) · 누적을 `docs/api-cost.md` "지출 기록"에 적음 — api-cost.md — 나
-- [ ] [A9] 배치 결과 — 2,238건, ok · truncated · format_error · policy_refusal · error 건수, 재시도 수, 응답 모델 `gpt-6.1-sol`, meta `git_dirty` 0 — `finish` 뒤 meta — 나
+- [x] [A4] 29 블록 내용 — 서브그래프 sha256 · 건수 · doc_status 분포, API 설정 `--freeze-hashes` 전부(앞 12자), `--files`에 서브그래프 세 파일 · `scripts/subgraph_file.py` · `scripts/api_answer_batch.py`, **채점 명령 전문**(공문서 · 구어체, `--evalset eval/evalset/v1-r1 --m4-answers … --judgments … --ratio local:api`, 구어체 `--colloquial --colloquial-judgments eval/colloquial_judgments.csv`)이 API 결과를 보기 전에 들어 있음 — 29 초안 — 나
+- [x] [A5] 29 기록 — G0 통과, id 29, [Z2] 두 설정 `ok`, `prereg check` 통과, 커밋 뒤 clean — `amend` 출력 · [Z2] — 나 · 사용자
+- [x] [A6] **한도 확인** — 콘솔 남은 크레딧 ≥ 추정치 × 2(추정치는 2주차 실측 2,238건 약 7.06달러를 기준으로 계산), 콘솔 값 · 추정치 · 판단을 `docs/api-cost.md` "지출 기록"에 한 줄로 적음 — 콘솔(사용자) · api-cost.md — 사용자 · 나
+- [x] [A7] prepare 가드 통과 — 세 행 모두 test 가드로 멈추지 않음(가드가 해시 · clean을 함께 봄), `requests.jsonl` sha256을 api-cost · notes에 적음. `api/` · `ui/` 새 파일을 prepare 전에 만들었다면 이 가드가 dirty로 막았을 것이므로, 이 항목이 R4("prepare 뒤에 서빙 작업")의 증거다 — prepare 출력 — 나
+- [x] [A8] 지출 기록 — 금액(토큰 × 단가) · 누적을 `docs/api-cost.md` "지출 기록"에 적음 — api-cost.md — 나
+- [x] [A9] 배치 결과 — 2,238건, ok · truncated · format_error · policy_refusal · error 건수, 재시도 수, 응답 모델 `gpt-6.1-sol`, meta `git_dirty` 0 — `finish` 뒤 meta — 나
 
 ## 5. 12-15: 핵심 성과 3 · AMENDMENTS 30
 
-- [ ] [K1] **채점 명령 = 29 명령** — 실제 실행한 명령 문자열이 29 블록의 문자열과 같음(경로 · evalset · m4 · judgments · ratio · colloquial 인자) — 셸 기록과 블록을 `python -c`로 문자열 비교 — 나
-- [ ] [K2] 비율 행 구성 — 결과 JSON `api_ratio`에 `base` · `S1` · `S2`가 **공문서 · 구어체 둘 다** 있음, 각 ratio · lo · hi · n. 부트스트랩 시드 20261031 · 1만 회(PREREG 343행) — 채점 JSON — 나
-- [ ] [K3] 민감도 두 행 분리 — `S1` · `S2`가 따로 있음(PREREG 336행, 한 행에 섞지 않음) — 채점 JSON — 나
-- [ ] [K4] 빠진 문항 5% 규칙 — 유형별 · 전체 `dropped_share`, 한 유형 5% 초과면 그 유형은 기술 통계, 전체 5% 초과면 헤드라인도 기술 통계로 표시 — 채점 JSON · notes — 나
-- [ ] [K5] 구어체 n — 구어체 행 n(자동 검사 제외 · 검수 `틀림` 문항을 뺀 수)과 제외 수를 notes에 적음(PREREG 344행). 제외 문항이 2주차 구어체 채점과 같은지 비교 — 채점 JSON `colloquial_exclusions` — 나
-- [ ] [K6] 구어체 해석 — 운영 구성(정규화 Q5) 수치이고, 2주차 · 양자화 구어체 행과는 정규화 입력이 다르다고 적음(28 (2)) — notes 2절 — 나
-- [ ] [K7] 인용 정밀도 — 비율과 함께 보고 — 채점 JSON · notes — 나
-- [ ] [K8] API 오거절 해석 — week2-notes 540행 내용을 함께 적음 — notes 2절 — 나
+- [x] [K1] **채점 명령 = 29 명령** — 실제 실행한 명령 문자열이 29 블록의 문자열과 같음(경로 · evalset · m4 · judgments · ratio · colloquial 인자) — 셸 기록과 블록을 `python -c`로 문자열 비교 — 나
+- [x] [K2] 비율 행 구성 — 결과 JSON `api_ratio`에 `base` · `S1` · `S2`가 **공문서 · 구어체 둘 다** 있음, 각 ratio · lo · hi · n. 부트스트랩 시드 20261031 · 1만 회(PREREG 343행) — 채점 JSON — 나
+- [x] [K3] 민감도 두 행 분리 — `S1` · `S2`가 따로 있음(PREREG 336행, 한 행에 섞지 않음) — 채점 JSON — 나
+- [x] [K4] 빠진 문항 5% 규칙 — 유형별 · 전체 `dropped_share`, 한 유형 5% 초과면 그 유형은 기술 통계, 전체 5% 초과면 헤드라인도 기술 통계로 표시 — 채점 JSON · notes — 나
+- [x] [K5] 구어체 n — 구어체 행 n(자동 검사 제외 · 검수 `틀림` 문항을 뺀 수)과 제외 수를 notes에 적음(PREREG 344행). 제외 문항이 2주차 구어체 채점과 같은지 비교 — 채점 JSON `colloquial_exclusions` — 나
+- [x] [K6] 구어체 해석 — 운영 구성(정규화 Q5) 수치이고, 2주차 · 양자화 구어체 행과는 정규화 입력이 다르다고 적음(28 (2)) — notes 2절 — 나
+- [x] [K7] 인용 정밀도 — 비율과 함께 보고 — 채점 JSON · notes — 나
+- [x] [K8] API 오거절 해석 — week2-notes 540행 내용을 함께 적음 — notes 2절 — 나
 - [ ] [K9] 30 기록 — id 30 · kind output, 결과 파일 해시, `prereg check` 통과 — `amend` 출력 — 나 · 사용자
 
 ## 6. 12-15 밤: 재적재 · full 색인 · 백업 6
